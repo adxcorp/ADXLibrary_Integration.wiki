@@ -82,6 +82,7 @@
         }
     }
 
+
 # Interstitial Integration
 ## 1) Create and display an interstitial ad
     public class InterstitialActivity extends AppCompatActivity {
@@ -129,3 +130,54 @@
             mMoPubInterstitial.destroy();
         }
     }
+
+
+# Native Ad Integration
+## Application
+    @Override
+    public void onCreate() {
+        super.onCreate();
+
+        AdxLibrary.init(this);
+        
+        NativeAdFactory.init(this);
+
+        // for Native Ad
+        NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.Builder(R.layout.layout_native_ad)
+                .mainImageId(R.id.mainImageId)
+                .iconImageId(R.id.iconImageId)
+                .titleId(R.id.titleId)
+                .callToActionId(R.id.callToActionId)
+                .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
+                .build());
+        NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
+    }
+
+## Activity (or Fragment)
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_native_ad_factory);
+
+        NativeAdFactory.addListener(mListener);
+        NativeAdFactory.loadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
+    }
+
+    @Override
+    protected void onDestroy() {
+        NativeAdFactory.removeListener(mListener);
+
+        super.onDestroy();
+    }
+
+    private NativeAdFactory.NativeAdListener mListener = new NativeAdFactory.NativeAdListener() {
+        @Override
+        public void onSuccess(String s, NativeAd nativeAd) {
+            mAdView = NativeAdFactory.getNativeAdView(NativeAdFactoryActivity.this, DefineAdUnitId.NATIVE_AD_UNIT_ID, mContentView, null);
+            mContentView.addView(mAdView);
+        }
+
+        @Override
+        public void onFailure(String s) {
+        }
+    };
