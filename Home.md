@@ -1,3 +1,3 @@
-# [Android](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android)
+### [Android](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android)
 
-# iOS
+### iOS
