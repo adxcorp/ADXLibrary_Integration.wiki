@@ -79,7 +79,7 @@
     }
 
 # Interstitial Integration
-## Create and display an interstitial ad
+## 1) Create and display an interstitial ad
     public class InterstitialActivity extends AppCompatActivity {
         private MoPubInterstitial mMoPubInterstitial;
     
