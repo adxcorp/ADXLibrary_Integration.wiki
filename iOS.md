@@ -59,3 +59,156 @@ If your application supports rotation, you can opt to forward orientation change
         CGFloat bottomAlignedY = self.view.bounds.size.height - size.height;
         self.adView.frame = CGRectMake(centeredX, bottomAlignedY, size.width, size.height);
     }
+
+# Interstitial Integration
+## MyViewController.h
+    #import "MPInterstitialAdController.h"
+
+    @interface MyViewController : UIViewController <MPInterstitialAdControllerDelegate>
+
+    @property (nonatomic, retain) MPInterstitialAdController *interstitial;
+
+    @end
+
+## MyViewController.m
+    #import "MyViewController.h"
+
+    @implementation MyViewController
+
+    // Our loadView implementation will pre-fetch our interstitial ad.
+    - (void)loadView {
+        // ... your other -loadView code ...
+        [self loadInterstitial];
+    }
+
+    - (void)loadInterstitial {
+        // Instantiate the interstitial using the class convenience method.
+        self.interstitial = [MPInterstitialAdController
+            interstitialAdControllerForAdUnitId:@"<YOUR_ADUNIT_ID_HERE>"];
+
+        // Fetch the interstitial ad.
+        [self.interstitial loadAd];
+    }
+
+    // Present the ad only after it is ready.
+    - (void)levelDidEnd {
+        if (self.interstitial.ready) [self.interstitial showFromViewController:self];
+        else {
+            // The interstitial wasn't ready, so continue as usual.
+        }
+    }
+
+## Receiving optional delegate callbacks
+MPInterstitialAdControllerDelegate includes a variety of optional callbacks tthat you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear. Check out the MPInterstitialAdControllerDelegate in [MPInterstitialAdController.h](https://github.com/mopub/mopub-ios-sdk/blob/master/MoPubSDK/MPInterstitialAdController.h) for a list of these methods.
+
+
+# Native Ad Integration (for retrive View)
+## AppDelegate
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        // Override point for customization after application launch.
+        
+        // register renderingViewClass
+        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"YOUR_AD_UNIT" renderingViewClass:[NativeAdView class]];
+        // preload
+        [[NativeAdFactory sharedInstance] preloadAd:@"YOUR_AD_UNIT"];
+        
+        return YES;
+    }
+
+## Define the Layout of Your Ad
+### YourNativeAdView.h
+    @interface YourNativeAdView : UIView <MPNativeAdRendering>
+        
+    @property (strong, nonatomic) UILabel *titleLabel;
+    @property (strong, nonatomic) UILabel *mainTextLabel;
+    @property (strong, nonatomic) UILabel *callToActionLabel;
+    @property (strong, nonatomic) UIImageView *iconImageView;
+    @property (strong, nonatomic) UIImageView *mainImageView;
+    @property (strong, nonatomic) UIImageView *privacyInformationIconImageView;
+        
+    @end
+
+### YoutNativeAdView.m
+    // YourNativeAdView.m
+        
+    @implementation YourNativeAdView
+        
+    ...
+        
+    - (void)layoutSubviews
+    {
+        [super layoutSubviews];
+        // layout your views
+    }
+
+    - (UILabel *)nativeMainTextLabel
+    {
+        return self.mainTextLabel;
+    }
+
+    - (UILabel *)nativeTitleTextLabel
+    {
+        return self.titleLabel;
+    }
+
+    - (UILabel *)nativeCallToActionTextLabel
+    {
+        return self.callToActionLabel;
+    }
+
+    - (UIImageView *)nativeIconImageView
+    {
+        return self.iconImageView;
+    }
+
+    - (UIImageView *)nativeMainImageView
+    {
+        return self.mainImageView;
+    }
+
+    - (UIImageView *)nativePrivacyInformationIconImageView
+    {
+        return self.privacyInformationIconImageView;
+    }
+        
+    @end
+
+### MyViewController.m
+    - (void)viewWillAppear:(BOOL)animated {
+        // native ad factory
+        [[NativeAdFactory sharedInstance] addDelegate:self];
+        
+        [[NativeAdFactory sharedInstance] loadAd:@"9ab55b93573b43869da0c47bd0780cd1"];
+    }
+
+    - (void)viewWillDisappear:(BOOL)animated {
+        [[NativeAdFactory sharedInstance] removeDelegate:self];
+    }
+
+    #pragma mark - Native Ad Factory
+    - (void)onSuccess:(NSString *)adUnitId nativeAd:(MPNativeAd *)nativeAd {
+        if([adUnitId isEqualToString:@"9ab55b93573b43869da0c47bd0780cd1"]) {
+            self.nativeAd = nativeAd;
+            self.nativeAd.delegate = self;
+            
+            nativeAdView = [[NativeAdView alloc] initWithFrame:CGRectMake(0,
+                                                                          0,
+                                                                          [[UIScreen mainScreen]applicationFrame].size.width,
+                                                                          (126.f))];
+            nativeAdView.backgroundColor = [UIColor blueColor];
+            [[nativeAdView subviews] makeObjectsPerformSelector:@selector(removeFromSuperview)];
+            UIView *adView = [[NativeAdFactory sharedInstance] getNativeAdView:@"9ab55b93573b43869da0c47bd0780cd1"];
+            [nativeAdView addSubview:adView];
+            adView.frame = CGRectMake(0,
+                                      280,
+                                      [[UIScreen mainScreen]applicationFrame].size.width,
+                                      (126.f));
+            
+            [self.view addSubview:adView];
+            
+        }
+    }
+
+    - (void)onFailure:(NSString *)adUnitId {
+        
+    }
