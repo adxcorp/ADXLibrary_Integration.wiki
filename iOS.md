@@ -212,3 +212,74 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
     - (void)onFailure:(NSString *)adUnitId {
         
     }
+
+
+# Native Ad Integration (for using Ad Placer)
+## AppDelegate
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        // Override point for customization after application launch.
+        
+        // register renderingViewClass
+        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"YOUR_AD_UNIT" renderingViewClass:[NativeAdView class]];
+        
+        return YES;
+    }
+
+## Define the Layout of Your Ad
+### YourNativeAdView.h
+    @interface YourNativeAdView : UIView <MPNativeAdRendering>
+        
+    @property (strong, nonatomic) UILabel *titleLabel;
+    @property (strong, nonatomic) UILabel *mainTextLabel;
+    @property (strong, nonatomic) UILabel *callToActionLabel;
+    @property (strong, nonatomic) UIImageView *iconImageView;
+    @property (strong, nonatomic) UIImageView *mainImageView;
+    @property (strong, nonatomic) UIImageView *privacyInformationIconImageView;
+        
+    @end
+
+### YoutNativeAdView.m
+    // YourNativeAdView.m
+        
+    @implementation YourNativeAdView
+        
+    ...
+        
+    - (void)layoutSubviews
+    {
+        [super layoutSubviews];
+        // layout your views
+    }
+
+    - (UILabel *)nativeMainTextLabel
+    {
+        return self.mainTextLabel;
+    }
+
+    - (UILabel *)nativeTitleTextLabel
+    {
+        return self.titleLabel;
+    }
+
+    - (UILabel *)nativeCallToActionTextLabel
+    {
+        return self.callToActionLabel;
+    }
+
+    - (UIImageView *)nativeIconImageView
+    {
+        return self.iconImageView;
+    }
+
+    - (UIImageView *)nativeMainImageView
+    {
+        return self.mainImageView;
+    }
+
+    - (UIImageView *)nativePrivacyInformationIconImageView
+    {
+        return self.privacyInformationIconImageView;
+    }
+        
+    @end
+
