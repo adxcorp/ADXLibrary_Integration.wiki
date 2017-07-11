@@ -13,18 +13,10 @@
         // ... other project dependencies
         // You can choose our pacakge for your needs, if you want to use native ad only, you can choose native only package
         // Full package
-        compile 'com.github.adxcorp:AdxLibrary:1.7.12'
+        compile 'com.github.adxcorp:AdxLibrary:1.8.0'
         // Or Only Native ad package
-        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.7.12'
+        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.8.0'
     }
-## 2) Application
-    @Override
-    public void onCreate() {
-        super.onCreate();
-
-        AdxLibrary.init(this);
-    }
-
 
 # Banner Integration
 ## 1) Define a slot for your banner ad in your layout XML
