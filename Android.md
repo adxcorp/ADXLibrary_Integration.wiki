@@ -130,8 +130,6 @@
     public void onCreate() {
         super.onCreate();
 
-        AdxLibrary.init(this);
-        
         NativeAdFactory.init(this);
 
         // for Native Ad
@@ -180,8 +178,6 @@
     public void onCreate() {
         super.onCreate();
 
-        AdxLibrary.init(this);
-        
         NativeAdFactory.init(this);
 
         // for Native Ad
