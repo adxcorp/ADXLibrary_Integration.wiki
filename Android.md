@@ -13,9 +13,9 @@
         // ... other project dependencies
         // You can choose our pacakge for your needs, if you want to use native ad only, you can choose native only package
         // Full package
-        compile 'com.github.adxcorp:AdxLibrary:1.9.0'
+        compile 'com.github.adxcorp:AdxLibrary:1.9.3'
         // Or Only Native ad package
-        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.9.0'
+        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.9.3'
     }
 
 # Banner Integration
