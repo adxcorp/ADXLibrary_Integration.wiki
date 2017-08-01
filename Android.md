@@ -144,6 +144,8 @@
     }
 
 ## Activity (or Fragment)
+    private NativeAd mNativeAd;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -156,6 +158,7 @@
     @Override
     protected void onDestroy() {
         NativeAdFactory.removeListener(mListener);
+        mNativeAd.destroy();
 
         super.onDestroy();
     }
@@ -163,8 +166,11 @@
     private NativeAdFactory.NativeAdListener mListener = new NativeAdFactory.NativeAdListener() {
         @Override
         public void onSuccess(String s, NativeAd nativeAd) {
-            mAdView = NativeAdFactory.getNativeAdView(NativeAdFactoryActivity.this, DefineAdUnitId.NATIVE_AD_UNIT_ID, mContentView, null);
-            mContentView.addView(mAdView);
+            if(DefineAdUnitId.NATIVE_AD_UNIT_ID.equals(s)) {
+                mNativeAd = nativeAd;
+                mAdView = NativeAdFactory.getNativeAdView(NativeAdFactoryActivity.this, DefineAdUnitId.NATIVE_AD_UNIT_ID, mContentView, null);
+                mContentView.addView(mAdView);
+            }
         }
 
         @Override
