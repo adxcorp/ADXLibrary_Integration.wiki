@@ -283,3 +283,31 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
         
     @end
 
+### MyViewController.h
+	@interface CollectionNativeViewController : UIViewController<UICollectionViewDelegate, UICollectionViewDataSource>
+
+	@property (weak, nonatomic) IBOutlet UICollectionView *nativeCollectionView;
+
+	@end
+
+### MyViewController.m
+	@interface CollectionNativeViewController ()
+
+	@property (nonatomic, strong) MPCollectionViewAdPlacer *placer;
+
+	@end
+
+        ...
+
+	- (void)viewDidLoad {
+	    [super viewDidLoad];
+
+	    ...
+	    
+	    self.placer = [[NativeAdFactory sharedInstance] getCollectionViewAdPlacer:@"YOUR_AD_UNIT" collectionView:self.nativeCollectionView viewController:self viewSizeHandler:^CGSize(CGFloat maximumWidth) {
+	        CGFloat width = CGRectGetWidth(self.nativeCollectionView.bounds);
+	        return CGSizeMake(width, floor(width * 0.5225));
+	    }];
+	    
+	    [self.placer loadAdsForAdUnitID:@"YOUR_AD_UNIT"];
+	}
