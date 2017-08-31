@@ -1,6 +1,12 @@
 # Getting started with the ADXLibrary
 
 ## 1) build.gradle
+    android {
+        defaultConfig {
+            manifestPlaceholders = [app_license: ""]
+        }
+    }
+
     repositories {
         // ... other project repositories
         jcenter()
@@ -13,9 +19,9 @@
         // ... other project dependencies
         // You can choose our pacakge for your needs, if you want to use native ad only, you can choose native only package
         // Full package
-        compile 'com.github.adxcorp:AdxLibrary:1.9.4'
+        compile 'com.github.adxcorp:AdxLibrary:1.9.12'
         // Or Only Native ad package
-        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.9.4'
+        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.9.12'
     }
 
 # Banner Integration
