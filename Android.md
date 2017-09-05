@@ -16,23 +16,32 @@
     // ...
 
     dependencies {
-        // ... other project dependencies
-        // You can choose our pacakge for your needs, if you want to use native ad only, you can choose native only package
-        // Full package
-        compile 'com.github.adxcorp:AdxLibrary:1.9.12'
-        // Or Only Native ad package
-        compile 'com.github.adxcorp:AdxLibrary_NativeOnly:1.9.12'
+        // 라이브러리 전체를 포함할 경우
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.9.13'
+
+        // 네이티브만 포함할 경우
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.13'
+
+        // 전면/배너만 포함할 경우
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.13'
+
+        // 리워드 비디오만 포함할 경우
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.9.13'
+
+        // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.13'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.13'
     }
 
 # Banner Integration
-## 1) Define a slot for your banner ad in your layout XML
+## 1) XML 레이아웃에 아래와 같이 MoPubView를 선언합니다.
     <com.mopub.mobileads.MoPubView
         android:id="@+id/adview"
         android:layout_width="fill_parent"
         android:layout_height="50dp"
     />
 
-## 2) Load an ad into the banner slot
+## 2) 배너를 로드하고, 종료 시 배너를 Destroy하도록 처리해줍니다.
     public class BannerActivity extends AppCompatActivity {
         private MoPubView mMoPubView;
     
@@ -82,7 +91,7 @@
 
 
 # Interstitial Integration
-## 1) Create and display an interstitial ad
+## 1) 전면광고를 생성하고 보여주는 방식입니다. MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 완료되었을 때 보여줄 수 있습니다.
     public class InterstitialActivity extends AppCompatActivity {
         private MoPubInterstitial mMoPubInterstitial;
     
@@ -130,7 +139,7 @@
     }
 
 
-# Native Ad Integration (for retrive View)
+# Native Ad Integration (한개의 View를 가져와 사용하는 경우)
 ## Application
     @Override
     public void onCreate() {
@@ -189,7 +198,7 @@
             }
         };
 
-# Native Ad Integration (for using RecyclerView Adapter)
+# Native Ad Integration (RecyclerView를 이용하는 경우)
 ## Application
     @Override
     public void onCreate() {
@@ -232,3 +241,125 @@
         super.onDestroy();
         mRecyclerAdapter.destroy();
     }
+
+# Rewarded Video Ad Integration
+## 리워드 비디오의 경우 아래의 샘플코드를 참조하실 수 있으며, 주요 호출 흐름은 MoPubRewardedVideos.loadRewardedVideo를 호출하여 미리 비디오 광고를 preload해놓은 후 MoPubRewardedVideos.showRewardedVideo로 광고를 표시합니다. 사용자가 광고를 모두 시청 완료한 경우 onRewardedVideoCompleted 콜백이 올라오게 되므로 해당 콜백 내에서 리워드 지급 처리를 해주시면 됩니다.
+## Activity
+    public class RewardedVideoActivity extends AppCompatActivity {
+        private Button mButton;
+    
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_rewarded_video);
+    
+            mButton = (Button) findViewById(R.id.button);
+    
+            MoPubRewardedVideos.initializeRewardedVideo(this);
+            MoPub.onCreate(this);
+    
+            loadRewardedVideo();
+    
+            MoPubRewardedVideos.setRewardedVideoListener(new MoPubRewardedVideoListener() {
+                @Override
+                public void onRewardedVideoLoadSuccess(String adUnitId) {
+                    // Called when the video for the given adUnitId has loaded. At this point you should be able to call MoPubRewardedVideos.showRewardedVideo(String) to show the video.
+                    Log.d("chiung.choi", "onRewardedVideoLoadSuccess");
+                    Toast.makeText(RewardedVideoActivity.this, "onRewardedVideoLoadSuccess", Toast.LENGTH_LONG).show();
+                }
+    
+                @Override
+                public void onRewardedVideoLoadFailure(String adUnitId, MoPubErrorCode errorCode) {
+                    // Called when a video fails to load for the given adUnitId. The provided error code will provide more insight into the reason for the failure to load.
+                    Log.d("chiung.choi", "onRewardedVideoLoadFailure");
+                    Toast.makeText(RewardedVideoActivity.this, "onRewardedVideoLoadFailure", Toast.LENGTH_LONG).show();
+                }
+    
+                @Override
+                public void onRewardedVideoStarted(String adUnitId) {
+                    // Called when a rewarded video starts playing.
+                    Log.d("chiung.choi", "onRewardedVideoStarted");
+                    Toast.makeText(RewardedVideoActivity.this, "onRewardedVideoStarted", Toast.LENGTH_LONG).show();
+                }
+    
+                @Override
+                public void onRewardedVideoPlaybackError(String adUnitId, MoPubErrorCode errorCode) {
+                    //  Called when there is an error during video playback.
+                    Log.d("chiung.choi", "onRewardedVideoPlaybackError");
+                    Toast.makeText(RewardedVideoActivity.this, "onRewardedVideoPlaybackError", Toast.LENGTH_LONG).show();
+                }
+    
+                @Override
+                public void onRewardedVideoClosed(String adUnitId) {
+                    // Called when a rewarded video is closed. At this point your application should resume.
+                    Log.d("chiung.choi", "onRewardedVideoClosed");
+                    Toast.makeText(RewardedVideoActivity.this, "onRewardedVideoClosed", Toast.LENGTH_LONG).show();
+                    loadRewardedVideo();
+                }
+    
+                @Override
+                public void onRewardedVideoCompleted(Set<String> adUnitIds, MoPubReward reward) {
+                    // Called when a rewarded video is completed and the user should be rewarded.
+                    // You can query the reward object with boolean isSuccessful(), String getLabel(), and int getAmount().
+                    Log.d("chiung.choi", "onRewardedVideoCompleted");
+                    Toast.makeText(RewardedVideoActivity.this, "onRewardedVideoCompleted", Toast.LENGTH_LONG).show();
+                }
+            });
+    
+            mButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (MoPubRewardedVideos.hasRewardedVideo("cba24206db20482db27b815b1deec598")) {
+                        MoPubRewardedVideos.showRewardedVideo("cba24206db20482db27b815b1deec598");
+                    }
+                }
+            });
+        }
+    
+        private void loadRewardedVideo() {
+            MoPubRewardedVideos.loadRewardedVideo("cba24206db20482db27b815b1deec598");
+        }
+    
+        @Override
+        public void onPause() {
+            super.onPause();
+            MoPub.onPause(this);
+        }
+    
+        @Override
+        public void onResume() {
+            super.onResume();
+            MoPub.onResume(this);
+        }
+    
+        @Override
+        public void onStart() {
+            super.onStart();
+            MoPub.onStart(this);
+        }
+    
+        @Override
+        public void onRestart() {
+            super.onRestart();
+            MoPub.onRestart(this);
+        }
+    
+        @Override
+        public void onStop() {
+            super.onStop();
+            MoPub.onStop(this);
+        }
+    
+        @Override
+        public void onDestroy() {
+            super.onDestroy();
+            MoPub.onDestroy(this);
+        }
+    
+        @Override
+        public void onBackPressed() {
+            super.onBackPressed();
+            MoPub.onBackPressed(this);
+        }
+    }
+
