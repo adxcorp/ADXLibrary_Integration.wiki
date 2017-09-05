@@ -1,6 +1,6 @@
 # Getting started with the ADXLibrary
 
-## 1) build.gradle
+### 1) build.gradle
     android {
         defaultConfig {
             manifestPlaceholders = [app_license: ""]
@@ -34,14 +34,14 @@
     }
 
 # Banner Integration
-## 1) XML 레이아웃에 아래와 같이 MoPubView를 선언합니다.
+### 1) XML 레이아웃에 아래와 같이 MoPubView를 선언합니다.
     <com.mopub.mobileads.MoPubView
         android:id="@+id/adview"
         android:layout_width="fill_parent"
         android:layout_height="50dp"
     />
 
-## 2) 배너를 로드하고, 종료 시 배너를 Destroy하도록 처리해줍니다.
+### 2) 배너를 로드하고, 종료 시 배너를 Destroy하도록 처리해줍니다.
     public class BannerActivity extends AppCompatActivity {
         private MoPubView mMoPubView;
     
@@ -91,7 +91,9 @@
 
 
 # Interstitial Integration
-## 1) 전면광고를 생성하고 보여주는 방식입니다. MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 완료되었을 때 보여줄 수 있습니다.
+### 1) 전면광고를 생성하고 보여주는 샘플 코드입니다.
+MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 완료되었을 때 보여줄 수 있습니다.
+
     public class InterstitialActivity extends AppCompatActivity {
         private MoPubInterstitial mMoPubInterstitial;
     
@@ -140,7 +142,7 @@
 
 
 # Native Ad Integration (한개의 View를 가져와 사용하는 경우)
-## Application
+### Application
     @Override
     public void onCreate() {
         super.onCreate();
@@ -158,7 +160,7 @@
         NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
     }
 
-## Activity (or Fragment)
+### Activity (or Fragment)
         private View mAdView;
         private NativeAd mNativeAd;
     
@@ -199,7 +201,7 @@
         };
 
 # Native Ad Integration (RecyclerView를 이용하는 경우)
-## Application
+### Application
     @Override
     public void onCreate() {
         super.onCreate();
@@ -216,7 +218,7 @@
                 .build());
     }
 
-## Activity (or Fragment)
+### Activity (or Fragment)
     private MoPubRecyclerAdapter mRecyclerAdapter;
     private RecyclerView mRecyclerView;
 
@@ -243,8 +245,12 @@
     }
 
 # Rewarded Video Ad Integration
-## 리워드 비디오의 경우 아래의 샘플코드를 참조하실 수 있으며, 주요 호출 흐름은 MoPubRewardedVideos.loadRewardedVideo를 호출하여 미리 비디오 광고를 preload해놓은 후 MoPubRewardedVideos.showRewardedVideo로 광고를 표시합니다. 사용자가 광고를 모두 시청 완료한 경우 onRewardedVideoCompleted 콜백이 올라오게 되므로 해당 콜백 내에서 리워드 지급 처리를 해주시면 됩니다.
-## Activity
+### 리워드 비디오의 주요 호출 흐름은 
+1) MoPubRewardedVideos.loadRewardedVideo를 호출하여 미리 비디오 광고를 preload해놓은 후 
+2) MoPubRewardedVideos.showRewardedVideo로 광고를 표시합니다. 
+3) 사용자가 광고를 모두 시청 완료한 경우 onRewardedVideoCompleted 콜백이 올라오게 되므로 해당 콜백 내에서 리워드 지급 처리를 해주시면 됩니다.
+
+### Activity
     public class RewardedVideoActivity extends AppCompatActivity {
         private Button mButton;
     
