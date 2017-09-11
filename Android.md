@@ -17,20 +17,20 @@
 
     dependencies {
         // 라이브러리 전체를 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.9.14'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.9.15'
 
         // 네이티브만 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.14'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.15'
 
         // 전면/배너만 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.14'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.15'
 
         // 리워드 비디오만 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.9.14'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.9.15'
 
         // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.14'
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.14'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.15'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.15'
     }
 
 # Banner Integration
