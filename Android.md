@@ -31,6 +31,11 @@
         // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
         compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.15'
         compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.15'
+
+        // Google Play Service Ads 10.2.4 버전을 사용합니다.
+        compile 'com.google.android.gms:play-services-ads:10.2.4'
+        // Facebook Audience Network SDK 4.25.0 
+        compile 'com.facebook.android:audience-network-sdk:4.25.0'
     }
 
 # Banner Integration
