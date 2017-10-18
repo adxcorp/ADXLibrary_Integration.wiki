@@ -17,20 +17,22 @@
 
     dependencies {
         // 라이브러리 전체를 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.9.16'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.9.18'
 
         // 네이티브만 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.16'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.18'
 
         // 전면/배너만 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.16'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.18'
+        // 한국 네트워크가 포함된 전면/배너 패키지
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.9.18'
 
         // 리워드 비디오만 포함할 경우
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.9.16'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.9.18'
 
         // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.16'
-        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.16'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.18'
+        compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.9.18'
 
         // Google Play Service Ads 10.2.4 버전을 사용합니다.
         compile 'com.google.android.gms:play-services-ads:10.2.4'
