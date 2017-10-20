@@ -24,7 +24,7 @@
 
         // 전면/배너만 포함할 경우
         compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.9.19'
-        // 한국 네트워크가 포함된 전면/배너 패키지
+        // 한국 네트워크가 포함된 전면/배너 패키지(추가 시 god@adxcorp.kr로 노티 필요)
         compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.9.19'
 
         // 리워드 비디오만 포함할 경우
