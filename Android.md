@@ -3,7 +3,7 @@
 ### 1) build.gradle
     android {
         defaultConfig {
-            manifestPlaceholders = [app_license: ""]
+            manifestPlaceholders = [app_license: "Key발급필요,연락요망"]
         }
     }
 
