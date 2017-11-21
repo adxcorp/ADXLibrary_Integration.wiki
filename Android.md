@@ -11,6 +11,7 @@
         // ... other project repositories
         jcenter()
         maven { url 'https://jitpack.io' }
+        maven { url 'https://maven.google.com' }
     }
 
     // ...
