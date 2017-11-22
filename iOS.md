@@ -191,21 +191,13 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
             self.nativeAd = nativeAd;
             self.nativeAd.delegate = self;
             
-            nativeAdView = [[NativeAdView alloc] initWithFrame:CGRectMake(0,
-                                                                          0,
-                                                                          [[UIScreen mainScreen]applicationFrame].size.width,
-                                                                          (126.f))];
-            nativeAdView.backgroundColor = [UIColor blueColor];
-            [[nativeAdView subviews] makeObjectsPerformSelector:@selector(removeFromSuperview)];
-            UIView *adView = [[NativeAdFactory sharedInstance] getNativeAdView:@"9ab55b93573b43869da0c47bd0780cd1"];
-            [nativeAdView addSubview:adView];
-            adView.frame = CGRectMake(0,
+            nativeAdView = [[NativeAdFactory sharedInstance] getNativeAdView:@"9ab55b93573b43869da0c47bd0780cd1"];
+            nativeAdView.frame = CGRectMake(0,
                                       280,
                                       [[UIScreen mainScreen]applicationFrame].size.width,
                                       (126.f));
             
-            [self.view addSubview:adView];
-            
+            [self.view addSubview:nativeAdView];
         }
     }
 
