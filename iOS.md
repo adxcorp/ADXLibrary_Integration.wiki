@@ -178,7 +178,7 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
         // native ad factory
         [[NativeAdFactory sharedInstance] addDelegate:self];
         
-        [[NativeAdFactory sharedInstance] loadAd:@"9ab55b93573b43869da0c47bd0780cd1"];
+        [[NativeAdFactory sharedInstance] loadAd:@"YOUR_AD_UNIT"];
     }
 
     - (void)viewWillDisappear:(BOOL)animated {
