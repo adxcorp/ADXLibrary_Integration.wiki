@@ -2,10 +2,7 @@
 If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 
 ## Podfile
-    pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git'
-    pod 'mopub-ios-sdk'
-    pod 'Google-Mobile-Ads-SDK'
-    pod 'FBAudienceNetwork'
+    pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git''
 
 # Project Setting
 ## Other Linker Flags
