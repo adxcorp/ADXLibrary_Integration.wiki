@@ -15,9 +15,9 @@
 	MoPub.loadInterstitialPluginsForAdUnits(allInterstitialAdUnits);
 	MoPub.loadRewardedVideoPluginsForAdUnits(allRewardedVideoAdUnits);
 	#elif UNITY_IPHONE
-	var allBannerAdUnits = new string[] { "a9bcfae03030442da3ed277aff98713c" };
-	var allInterstitialAdUnits = new string[] { "f6110c24fa8a4daf9c6159f5ea181e7d" };
-	var allRewardedVideoAdUnits = new string[] { "756f6366d71f4bef88ae55c5ac13ac36" };
+	var allBannerAdUnits = new string[] { "BANNER_ADUNIT_ID" };
+	var allInterstitialAdUnits = new string[] { "INTERSTITIAL_ADUNIT_ID" };
+	var allRewardedVideoAdUnits = new string[] { "REWARDEDVIDEO_ADUNIT_ID" };
 
 	MoPub.loadPluginsForAdUnits(allBannerAdUnits);
 	MoPub.loadPluginsForAdUnits(allInterstitialAdUnits);
@@ -26,19 +26,19 @@
 
 
 ### 2) 배너 로딩
-	MoPub.createBanner ("400b62ed4aba45fb9ba5161d9ca7a19f", MoPubAdPosition.BottomCenter);  
+	MoPub.createBanner ("BANNER_ADUNIT_ID", MoPubAdPosition.BottomCenter);  
 
 ## 3) 전면 광고
 ### 3-1) 전면 광고 로딩
-	MoPub.requestInterstitialAd ("0d771f85d6c84f2ab94d7163fdb5b58b");  
+	MoPub.requestInterstitialAd ("INTERSTITIAL_ADUNIT_ID");  
 ### 3-2) 전면 광고 출력
-	MoPub.showInterstitialAd ("0d771f85d6c84f2ab94d7163fdb5b58b");  
+	MoPub.showInterstitialAd ("INTERSTITIAL_ADUNIT_ID");  
 
 ## 4) 리워드 광고
 ### 4-1) 리워드 비디오 로딩
-	MoPub.requestInterstitialAd ("0d771f85d6c84f2ab94d7163fdb5b58b");  
+	MoPub.requestInterstitialAd ("REWARDEDVIDEO_ADUNIT_ID");  
 ### 4-2) 리워드 비디오 출력
-	MoPub.showRewardedVideo ("cba24206db20482db27b815b1deec598");  
+	MoPub.showRewardedVideo ("REWARDEDVIDEO_ADUNIT_ID");  
 
 ## 5) 콜백 리스트
 	- 첨부된 MoPubManager.cs를 통해 어떠한 콜백을 받을 수 있는지 알 수 있습니다.
