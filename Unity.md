@@ -24,8 +24,8 @@
 	MoPub.loadPluginsForAdUnits(allRewardedVideoAdUnits);
 	#endif  
 
-        // Intitialize Rewarded Video
-        MoPub.initializeRewardedVideo();
+	// Intitialize Rewarded Video
+	MoPub.initializeRewardedVideo();
 
 
 ### 2) 배너 로딩
