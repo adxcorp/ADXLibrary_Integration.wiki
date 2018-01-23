@@ -1,6 +1,13 @@
 # Getting started with the ADXLibrary
 If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 
+## Install git-lfs
+    1) git-lfs install
+    brew install git-lfs
+
+    2) please put this command at your project folder
+    git lfs install
+
 ## Podfile
     pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git'
 
