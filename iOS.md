@@ -12,11 +12,18 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
     pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git'
 
 ## Project Setting
-`<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>`
+
+### Info.plist
+        <key>NSAppTransportSecurity</key>
+        <dict>
+                <key>NSAllowsArbitraryLoads</key>
+                <true/>
+        </dict>
+
+### Build Settings
+        Enable Bitcode = NO
+
+
 
 # Banner Integration
 ## MyViewController.h
@@ -121,9 +128,9 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
         // Override point for customization after application launch.
         
         // register renderingViewClass
-        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"YOUR_AD_UNIT" renderingViewClass:[NativeAdView class]];
+        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
         // preload
-        [[NativeAdFactory sharedInstance] preloadAd:@"YOUR_AD_UNIT"];
+        [[NativeAdFactory sharedInstance] preloadAd:@"<YOUR_ADUNIT_ID_HERE>"];
         
         return YES;
     }
@@ -191,7 +198,7 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
         // native ad factory
         [[NativeAdFactory sharedInstance] addDelegate:self];
         
-        [[NativeAdFactory sharedInstance] loadAd:@"YOUR_AD_UNIT"];
+        [[NativeAdFactory sharedInstance] loadAd:@"<YOUR_ADUNIT_ID_HERE>"];
     }
 
     - (void)viewWillDisappear:(BOOL)animated {
@@ -200,14 +207,14 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
 
     #pragma mark - Native Ad Factory
     - (void)onSuccess:(NSString *)adUnitId nativeAd:(MPNativeAd *)nativeAd {
-        if([adUnitId isEqualToString:@"9ab55b93573b43869da0c47bd0780cd1"]) {
+        if([adUnitId isEqualToString:@"<YOUR_ADUNIT_ID_HERE>"]) {
             self.nativeAd = nativeAd;
             self.nativeAd.delegate = self;
             
-            nativeAdView = [[NativeAdFactory sharedInstance] getNativeAdView:@"9ab55b93573b43869da0c47bd0780cd1"];
+            nativeAdView = [[NativeAdFactory sharedInstance] getNativeAdView:@"<YOUR_ADUNIT_ID_HERE>"];
             nativeAdView.frame = CGRectMake(0,
                                       280,
-                                      [[UIScreen mainScreen]applicationFrame].size.width,
+                                      [[UIScreen mainScreen].bounds.size.width,
                                       (126.f));
             
             [self.view addSubview:nativeAdView];
@@ -225,7 +232,7 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
         // Override point for customization after application launch.
         
         // register renderingViewClass
-        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"YOUR_AD_UNIT" renderingViewClass:[NativeAdView class]];
+        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
         
         return YES;
     }
@@ -309,10 +316,13 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
 
 	    ...
 	    
-	    self.placer = [[NativeAdFactory sharedInstance] getCollectionViewAdPlacer:@"YOUR_AD_UNIT" collectionView:self.nativeCollectionView viewController:self viewSizeHandler:^CGSize(CGFloat maximumWidth) {
-	        CGFloat width = CGRectGetWidth(self.nativeCollectionView.bounds);
-	        return CGSizeMake(width, floor(width * 0.5225));
-	    }];
+	        self.placer = [[NativeAdFactory sharedInstance] getCollectionViewAdPlacer:@"<YOUR_ADUNIT_ID_HERE>"
+                                                               collectionView:self.mainCollectionView
+                                                               viewController:self
+                                                              viewSizeHandler:^CGSize(CGFloat maximumWidth) {
+                                                                  CGFloat width = [UIScreen mainScreen].bounds.size.width;
+                                                                  return CGSizeMake(width, floor(width * 0.5225));
+                                                              }];
 	    
-	    [self.placer loadAdsForAdUnitID:@"YOUR_AD_UNIT"];
+	    [self.placer loadAdsForAdUnitID:@"<YOUR_ADUNIT_ID_HERE>"];
 	}
