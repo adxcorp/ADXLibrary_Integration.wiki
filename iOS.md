@@ -28,41 +28,40 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 # Banner Integration
 ## MyViewController.h
 ```Objective-C
-    #import "MPAdView.h"
+#import "MPAdView.h"
 
-    @interface MyViewController : UIViewController <MPAdViewDelegate>
+@interface MyViewController : UIViewController <MPAdViewDelegate>
 
-    @property (nonatomic) MPAdView *adView;
+@property (nonatomic) MPAdView *adView;
 
-    @end
+@end
 ```
 ## MyViewController.m
 ```Objective-C
-    #import "MyViewController.h"
+#import "MyViewController.h"
 
-    @implementation MyViewController
+@implementation MyViewController
 
-    - (void)viewDidLoad {
-        // ... your other -viewDidLoad code ...
+- (void)viewDidLoad {
+    // ... your other -viewDidLoad code ...
 
-        self.adView = [[MPAdView alloc] initWithAdUnitId:@"<YOUR_ADUNIT_ID_HERE>"
+    self.adView = [[MPAdView alloc] initWithAdUnitId:@"<YOUR_ADUNIT_ID_HERE>"
                                                      size:MOPUB_BANNER_SIZE];
-        self.adView.delegate = self;
-        self.adView.frame = CGRectMake((self.view.bounds.size.width - MOPUB_BANNER_SIZE.width) / 2, 
-                                      self.view.bounds.size.height - MOPUB_BANNER_SIZE.height,
-                                      MOPUB_BANNER_SIZE.width, MOPUB_BANNER_SIZE.height);
-        [self.view addSubview:self.adView];
-        [self.adView loadAd];
-        [super viewDidLoad];
-    }
+    self.adView.delegate = self;
+    self.adView.frame = CGRectMake((self.view.bounds.size.width - MOPUB_BANNER_SIZE.width) / 2, 
+                                  self.view.bounds.size.height - MOPUB_BANNER_SIZE.height,
+                                  MOPUB_BANNER_SIZE.width, MOPUB_BANNER_SIZE.height);
+    [self.view addSubview:self.adView];
+    [self.adView loadAd];
+    [super viewDidLoad];
+}
 
-    #pragma mark - <MPAdViewDelegate>
-    - (UIViewController *)viewControllerForPresentingModalView {
-        return self;
-    }
-
-    ...
-    @end
+#pragma mark - <MPAdViewDelegate>
+- (UIViewController *)viewControllerForPresentingModalView {
+    return self;
+}
+...
+@end
 ```
 ## Receiving Additional Delegate Callbacks
 MPAdViewDelegate includes a variety of optional callbacks you can use to be notified of events, e.g. when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view. Check out the MPAdViewDelegate protocol in MPAdview.h for a list of these methods.
@@ -70,57 +69,57 @@ MPAdViewDelegate includes a variety of optional callbacks you can use to be noti
 ## Handling rotation
 If your application supports rotation, you can opt to forward orientation changes to the adView by calling -rotateToOrientation:. In some cases (e.g. iAd), the ad content may change its size upon rotation. To handle these cases properly, you will need to forward the orientation change, as well as resize and reposition.
 ```Objective-C
-    - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation
-                                    duration:(NSTimeInterval)duration {
-        [self.adView rotateToOrientation:toInterfaceOrientation];
-    }
+- (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation
+                                duration:(NSTimeInterval)duration {
+    [self.adView rotateToOrientation:toInterfaceOrientation];
+}
 
-    - (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
-        CGSize size = [self.adView adContentViewSize];
-        CGFloat centeredX = (self.view.bounds.size.width - size.width) / 2;
-        CGFloat bottomAlignedY = self.view.bounds.size.height - size.height;
-        self.adView.frame = CGRectMake(centeredX, bottomAlignedY, size.width, size.height);
-    }
+- (void)didRotateFromInterfaceOrientation:(UIInterfaceOrientation)fromInterfaceOrientation {
+    CGSize size = [self.adView adContentViewSize];
+    CGFloat centeredX = (self.view.bounds.size.width - size.width) / 2;
+    CGFloat bottomAlignedY = self.view.bounds.size.height - size.height;
+    self.adView.frame = CGRectMake(centeredX, bottomAlignedY, size.width, size.height);
+}
 ```
 # Interstitial Integration
 ## MyViewController.h
 ```Objective-C
-    #import "MPInterstitialAdController.h"
+#import "MPInterstitialAdController.h"
 
-    @interface MyViewController : UIViewController <MPInterstitialAdControllerDelegate>
+@interface MyViewController : UIViewController <MPInterstitialAdControllerDelegate>
 
-    @property (nonatomic, retain) MPInterstitialAdController *interstitial;
+@property (nonatomic, retain) MPInterstitialAdController *interstitial;
 
-    @end
+@end
 ```
 ## MyViewController.m
 ```Objective-C
-    #import "MyViewController.h"
+#import "MyViewController.h"
 
-    @implementation MyViewController
+@implementation MyViewController
 
-    // Our loadView implementation will pre-fetch our interstitial ad.
-    - (void)loadView {
-        // ... your other -loadView code ...
-        [self loadInterstitial];
+// Our loadView implementation will pre-fetch our interstitial ad.
+- (void)loadView {
+    // ... your other -loadView code ...
+    [self loadInterstitial];
+}
+
+- (void)loadInterstitial {
+    // Instantiate the interstitial using the class convenience method.
+    self.interstitial = [MPInterstitialAdController
+    interstitialAdControllerForAdUnitId:@"<YOUR_ADUNIT_ID_HERE>"];
+
+    // Fetch the interstitial ad.
+    [self.interstitial loadAd];
+}
+
+// Present the ad only after it is ready.
+- (void)levelDidEnd {
+    if (self.interstitial.ready) [self.interstitial showFromViewController:self];
+    else {
+        // The interstitial wasn't ready, so continue as usual.
     }
-
-    - (void)loadInterstitial {
-        // Instantiate the interstitial using the class convenience method.
-        self.interstitial = [MPInterstitialAdController
-            interstitialAdControllerForAdUnitId:@"<YOUR_ADUNIT_ID_HERE>"];
-
-        // Fetch the interstitial ad.
-        [self.interstitial loadAd];
-    }
-
-    // Present the ad only after it is ready.
-    - (void)levelDidEnd {
-        if (self.interstitial.ready) [self.interstitial showFromViewController:self];
-        else {
-            // The interstitial wasn't ready, so continue as usual.
-        }
-    }
+}
 ```
 ## Receiving optional delegate callbacks
 MPInterstitialAdControllerDelegate includes a variety of optional callbacks tthat you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear. Check out the MPInterstitialAdControllerDelegate in [MPInterstitialAdController.h](https://github.com/mopub/mopub-ios-sdk/blob/master/MoPubSDK/MPInterstitialAdController.h) for a list of these methods.
@@ -129,204 +128,202 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
 # Native Ad Integration (for retrive View)
 ## AppDelegate
 ```Objective-C
-    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-        // Override point for customization after application launch.
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // Override point for customization after application launch.
         
-        // register renderingViewClass
-        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
-        // preload
-        [[NativeAdFactory sharedInstance] preloadAd:@"<YOUR_ADUNIT_ID_HERE>"];
+    // register renderingViewClass
+    [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
+    // preload
+    [[NativeAdFactory sharedInstance] preloadAd:@"<YOUR_ADUNIT_ID_HERE>"];
         
-        return YES;
-    }
+    return YES;
+}
 ```
 ## Define the Layout of Your Ad
 ### YourNativeAdView.h
 ```Objective-C
-    @interface YourNativeAdView : UIView <MPNativeAdRendering>
+@interface YourNativeAdView : UIView <MPNativeAdRendering>
         
-    @property (strong, nonatomic) UILabel *titleLabel;
-    @property (strong, nonatomic) UILabel *mainTextLabel;
-    @property (strong, nonatomic) UILabel *callToActionLabel;
-    @property (strong, nonatomic) UIImageView *iconImageView;
-    @property (strong, nonatomic) UIImageView *mainImageView;
-    @property (strong, nonatomic) UIImageView *privacyInformationIconImageView;
+@property (strong, nonatomic) UILabel *titleLabel;
+@property (strong, nonatomic) UILabel *mainTextLabel;
+@property (strong, nonatomic) UILabel *callToActionLabel;
+@property (strong, nonatomic) UIImageView *iconImageView;
+@property (strong, nonatomic) UIImageView *mainImageView;
+@property (strong, nonatomic) UIImageView *privacyInformationIconImageView;
         
-    @end
+@end
 ```
 ### YoutNativeAdView.m
 ```Objective-C
+@implementation YourNativeAdView
+...
         
-    @implementation YourNativeAdView
-        
-    ...
-        
-    - (void)layoutSubviews
-    {
-        [super layoutSubviews];
-        // layout your views
-    }
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+    // layout your views
+}
 
-    - (UILabel *)nativeMainTextLabel
-    {
-        return self.mainTextLabel;
-    }
+- (UILabel *)nativeMainTextLabel
+{
+    return self.mainTextLabel;
+}
 
-    - (UILabel *)nativeTitleTextLabel
-    {
-        return self.titleLabel;
-    }
+- (UILabel *)nativeTitleTextLabel
+{
+    return self.titleLabel;
+}
 
-    - (UILabel *)nativeCallToActionTextLabel
-    {
-        return self.callToActionLabel;
-    }
+- (UILabel *)nativeCallToActionTextLabel
+{
+    return self.callToActionLabel;
+}
 
-    - (UIImageView *)nativeIconImageView
-    {
-        return self.iconImageView;
-    }
+- (UIImageView *)nativeIconImageView
+{
+    return self.iconImageView;
+}
 
-    - (UIImageView *)nativeMainImageView
-    {
-        return self.mainImageView;
-    }
+- (UIImageView *)nativeMainImageView
+{
+    return self.mainImageView;
+}
 
-    - (UIImageView *)nativePrivacyInformationIconImageView
-    {
-        return self.privacyInformationIconImageView;
-    }
-        
-    @end
+- (UIImageView *)nativePrivacyInformationIconImageView
+{
+    return self.privacyInformationIconImageView;
+}   
+
+@end
 ```
 ### MyViewController.m
 ```Objective-C
-    - (void)viewWillAppear:(BOOL)animated {
-        // native ad factory
-        [[NativeAdFactory sharedInstance] addDelegate:self];
+- (void)viewWillAppear:(BOOL)animated {
+    // native ad factory
+    [[NativeAdFactory sharedInstance] addDelegate:self];
         
-        [[NativeAdFactory sharedInstance] loadAd:@"<YOUR_ADUNIT_ID_HERE>"];
-    }
+    [[NativeAdFactory sharedInstance] loadAd:@"<YOUR_ADUNIT_ID_HERE>"];
+}
 
-    - (void)viewWillDisappear:(BOOL)animated {
-        [[NativeAdFactory sharedInstance] removeDelegate:self];
-    }
+- (void)viewWillDisappear:(BOOL)animated {
+    [[NativeAdFactory sharedInstance] removeDelegate:self];
+}
 
-    #pragma mark - Native Ad Factory
-    - (void)onSuccess:(NSString *)adUnitId nativeAd:(MPNativeAd *)nativeAd {
-        if([adUnitId isEqualToString:@"<YOUR_ADUNIT_ID_HERE>"]) {
-            self.nativeAd = nativeAd;
-            self.nativeAd.delegate = self;
+#pragma mark - Native Ad Factory
+- (void)onSuccess:(NSString *)adUnitId nativeAd:(MPNativeAd *)nativeAd {
+    if([adUnitId isEqualToString:@"<YOUR_ADUNIT_ID_HERE>"]) {
+        self.nativeAd = nativeAd;
+        self.nativeAd.delegate = self;
             
-            nativeAdView = [[NativeAdFactory sharedInstance] getNativeAdView:@"<YOUR_ADUNIT_ID_HERE>"];
-            nativeAdView.frame = CGRectMake(0,
+        nativeAdView = [[NativeAdFactory sharedInstance] getNativeAdView:@"<YOUR_ADUNIT_ID_HERE>"];
+        nativeAdView.frame = CGRectMake(0,
                                       280,
                                       [[UIScreen mainScreen].bounds.size.width,
                                       (126.f));
             
-            [self.view addSubview:nativeAdView];
-        }
+        [self.view addSubview:nativeAdView];
     }
+}
 
-    - (void)onFailure:(NSString *)adUnitId {
+- (void)onFailure:(NSString *)adUnitId {
         
-    }
+}
 
 ```
 # Native Ad Integration (for using Ad Placer)
 ## AppDelegate
 ```Objective-C
-    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-        // Override point for customization after application launch.
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // Override point for customization after application launch.
         
-        // register renderingViewClass
-        [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
+    // register renderingViewClass
+    [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
         
-        return YES;
-    }
+    return YES;
+}
 ```
 ## Define the Layout of Your Ad
 ### YourNativeAdView.h
 ```Objective-C
-    @interface YourNativeAdView : UIView <MPNativeAdRendering>
+@interface YourNativeAdView : UIView <MPNativeAdRendering>
         
-    @property (strong, nonatomic) UILabel *titleLabel;
-    @property (strong, nonatomic) UILabel *mainTextLabel;
-    @property (strong, nonatomic) UILabel *callToActionLabel;
-    @property (strong, nonatomic) UIImageView *iconImageView;
-    @property (strong, nonatomic) UIImageView *mainImageView;
-    @property (strong, nonatomic) UIImageView *privacyInformationIconImageView;
+@property (strong, nonatomic) UILabel *titleLabel;
+@property (strong, nonatomic) UILabel *mainTextLabel;
+@property (strong, nonatomic) UILabel *callToActionLabel;
+@property (strong, nonatomic) UIImageView *iconImageView;
+@property (strong, nonatomic) UIImageView *mainImageView;
+@property (strong, nonatomic) UIImageView *privacyInformationIconImageView;
         
-    @end
+@end
 ```
 ### YoutNativeAdView.m
 ```Objective-C        
-    @implementation YourNativeAdView
+@implementation YourNativeAdView
         
-    ...
+...
         
-    - (void)layoutSubviews
-    {
-        [super layoutSubviews];
-        // layout your views
-    }
+- (void)layoutSubviews
+{
+    [super layoutSubviews];
+    // layout your views
+}
 
-    - (UILabel *)nativeMainTextLabel
-    {
-        return self.mainTextLabel;
-    }
+- (UILabel *)nativeMainTextLabel
+{
+    return self.mainTextLabel;
+}
 
-    - (UILabel *)nativeTitleTextLabel
-    {
-        return self.titleLabel;
-    }
+- (UILabel *)nativeTitleTextLabel
+{
+    return self.titleLabel;
+}
 
-    - (UILabel *)nativeCallToActionTextLabel
-    {
-        return self.callToActionLabel;
-    }
+- (UILabel *)nativeCallToActionTextLabel
+{
+    return self.callToActionLabel;
+}
 
-    - (UIImageView *)nativeIconImageView
-    {
-        return self.iconImageView;
-    }
+- (UIImageView *)nativeIconImageView
+{
+    return self.iconImageView;
+}
 
-    - (UIImageView *)nativeMainImageView
-    {
-        return self.mainImageView;
-    }
+- (UIImageView *)nativeMainImageView
+{
+    return self.mainImageView;
+}
 
-    - (UIImageView *)nativePrivacyInformationIconImageView
-    {
-        return self.privacyInformationIconImageView;
-    }
+- (UIImageView *)nativePrivacyInformationIconImageView
+{
+    return self.privacyInformationIconImageView;
+}
         
-    @end
+@end
 ```
 ### MyViewController.h
 ```Objective-C
-	@interface CollectionNativeViewController : UIViewController<UICollectionViewDelegate, UICollectionViewDataSource>
+@interface CollectionNativeViewController : UIViewController<UICollectionViewDelegate, UICollectionViewDataSource>
 
-	@property (weak, nonatomic) IBOutlet UICollectionView *nativeCollectionView;
+@property (weak, nonatomic) IBOutlet UICollectionView *nativeCollectionView;
 
-	@end
+@end
 ```
 ### MyViewController.m
 ```Objective-C
-	@interface CollectionNativeViewController ()
+@interface CollectionNativeViewController ()
 
-	@property (nonatomic, strong) MPCollectionViewAdPlacer *placer;
+@property (nonatomic, strong) MPCollectionViewAdPlacer *placer;
 
-	@end
+@end
 
-        ...
+...
 
-	- (void)viewDidLoad {
-	    [super viewDidLoad];
+- (void)viewDidLoad {
+    [super viewDidLoad];
 
-	    ...
+    ...
 	    
-	        self.placer = [[NativeAdFactory sharedInstance] getCollectionViewAdPlacer:@"<YOUR_ADUNIT_ID_HERE>"
+    self.placer = [[NativeAdFactory sharedInstance] getCollectionViewAdPlacer:@"<YOUR_ADUNIT_ID_HERE>"
                                                                collectionView:self.mainCollectionView
                                                                viewController:self
                                                               viewSizeHandler:^CGSize(CGFloat maximumWidth) {
@@ -334,6 +331,6 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
                                                                   return CGSizeMake(width, floor(width * 0.5225));
                                                               }];
 	    
-	    [self.placer loadAdsForAdUnitID:@"<YOUR_ADUNIT_ID_HERE>"];
-	}
+    [self.placer loadAdsForAdUnitID:@"<YOUR_ADUNIT_ID_HERE>"];
+}
 ```
