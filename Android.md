@@ -1,12 +1,12 @@
 # Getting started with the ADXLibrary
 
 ### 1) build.gradle
+```Java
     android {
         defaultConfig {
             manifestPlaceholders = [app_license: "Key발급필요,연락요망"]
         }
     }
-
     repositories {
         // ... other project repositories
         jcenter()
@@ -40,16 +40,18 @@
         // Facebook Audience Network SDK 4.25.0 버전을 사용합니다.
         compile 'com.facebook.android:audience-network-sdk:4.25.0'
     }
-
+```
 # Banner Integration
 ### 1) XML 레이아웃에 아래와 같이 MoPubView를 선언합니다.
+```Java
     <com.mopub.mobileads.MoPubView
         android:id="@+id/adview"
         android:layout_width="fill_parent"
         android:layout_height="50dp"
     />
-
+```
 ### 2) 배너를 로드하고, 종료 시 배너를 Destroy하도록 처리해줍니다.
+```Java
     public class BannerActivity extends AppCompatActivity {
         private MoPubView mMoPubView;
     
@@ -96,12 +98,12 @@
             mMoPubView.destroy();
         }
     }
-
+```
 
 # Interstitial Integration
 ### 1) 전면광고를 생성하고 보여주는 샘플 코드입니다.
 MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 완료되었을 때 보여줄 수 있습니다.
-
+```Java
     public class InterstitialActivity extends AppCompatActivity {
         private MoPubInterstitial mMoPubInterstitial;
     
@@ -147,10 +149,11 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
             mMoPubInterstitial.destroy();
         }
     }
-
+```
 
 # Native Ad Integration (한개의 View를 가져와 사용하는 경우)
 ### Application
+```Java
     @Override
     public void onCreate() {
         super.onCreate();
@@ -167,8 +170,9 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
                 .build());
         NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
     }
-
+```
 ### Activity (or Fragment)
+```Java
         private View mAdView;
         private NativeAd mNativeAd;
     
@@ -207,9 +211,10 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
             public void onFailure(String s) {
             }
         };
-
+```
 # Native Ad Integration (RecyclerView를 이용하는 경우)
 ### Application
+```Java
     @Override
     public void onCreate() {
         super.onCreate();
@@ -225,8 +230,9 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
                 .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
                 .build());
     }
-
+```
 ### Activity (or Fragment)
+```Java
     private MoPubRecyclerAdapter mRecyclerAdapter;
     private RecyclerView mRecyclerView;
 
@@ -251,7 +257,7 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
         super.onDestroy();
         mRecyclerAdapter.destroy();
     }
-
+```
 # Rewarded Video Ad Integration
 ### 리워드 비디오의 주요 호출 흐름은 
 1) MoPubRewardedVideos.loadRewardedVideo를 호출하여 미리 비디오 광고를 preload해놓은 후 
@@ -259,6 +265,7 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
 3) 사용자가 광고를 모두 시청 완료한 경우 onRewardedVideoCompleted 콜백이 올라오게 되므로 해당 콜백 내에서 리워드 지급 처리를 해주시면 됩니다.
 
 ### Activity
+```Java
     public class RewardedVideoActivity extends AppCompatActivity {
         private Button mButton;
     
@@ -376,4 +383,4 @@ MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 
             MoPub.onBackPressed(this);
         }
     }
-
+```
