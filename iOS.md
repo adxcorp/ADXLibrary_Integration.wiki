@@ -11,6 +11,13 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 ## Podfile
     pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git'
 
+## Project Setting
+`<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>`
+
 # Banner Integration
 ## MyViewController.h
     #import "MPAdView.h"
