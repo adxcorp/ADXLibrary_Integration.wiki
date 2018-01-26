@@ -39,7 +39,7 @@
 
 ## 4) 리워드 광고
 ### 4-1) 리워드 비디오 로딩
-	MoPub.requestInterstitialAd ("REWARDEDVIDEO_ADUNIT_ID");  
+	MoPub.requestRewardedVideo ("REWARDEDVIDEO_ADUNIT_ID");  
 ### 4-2) 리워드 비디오 출력
 	MoPub.showRewardedVideo ("REWARDEDVIDEO_ADUNIT_ID");  
 
