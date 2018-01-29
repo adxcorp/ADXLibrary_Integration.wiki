@@ -65,8 +65,8 @@ MoPub.showRewardedVideo ("REWARDEDVIDEO_ADUNIT_ID");
 ```
 
 ## 5) 콜백 리스트
-```C#
 - 첨부된 MoPubManager.cs를 통해 어떠한 콜백을 받을 수 있는지 알 수 있습니다.
+```C#
 // Fired when an ad loads in the banner. Includes the ad height.
 public static event Action<float> onAdLoadedEvent;
 	
