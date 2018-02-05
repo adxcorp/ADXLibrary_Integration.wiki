@@ -14,8 +14,9 @@ activity.Call ("runOnUiThread", new AndroidJavaRunnable(() => {
 ## Integration
 기본적인 코드는 아래와 같습니다.
 
-### 0) APP License 입력
-PlugIns/Android/ADXLibraryConfig/AndroidManifest.xml에 제공받은 app license를 입력합니다.
+### 0) AndroidManifest.xml 수정
+1. PlugIns/Android/ADXLibraryConfig/AndroidManifest.xml에 제공받은 app license를 입력합니다.
+2. ${applicationId}를 현재 사용하는 패키지명으로 수정합니다.
 
 ### 1) 초기화
 ```C#
