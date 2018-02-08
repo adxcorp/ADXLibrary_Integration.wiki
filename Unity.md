@@ -1,4 +1,4 @@
-## Notice
+# Notice
 - 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 GoogleMobileAds, PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
 - 모든 Function은 Android UI Thread에서 호출되어야 합니다.
 - Android UI Thread에서 Function을 호출하는 방법은 아래와 같습니다.
@@ -11,14 +11,13 @@ activity.Call ("runOnUiThread", new AndroidJavaRunnable(() => {
 ```
 
 
-## Integration
-기본적인 코드는 아래와 같습니다.
+# Integration
 
-### 0) AndroidManifest.xml 수정
-1. PlugIns/Android/ADXLibraryConfig/AndroidManifest.xml의 app_license value에 제공받은 app license를 입력합니다.
-2. com.adxcorp.adsample을 현재 사용하는 패키지명으로 수정합니다.
+### 1) AndroidManifest.xml 수정
+- PlugIns/Android/ADXLibraryConfig/AndroidManifest.xml의 app_license value에 제공받은 app license를 입력합니다.
+- com.adxcorp.adsample을 현재 사용하는 패키지명으로 수정합니다.
 
-### 1) 초기화
+### 2) 초기화
 ```C#
 #if UNITY_ANDROID
 var allBannerAdUnits = new string[] { "BANNER_ADUNIT_ID" };
@@ -39,37 +38,37 @@ MoPub.loadPluginsForAdUnits(allRewardedVideoAdUnits);
 #endif  
 ```
 
-### 2) 배너 로딩
+# Banner
 ```C#
 MoPub.createBanner ("BANNER_ADUNIT_ID", MoPubAdPosition.BottomCenter);  
 ```
 
-## 3) 전면 광고
-### 3-1) 전면 광고 로딩
+# Interstitial
+#### 1) 전면 광고 로딩
 ```C#
 MoPub.requestInterstitialAd ("INTERSTITIAL_ADUNIT_ID");  
 ```
-### 3-2) 전면 광고 출력
+#### 2) 전면 광고 출력
 ```C#
 MoPub.showInterstitialAd ("INTERSTITIAL_ADUNIT_ID");  
 ```
 
-## 4) 리워드 광고
-### 4-1) 리워드 비디오 초기화
+# Rewarded Video
+#### 1) 리워드 비디오 초기화
 ```C#
 MoPub.initializeRewardedVideo();
 ```
-### 4-2) 리워드 비디오 로딩
+#### 2) 리워드 비디오 로딩
 ```C#
 MoPub.requestRewardedVideo ("REWARDEDVIDEO_ADUNIT_ID");  
 ```
-### 4-3) 리워드 비디오 출력
+#### 3) 리워드 비디오 출력
 ```C#
 MoPub.showRewardedVideo ("REWARDEDVIDEO_ADUNIT_ID");  
 ```
 
-## 5) 콜백 리스트
-- 첨부된 MoPubManager.cs를 통해 어떠한 콜백을 받을 수 있는지 알 수 있습니다.
+# CallBack
+첨부된 MoPubManager.cs를 통해 어떠한 콜백을 받을 수 있는지 알 수 있습니다.
 ```C#
 // Fired when an ad loads in the banner. Includes the ad height.
 public static event Action<float> onAdLoadedEvent;
@@ -132,5 +131,10 @@ public static event Action<string> onRewardedVideoClosedEvent;
 public static event Action<string> onRewardedVideoLeavingApplicationEvent;  
 ```
 
-## 6) 상세 가이드
-https://www.mopub.com/resources/docs/unity-engine-integration/
+
+> #### 상세 가이드
+>
+> https://www.mopub.com/resources/docs/unity-engine-integration/
+
+
+
