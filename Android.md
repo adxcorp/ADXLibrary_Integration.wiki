@@ -1,5 +1,13 @@
 # Getting started with the ADXLibrary
 
+
+### Latest ADXLibrary
+
+    Version : 1.10.4
+
+    Release Date : 2018/02/06
+
+
 ### 1) build.gradle
 ```Java
 android {
