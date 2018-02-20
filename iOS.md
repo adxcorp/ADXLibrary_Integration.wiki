@@ -1,5 +1,14 @@
+
+
+
 # Getting started with the ADXLibrary
 If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
+
+## Latest ADXLibrary
+
+    Version : 1.4.1
+
+    Release Date : 2018/01/03
 
 ## Install git-lfs
     1) git-lfs install
