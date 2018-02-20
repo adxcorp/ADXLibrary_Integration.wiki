@@ -29,6 +29,9 @@
 ### Build Settings
     Enable Bitcode = NO
 
+### Pods Build Settings
+    Other Linker Flags = add -ObjC 
+
 # Banner Integration
 ## MyViewController.swift
 ```Swift
