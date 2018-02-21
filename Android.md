@@ -5,7 +5,7 @@
 
     Version : 1.10.5
 
-    Released Date : 2018/02/21
+    Release Date : 2018/02/21
 
 
 ### 1) build.gradle
