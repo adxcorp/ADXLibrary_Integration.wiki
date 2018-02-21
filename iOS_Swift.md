@@ -29,7 +29,7 @@
 ### Build Settings
     Enable Bitcode = NO
 
-### Pods Build Settings
+### Pods ADXLibrary Target Build Settings
     Other Linker Flags = add -ObjC 
 
 # Banner Integration
