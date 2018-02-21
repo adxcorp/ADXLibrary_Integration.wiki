@@ -13,6 +13,13 @@ activity.Call ("runOnUiThread", new AndroidJavaRunnable(() => {
 
 # Integration
 
+
+### 0) Latest ADXLibrary
+
+    Version : 1.2.1
+
+    Release Date : 2018/02/07
+
 ### 1) AndroidManifest.xml 수정
 - PlugIns/Android/ADXLibraryConfig/AndroidManifest.xml의 app_license value에 제공받은 app license를 입력합니다.
 - com.adxcorp.adsample을 현재 사용하는 패키지명으로 수정합니다.
