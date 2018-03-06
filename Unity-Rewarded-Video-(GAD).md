@@ -1,4 +1,4 @@
-### Initialize, set Callback
+### Initialize, set callback
 
 ``` C#
 // Use this for initialization
@@ -29,6 +29,7 @@ void Start () {
 
 ### Load Ad Data
 
+#### 1) Vungle 미사용
 ```C#
 private void RequestRewardedVideo() {
 	#if UNITY_ANDROID
@@ -39,8 +40,6 @@ private void RequestRewardedVideo() {
 	string adUnitId = "unexpected_platform";
 	#endif
 
-
-	VungleRewardedVideoMediationExtras extras = new VungleRewardedVideoMediationExtras();
 	#if UNITY_ANDROID
 	extras.SetAllPlacements(new string[] { "<YOUR_VUNGLE_PLACEMENT01>", "<YOUR_VUNGLE_PLACEMENT02>" });
 	#elif UNITY_IPHONE
@@ -48,10 +47,37 @@ private void RequestRewardedVideo() {
 	#endif
 
 	// Create an empty ad request.
+        AdRequest request = new AdRequest.Builder().Build();
+        // Load the rewarded video ad with the request.
+        this.rewardBasedVideo.LoadAd(request, adUnitId);
+}
+```
+
+#### 2) Vungle 사용
+```C#
+private void RequestRewardedVideo() {
+	#if UNITY_ANDROID
+	string adUnitId = "<YOUR_ANDROID_ADUNIT_ID>";
+	#elif UNITY_IPHONE
+	string adUnitId = "<YOUR_IOS_ADUNIT_ID>";
+	#else
+	string adUnitId = "unexpected_platform";
+	#endif
+
+	#if UNITY_ANDROID
+	extras.SetAllPlacements(new string[] { "<YOUR_VUNGLE_PLACEMENT01>", "<YOUR_VUNGLE_PLACEMENT02>" });
+	#elif UNITY_IPHONE
+	extras.SetAllPlacements(new string[] { "<YOUR_VUNGLE_PLACEMENT01>", "<YOUR_VUNGLE_PLACEMENT02>" });
+	#endif
+
+	// Create an empty ad request.
+	VungleRewardedVideoMediationExtras extras = new VungleRewardedVideoMediationExtras();
 	AdRequest request = new AdRequest.Builder().AddMediationExtras(extras).Build();
 	this.rewardBasedVideo.LoadAd(request, adUnitId);
 }
 ```
+
+
 
 
 ### Show Rewarded Video
