@@ -1,27 +1,22 @@
 
-# Notice
+## 1.Notice
 
-
-
-
-## 0. Notice
-
-### Latest ADXLibrary
+### 1) Latest ADXLibrary
 
     Version : 1.0.0
 
     Release Date : 2018/03/06
 
-### GooglePlayServiceResolver
+### 2) GooglePlayServiceResolver
 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 GoogleMobileAds, PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
 
-### Xcode Project
+### 3) Xcode Project
 Project > General > Linked Frameworks and Libraries > libsqlite3.tbd 추가
 
 
 ## 2. 샘플코드
 
-### Initialize, set callback
+### 1) Initialize, set callback
 
 ``` C#
 // Use this for initialization
@@ -50,7 +45,7 @@ void Start () {
 ```
 
 
-### Load Ad Data
+### 2) Load Ad Data
 
 ```C#
 private void RequestRewardedVideo() {
@@ -78,7 +73,7 @@ private void RequestRewardedVideo() {
 
 
 
-### Show Rewarded Video
+### 3) Show Rewarded Video
 ```C#
 public void GameOver() {
 	if (rewardBasedVideo.IsLoaded()) {
@@ -88,7 +83,7 @@ public void GameOver() {
 ```
 
 
-### Callback function
+### 4) Callback function
 ```C#
 public void HandleRewardBasedVideoLoaded(object sender, EventArgs args) {
 	MonoBehaviour.print("HandleRewardBasedVideoLoaded event received");
