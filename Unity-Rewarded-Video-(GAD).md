@@ -1,7 +1,7 @@
 
 ## 1.Notice
 
-### 1) Latest ADXLibrary
+### 1) Latest ADXGADLibrary for Unity
 
     Version : 1.0.0
 
