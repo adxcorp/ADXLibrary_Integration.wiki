@@ -1,3 +1,26 @@
+
+# Notice
+
+
+
+
+## 0. Notice
+
+### Latest ADXLibrary
+
+    Version : 1.0.0
+
+    Release Date : 2018/03/06
+
+### GooglePlayServiceResolver
+GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 GoogleMobileAds, PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
+
+### Xcode Project
+Project > General > Linked Frameworks and Libraries > libsqlite3.tbd 추가
+
+
+## 2. 샘플코드
+
 ### Initialize, set callback
 
 ``` C#
@@ -29,31 +52,6 @@ void Start () {
 
 ### Load Ad Data
 
-#### 1) Vungle 미사용
-```C#
-private void RequestRewardedVideo() {
-	#if UNITY_ANDROID
-	string adUnitId = "<YOUR_ANDROID_ADUNIT_ID>";
-	#elif UNITY_IPHONE
-	string adUnitId = "<YOUR_IOS_ADUNIT_ID>";
-	#else
-	string adUnitId = "unexpected_platform";
-	#endif
-
-	#if UNITY_ANDROID
-	extras.SetAllPlacements(new string[] { "<YOUR_VUNGLE_PLACEMENT01>", "<YOUR_VUNGLE_PLACEMENT02>" });
-	#elif UNITY_IPHONE
-	extras.SetAllPlacements(new string[] { "<YOUR_VUNGLE_PLACEMENT01>", "<YOUR_VUNGLE_PLACEMENT02>" });
-	#endif
-
-	// Create an empty ad request.
-        AdRequest request = new AdRequest.Builder().Build();
-        // Load the rewarded video ad with the request.
-        this.rewardBasedVideo.LoadAd(request, adUnitId);
-}
-```
-
-#### 2) Vungle 사용
 ```C#
 private void RequestRewardedVideo() {
 	#if UNITY_ANDROID
@@ -122,3 +120,9 @@ public void HandleRewardBasedVideoLeftApplication(object sender, EventArgs args)
 	MonoBehaviour.print("HandleRewardBasedVideoLeftApplication event received");
 }
 ```
+
+## 3. 참고자료
+
+그 외 상세한 내용을 확인하시려면 아래 AdMob 가이드 문서를 확인해주시기 바랍니다.
+
+https://developers.google.com/admob/unity/
