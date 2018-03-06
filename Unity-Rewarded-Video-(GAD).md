@@ -22,6 +22,17 @@ Project > General > Linked Frameworks and Libraries > libsqlite3.tbd 추가
 // Use this for initialization
 void Start () {
 
+	#if UNITY_ANDROID
+	string appId = "<YOUR_ANDROID_APP_ID>";
+	#elif UNITY_IPHONE
+	string appId = "<YOUR_IOS_APP_ID>";
+	#else
+	string appId = "unexpected_platform";
+	#endif
+
+	// Initialize the Google Mobile Ads SDK.
+	MobileAds.Initialize(appId);
+
 	// Get singleton reward based video ad reference.
 	this.rewardBasedVideo = RewardBasedVideoAd.Instance;
 
