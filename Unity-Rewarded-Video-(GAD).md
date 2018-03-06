@@ -57,6 +57,7 @@ private void RequestRewardedVideo() {
 	string adUnitId = "unexpected_platform";
 	#endif
 
+	VungleRewardedVideoMediationExtras extras = new VungleRewardedVideoMediationExtras();
 	#if UNITY_ANDROID
 	extras.SetAllPlacements(new string[] { "<YOUR_VUNGLE_PLACEMENT01>", "<YOUR_VUNGLE_PLACEMENT02>" });
 	#elif UNITY_IPHONE
@@ -64,7 +65,6 @@ private void RequestRewardedVideo() {
 	#endif
 
 	// Create an empty ad request.
-	VungleRewardedVideoMediationExtras extras = new VungleRewardedVideoMediationExtras();
 	AdRequest request = new AdRequest.Builder().AddMediationExtras(extras).Build();
 	this.rewardBasedVideo.LoadAd(request, adUnitId);
 }
