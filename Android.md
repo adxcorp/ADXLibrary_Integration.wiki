@@ -3,9 +3,9 @@
 
 ### Latest ADXLibrary
 
-    Version : 1.10.5
+    Version : 1.10.7
 
-    Release Date : 2018/02/21
+    Release Date : 2018/02/28
 
 
 ### 1) build.gradle
