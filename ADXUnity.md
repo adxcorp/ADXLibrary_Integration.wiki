@@ -103,7 +103,7 @@ if (rewardBasedVideo.IsLoaded()) {
 ```
 
 # CallBack
-#### Banner
+#### - Banner
 ```C#
 // Fired when an ad loads in the banner. Includes the ad height.
 public static event Action<float> onAdLoadedEvent;
@@ -120,7 +120,7 @@ public static event Action<string> onAdExpandedEvent;
 // Android only. Fired when a banner ad collapses back to its initial size
 public static event Action<string> onAdCollapsedEvent;
 ```
-#### Interstitial
+#### - Interstitial
 ```C#
 // Fired when an interstitial ad is loaded and ready to be shown
 public static event Action<string> onInterstitialLoadedEvent;
@@ -140,7 +140,7 @@ public static event Action<string> onInterstitialShownEvent;
 // Android only. Fired when an interstitial ad is clicked
 public static event Action<string> onInterstitialClickedEvent;
 ```
-#### Rewarded Video
+#### - Rewarded Video
 ```C#
 // Ad event fired when the reward based video ad has been received.
 event EventHandler<EventArgs> OnAdLoaded;
