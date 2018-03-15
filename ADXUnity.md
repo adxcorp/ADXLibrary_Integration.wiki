@@ -25,7 +25,7 @@ activity.Call ("runOnUiThread", new AndroidJavaRunnable(() => {
 - ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
 
 ### 2) 초기화
-#### Banner, Interstitial
+#### - Banner, Interstitial
 ```C#
 #if UNITY_ANDROID
 var allBannerAdUnits = new string[] { "<BANNER_ADUNIT_ID>" };
@@ -42,7 +42,7 @@ MoPub.loadPluginsForAdUnits(allBannerAdUnits);
 MoPub.loadPluginsForAdUnits(allInterstitialAdUnits);
 #endif  
 ```
-#### RewardedVideo
+#### - RewardedVideo
 ```C#
 #if UNITY_ANDROID
 string appId = "<YOUR_ANDROID_APP_ID>";
