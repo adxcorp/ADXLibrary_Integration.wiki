@@ -108,7 +108,7 @@ public class BannerActivity extends AppCompatActivity {
 ```
 
 # Interstitial Integration
-### 1) 전면광고를 생성하고 보여주는 샘플 코드입니다.
+### 전면광고를 생성하고 보여주는 샘플 코드입니다.
 MoPubInterstitial을 생성한 후 Listener를 설정하고 load 후, 로드가 완료되었을 때 보여줄 수 있습니다.
 ```Java
 public class InterstitialActivity extends AppCompatActivity {
@@ -157,7 +157,27 @@ public class InterstitialActivity extends AppCompatActivity {
     }
 }
 ```
+# AppWall Integration
+```Java
+import com.mopub.nativeads.AppWallFactory;
 
+public class AppWallActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_app_wall);
+        ButterKnife.bind(this);
+
+        AppWallFactory.init(this, APP_ID, UNIT_ID);
+        AppWallFactory.preloadAppWall();
+    }
+
+
+    @OnClick(R.id.btn_app_wall)
+    public void onAppWall() {
+        AppWallFactory.showAppWall(this);
+    }
+```
 # Native Ad Integration (한개의 View를 가져와 사용하는 경우)
 ### Application
 ```Java
