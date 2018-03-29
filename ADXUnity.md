@@ -18,6 +18,9 @@ AdRequest request = new AdRequest.Builder()
 
 ```
 # Add test device
+**※ 유의사항 : 테스트중 가급적이면 테스트 디바이스를 등록하여 사용해주시기 바랍니다.**
+
+
 ADXLibrary를 적용하여 광고를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
 #### - Android
