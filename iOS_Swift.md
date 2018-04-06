@@ -32,6 +32,9 @@
 ### Pods ADXLibrary Target Build Settings
     Other Linker Flags = add -ObjC 
 
+### Framework 포함
+Link Binary With Libraries 옵션에 ADXLibrary 밑의 Frameworks 중, FBAudienceNetwork.framework을 제외한 나머지 라이브러리들을 추가합니다.
+
 # Banner Integration
 ## MyViewController.swift
 ```Swift
