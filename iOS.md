@@ -6,9 +6,9 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 
 ## Latest ADXLibrary
 
-    Version : 1.4.1
+    Version : 1.4.2
 
-    Release Date : 2018/01/03
+    Release Date : 2018/04/13
 
 ## Install git-lfs
     1) git-lfs install
@@ -341,5 +341,162 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
                                                               }];
 	    
     [self.placer loadAdsForAdUnitID:@"<YOUR_ADUNIT_ID_HERE>"];
+}
+```
+
+# Rewarded Video Ad Integration
+If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case. 
+```Objective-C
+#import <MoPub.h>
+
+@import GoogleMobileAds;
+@import VungleAdapter;
+
+@interface ADXRewardViewController () <MPRewardedVideoDelegate, GADRewardBasedVideoAdDelegate>
+
+@end
+
+@implementation ADXRewardViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // Do any additional setup after loading the view.
+    if (IS_MOPUB) {
+        [self initMoPub];
+    } else {
+        [self initAdMob];
+    }
+}
+
+- (void)initAdMob {
+    [GADRewardBasedVideoAd sharedInstance].delegate = self;
+    [self loadAdAdMob];
+}
+
+- (void)initMoPub {
+    [[MoPub sharedInstance] initializeRewardedVideoWithGlobalMediationSettings:nil delegate:self];
+    [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
+}
+
+- (void)loadAdAdMob {
+    GADRequest *request = [GADRequest request];
+    VungleAdNetworkExtras *extras = [[VungleAdNetworkExtras alloc] init];
+    
+    NSMutableArray *placements = [[NSMutableArray
+                                   alloc]initWithObjects:@"<VUNGLE PLACEMENT ID 01 HERE>", @"<VUNGLE PLACEMENT ID 02 HERE>", nil];
+    extras.allPlacements = placements;
+    [request registerAdNetworkExtras:extras];
+    request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
+    
+    [[GADRewardBasedVideoAd sharedInstance] loadRequest:request
+                                           withAdUnitID:@"<YOUR AD UNIT ID HERE>"];
+}
+
+- (void)loadMoPub {
+    [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
+}
+
+- (IBAction)selectShowAd:(id)sender {
+    
+    if (IS_MOPUB) {
+        if ([MPRewardedVideo hasAdAvailableForAdUnitID:REWARDEDVIDEO_AD_UNIT_ID]) {
+            [MPRewardedVideo presentRewardedVideoAdForAdUnitID:REWARDEDVIDEO_AD_UNIT_ID fromViewController:self withReward:nil customData:nil];
+        } else {
+            [self loadMoPub];
+        }
+    } else {
+        if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
+            NSLog(@"isReady");
+            [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
+        } else {
+            NSLog(@"isNOTReady");
+            [self loadAdAdMob];
+        }
+    }
+}
+
+#pragma mark - GADRewardBasedVideoAdDelegate
+
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd didRewardUserWithReward:(GADAdReward *)reward {
+    NSString *rewardMessage = [NSString stringWithFormat:@"Reward received %@ , amount %lf"
+                               , rewardBasedVideoAd.adNetworkClassName
+                               , [reward.amount doubleValue]];
+    NSLog(@"rewardMessage : %@", rewardMessage);
+}
+
+- (void)rewardBasedVideoAdDidReceiveAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+    NSLog(@"Reward based video ad is received.[%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+- (void)rewardBasedVideoAdDidOpen:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+    NSLog(@"Opened reward based video ad. [%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+- (void)rewardBasedVideoAdDidStartPlaying:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+    NSLog(@"Reward based video ad started playing.[%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+- (void)rewardBasedVideoAdDidCompletePlaying:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+    NSLog(@"Reward based video ad has completed. [%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+- (void)rewardBasedVideoAdDidClose:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+    NSLog(@"Reward based video ad is closed. [%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+- (void)rewardBasedVideoAdWillLeaveApplication:(GADRewardBasedVideoAd *)rewardBasedVideoAd {
+    NSLog(@"Reward based video ad will leave application. [%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+- (void)rewardBasedVideoAd:(GADRewardBasedVideoAd *)rewardBasedVideoAd
+    didFailToLoadWithError:(NSError *)error {
+    NSLog(@"Reward based video ad failed to load. [%@]", rewardBasedVideoAd.adNetworkClassName);
+}
+
+
+#pragma mark - MPRewardedVideoDelegate
+
+- (void)rewardedVideoAdDidLoadForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdDidFailToLoadForAdUnitID:(NSString *)adUnitID error:(NSError *)error {
+    NSLog(@"adUnitID : %@\nerror : %@", adUnitID, error.localizedDescription);
+}
+
+- (void)rewardedVideoAdDidExpireForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdDidFailToPlayForAdUnitID:(NSString *)adUnitID error:(NSError *)error {
+    NSLog(@"adUnitID : %@\n error : %@", adUnitID, error.localizedDescription);
+}
+
+- (void)rewardedVideoAdWillAppearForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdDidAppearForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdWillDisappearForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdDidDisappearForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdDidReceiveTapEventForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdWillLeaveApplicationForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"adUnitID : %@", adUnitID);
+}
+
+- (void)rewardedVideoAdShouldRewardForAdUnitID:(NSString *)adUnitID reward:(MPRewardedVideoReward *)reward {
+    NSLog(@"adUnitID : %@\n reward : %@", adUnitID, reward.currencyType);
 }
 ```
