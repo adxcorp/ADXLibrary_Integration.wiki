@@ -346,6 +346,16 @@ MPInterstitialAdControllerDelegate includes a variety of optional callbacks ttha
 
 # Rewarded Video Ad Integration
 If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case. 
+## AppDelegate (Only AdMob)
+```Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // Override point for customization after application launch.
+    [GADMobileAds configureWithApplicationID:@"<YOUR APP ID HERE>"];
+    
+    return YES;
+}
+```
+### MyViewController.m
 ```Objective-C
 #import <MoPub.h>
 
@@ -370,7 +380,7 @@ If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case.
 
 - (void)initAdMob {
     [GADRewardBasedVideoAd sharedInstance].delegate = self;
-    [self loadAdAdMob];
+    [self loadAdMob];
 }
 
 - (void)initMoPub {
@@ -378,7 +388,7 @@ If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case.
     [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
 }
 
-- (void)loadAdAdMob {
+- (void)loadAdMob {
     GADRequest *request = [GADRequest request];
     VungleAdNetworkExtras *extras = [[VungleAdNetworkExtras alloc] init];
     
@@ -392,17 +402,13 @@ If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case.
                                            withAdUnitID:@"<YOUR AD UNIT ID HERE>"];
 }
 
-- (void)loadMoPub {
-    [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
-}
-
 - (IBAction)selectShowAd:(id)sender {
     
     if (IS_MOPUB) {
         if ([MPRewardedVideo hasAdAvailableForAdUnitID:REWARDEDVIDEO_AD_UNIT_ID]) {
             [MPRewardedVideo presentRewardedVideoAdForAdUnitID:REWARDEDVIDEO_AD_UNIT_ID fromViewController:self withReward:nil customData:nil];
         } else {
-            [self loadMoPub];
+            [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
         }
     } else {
         if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
