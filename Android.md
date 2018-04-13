@@ -435,7 +435,6 @@ public class RewardedVideoActivity extends AppCompatActivity {
 1) App ID를 이용하여 MobileAds.initialize()로 초기화
 2) MobileAds.getRewardedVideoAdInstance()로 RewardedVideoAd instence를 받아오시고
 3) AdRequest를 생성하여 extra로 vungle placement id를 추가하고, AD Unit ID와 함께 loadAd()로 광고를 로드합니다.
-4) AdMob 광고를 로드 할 때에는 실행 후 log로 출력되는 
 4) 사용자가 광고를 모두 시청 완료한 경우 onRewarded 콜백이 올라오게 되므로 해당 콜백 내에서 리워드 지급 처리를 해주시면 됩니다.
 
 
