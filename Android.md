@@ -448,7 +448,7 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_rewarded_video);
 
-        MobileAds.initialize(this, "ca-app-pub-7466439784264697~3084726285");
+        MobileAds.initialize(this, "<YOUR APP ID HERE>");
 
         mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
         mRewardedVideoAd.setRewardedVideoAdListener(this);
@@ -470,9 +470,9 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
     }
     private void loadRewardedVideoDataAdMob() {
         String[] placements = new String[3];
-        placements[0] = "DEFAULT-0339375";
-        placements[1] = "SAMPLE_ANDROID_INTERSTITIAL-0969912";
-        placements[2] = "SAMPLE_ANDROID_REWARDED_VIDEO-3138664";
+        placements[0] = "<PLACEMENT ID 01 HERE>";
+        placements[1] = "<PLACEMENT ID 02 HERE>";
+        placements[2] = "<PLACEMENT ID 03 HERE>";
         Bundle extras = new VungleExtrasBuilder(placements).build();
 
         AdRequest request =  new AdRequest.Builder()
@@ -480,7 +480,7 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
                 .addTestDevice("4004489C018AF66569C76C82351F84F3")
                 .build();
 
-        mRewardedVideoAd.loadAd("ca-app-pub-7466439784264697/2318439525", request);
+        mRewardedVideoAd.loadAd("<YOUT AD UNIT ID HERE>", request);
     }
 
     @Override
