@@ -33,7 +33,7 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
         Enable Bitcode = NO
 
 # Add test device
-**If you are use AdMob, please add test device follow next description during development.**
+**If you are use AdMob Mediation Rewarded Video, please add test device follow next description during development.**
 
 If you are include AdMob Rewarded Video code in your project, you can see this log after run application. 
 
