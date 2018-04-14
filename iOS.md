@@ -32,7 +32,7 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 ### Build Settings
         Enable Bitcode = NO
 
-### Add test device
+# Add test device
 **If you are use AdMob, please add test device follow next description during development.**
 
 If you are include AdMob Rewarded Video code in your project, you can see this log after run application. 
