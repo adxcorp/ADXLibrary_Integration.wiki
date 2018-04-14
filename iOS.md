@@ -32,8 +32,20 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 ### Build Settings
         Enable Bitcode = NO
 
+### Add test device
+**If you are use AdMob, please add test device follow next description during development.**
 
+If you are include AdMob Rewarded Video code in your project, you can see this log after run application. 
 
+#### - iOS
+     <Google> To get test ads on this device, call:
+     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
+
+This test device ID copy and add request. 
+```Objective-C
+GADRequest *request = [GADRequest request];
+request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
+```
 # Banner Integration
 ## MyViewController.h
 ```Objective-C
