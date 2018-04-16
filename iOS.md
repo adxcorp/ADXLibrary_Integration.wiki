@@ -6,7 +6,7 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
 
 ## Latest ADXLibrary
 
-    Version : 1.4.2
+    Version : 1.4.3
 
     Release Date : 2018/04/14
 
