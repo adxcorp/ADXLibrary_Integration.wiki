@@ -37,7 +37,6 @@
       - remove yeahmobi Rewarded Video Adapter
       - support AdMob Rewarded Video Mediation
         (include Facebook, Mobvista, AppLovin, UnityAds, Vungle)
-      - 
 
 
 * Version 1.4.1 (Released 2018/01/03)
