@@ -7,10 +7,6 @@
 
     Release Date : 2018/04/14
 
-### 0) Notice
-
-**- Play Services Ads 11.x.x 이하 버전을 사용해주시기 바랍니다.**
-
 ### 1) build.gradle
 ```Java
 android {
@@ -51,6 +47,7 @@ dependencies {
     compile 'com.facebook.android:audience-network-sdk:4.27.0'
 }
 ```
+**- Play Services Ads 상위 버전이 필요하실 경우 11.x.x 이하 버전을 사용해주시기 바랍니다.**
 
 # Add test device
 **AdMob을 이용하실 경우 가급적이면 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다.**
