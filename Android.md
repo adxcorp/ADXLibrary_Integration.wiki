@@ -7,6 +7,9 @@
 
     Release Date : 2018/04/14
 
+### 0) Notice
+
+**- Play Services Ads 11.x.x 이하 버전을 사용해주시기 바랍니다.**
 
 ### 1) build.gradle
 ```Java
