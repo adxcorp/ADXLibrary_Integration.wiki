@@ -31,7 +31,6 @@
 * version 1.4.3 (Released 2018/04/14)
 
       - support DAP
-      - support 
       - update AdMob SDK
       - update FAN SDK
       - remove yeahmobi Rewarded Video Adapter
