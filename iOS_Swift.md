@@ -47,7 +47,7 @@ AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 �
 이 device ID를 복사하여 테스트 디바이스로 등록해주시면 됩니다. 
 ```Swift
 let request = GADRequest()
-request.testDevices = ["e527e0336ebd9354411d932aa50910ca"]
+request.testDevices = ["2077ef9a63d2b398840261c8221a0c9b"]
 ```
 
 # Banner Integration
