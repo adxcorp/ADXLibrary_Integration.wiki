@@ -18,7 +18,7 @@
     git lfs install
 
 ## Podfile
-    pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git'
+    pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.4.3'
 
 ## Project Setting
 
