@@ -44,8 +44,8 @@ dependencies {
 
     // Google Play Service Ads 10.2.4 버전을 사용합니다.
     compile 'com.google.android.gms:play-services-ads:10.2.4'
-    // Facebook Audience Network SDK 4.25.0 버전을 사용합니다.
-    compile 'com.facebook.android:audience-network-sdk:4.25.0'
+    // Facebook Audience Network SDK 4.27.0 버전을 사용합니다.
+    compile 'com.facebook.android:audience-network-sdk:4.27.0'
 }
 ```
 
