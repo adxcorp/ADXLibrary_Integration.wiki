@@ -2,7 +2,7 @@
 
 
 # Getting started with the ADXLibrary
-If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
+가입을 원하시면 join@adxcorp.kr로 연락 부탁 드립니다.
 
 ## Latest ADXLibrary
 
@@ -33,15 +33,15 @@ If you want to integrate ADXLibrary, please contact to join@adxcorp.kr
         Enable Bitcode = NO
 
 # Add test device
-**If you are using AdMob Mediation Rewarded Video, please add test device follow next description during development.**
+**AdMob Rewarded Video를 사용하신다면 개발중에는 반드시 아래 내용을 따라 테스트 디바이스를 등록하여 진행해주시기 바랍니다.**
 
-If you are include AdMob Rewarded Video code in your project, you can see this log after run application. 
+AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 같은 로그가 출력됩니다. 
 
 #### - iOS
      <Google> To get test ads on this device, call:
      request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
 
-This test device ID copy and add request. 
+이 device ID를 복사하여 테스트 디바이스로 등록해주시면 됩니다. 
 ```Objective-C
 GADRequest *request = [GADRequest request];
 request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
@@ -85,10 +85,11 @@ request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
 @end
 ```
 ## Receiving Additional Delegate Callbacks
-MPAdViewDelegate includes a variety of optional callbacks you can use to be notified of events, e.g. when an ad has successfully loaded, or when the ad is about to present or dismiss a modal view. Check out the MPAdViewDelegate protocol in MPAdview.h for a list of these methods.
+MPAdViewDelegate에는 광고가 성공적으로 로드 되었을 때나 modal view가 present 되거나 dismiss 될 때 등, 여러가지 이벤트 callback이 존재합니다. MPAdview.h의 MPAdViewDelegate protocol을 확인해보시면 이러한 callback method의 리스트를 확인하실 수 있습니다. 필요에 따라 사용해주세요.
 
 ## Handling rotation
-If your application supports rotation, you can opt to forward orientation changes to the adView by calling -rotateToOrientation:. In some cases (e.g. iAd), the ad content may change its size upon rotation. To handle these cases properly, you will need to forward the orientation change, as well as resize and reposition.
+rotation 지원이 필요하시다면 orientation이 변경될 때에 adView의 ```rotateToOrientation:``` 함수를 호출해주세요. 몇몇 케이스에서는 (e.g. iAd) 회전할때 광고 컨텐츠의 사이즈가 변경될 수 있습니다. 이러한 케이스를 위하여 orientation이 변경된 후 사이즈와 포지션을 다시 잡아주세요.
+
 ```Objective-C
 - (void)willRotateToInterfaceOrientation:(UIInterfaceOrientation)toInterfaceOrientation
                                 duration:(NSTimeInterval)duration {
@@ -143,8 +144,8 @@ If your application supports rotation, you can opt to forward orientation change
 }
 ```
 ## Receiving optional delegate callbacks
-MPInterstitialAdControllerDelegate includes a variety of optional callbacks tthat you can use to be notified of events, e.g. when an interstitial has successfully loaded, or when an interstitial is about to appear. Check out the MPInterstitialAdControllerDelegate in [MPInterstitialAdController.h](https://github.com/mopub/mopub-ios-sdk/blob/master/MoPubSDK/MPInterstitialAdController.h) for a list of these methods.
 
+MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었을 때나 present 되거나 dismiss 될 때 등, 여러가지 이벤트 callback이 존재합니다. MPInterstitialAdController.h의 MPInterstitialAdControllerDelegate protocol을 확인해보시면 이러한 callback method의 리스트를 확인하실 수 있습니다. 필요에 따라 사용해주세요.
 
 # Native Ad Integration (for retrive View)
 ## AppDelegate
