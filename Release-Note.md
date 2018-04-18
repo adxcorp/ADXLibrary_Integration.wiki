@@ -1,0 +1,56 @@
+# Android ADXLibrary
+
+* version 1.10.8 (Released 2018/04/14)
+
+      - support UnityAds Interstitial
+      - support Cauly Native
+      - update Mobvista SDK
+      - update MoPub SDK
+      - remove yeahmobi Rewarded Video Adapter
+      - support AdMob Rewarded Video Mediation
+        (include Facebook, Mobvista, DAP, AppLovin, UnityAds, Vungle)
+      
+
+* version 1.10.7 (Released 2018/02/28)
+
+      - change Multi manifest Permission merge
+
+* version 1.10.6 (Released 2018/02/26)
+
+      - support AdCrony
+      - update DAP SDK
+
+* version 1.10.5 (Released 2018/02/21)
+
+      - support AppLovin
+
+* Version 1.10.4 (Released 2018/02/06)
+
+# iOS ADXLibrary - Objective-C, Swift
+
+* version 1.4.3 (Released 2018/04/14)
+
+      - support DAP
+      - support 
+      - update AdMob SDK
+      - update FAN SDK
+      - remove yeahmobi Rewarded Video Adapter
+      - support AdMob Rewarded Video Mediation
+        (include Facebook, Mobvista, AppLovin, UnityAds, Vungle)
+      - 
+
+
+* Version 1.4.1 (Released 2018/01/03)
+
+# Unity ADXLibrary
+
+* Version 1.0.5 (Released 2018/04/03)
+
+      - update UnityAds SDK to 2.2.0
+
+* Version 1.0.4 (Released 2018/03/19)
+
+      - change package structure
+      - support AppLovin Interstitial
+      - support UnityAds Interstitial
+      - support Mobvista Interstitial
