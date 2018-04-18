@@ -358,8 +358,8 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
 ```
 
 # Rewarded Video Ad Integration
-If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case. 
-## AppDelegate (Only AdMob)
+## AdMob
+### AppDelegate
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Override point for customization after application launch.
@@ -370,43 +370,30 @@ If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case.
 ```
 ### MyViewController.m
 ```Objective-C
-#import <MoPub.h>
 
 @import GoogleMobileAds;
 @import VungleAdapter;
 
-@interface ADXRewardViewController () <MPRewardedVideoDelegate, GADRewardBasedVideoAdDelegate>
+@interface ADXAdMobRewardViewController () <GADRewardBasedVideoAdDelegate>
 
 @end
 
-@implementation ADXRewardViewController
+@implementation ADXAdMobRewardViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-    if (IS_MOPUB) {
-        [self initMoPub];
-    } else {
-        [self initAdMob];
-    }
-}
-
-- (void)initAdMob {
+    
     [GADRewardBasedVideoAd sharedInstance].delegate = self;
-    [self loadAdMob];
+    [self loadAdAdMob];
 }
 
-- (void)initMoPub {
-    [[MoPub sharedInstance] initializeRewardedVideoWithGlobalMediationSettings:nil delegate:self];
-    [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
-}
-
-- (void)loadAdMob {
+- (void)loadAdAdMob {
     GADRequest *request = [GADRequest request];
     VungleAdNetworkExtras *extras = [[VungleAdNetworkExtras alloc] init];
     
     NSMutableArray *placements = [[NSMutableArray
-                                   alloc]initWithObjects:@"<VUNGLE PLACEMENT ID 01 HERE>", @"<VUNGLE PLACEMENT ID 02 HERE>", nil];
+                                   alloc]initWithObjects:@"<VUNGLE PLACEMENT ID>", @"<VUNGLE PLACEMENT ID>", nil];
     extras.allPlacements = placements;
     [request registerAdNetworkExtras:extras];
     request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
@@ -417,20 +404,12 @@ If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case.
 
 - (IBAction)selectShowAd:(id)sender {
     
-    if (IS_MOPUB) {
-        if ([MPRewardedVideo hasAdAvailableForAdUnitID:REWARDEDVIDEO_AD_UNIT_ID]) {
-            [MPRewardedVideo presentRewardedVideoAdForAdUnitID:REWARDEDVIDEO_AD_UNIT_ID fromViewController:self withReward:nil customData:nil];
-        } else {
-            [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:REWARDEDVIDEO_AD_UNIT_ID withMediationSettings:nil];
-        }
+    if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
+        NSLog(@"isReady");
+        [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
     } else {
-        if ([[GADRewardBasedVideoAd sharedInstance] isReady]) {
-            NSLog(@"isReady");
-            [[GADRewardBasedVideoAd sharedInstance] presentFromRootViewController:self];
-        } else {
-            NSLog(@"isNOTReady");
-            [self loadAdAdMob];
-        }
+        NSLog(@"isNOTReady");
+        [self loadAdAdMob];
     }
 }
 
@@ -471,7 +450,35 @@ If you want to use MoPub, use MoPub case, want to use AdMob, use AdMob case.
     didFailToLoadWithError:(NSError *)error {
     NSLog(@"Reward based video ad failed to load. [%@]", rewardBasedVideoAd.adNetworkClassName);
 }
+```
 
+## MoPub
+### MyViewController.m
+```Objective-C
+#import <MoPub.h>
+
+@interface ADXRewardViewController () <MPRewardedVideoDelegate>
+
+@end
+
+@implementation ADXRewardViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    // Do any additional setup after loading the view.
+    
+    [[MoPub sharedInstance] initializeRewardedVideoWithGlobalMediationSettings:nil delegate:self];
+    [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
+}
+
+- (IBAction)selectShowAd:(id)sender {
+    
+    if ([MPRewardedVideo hasAdAvailableForAdUnitID:<YOUR AD UNIT ID HERE>]) {
+        [MPRewardedVideo presentRewardedVideoAdForAdUnitID:<YOUR AD UNIT ID HERE> fromViewController:self withReward:nil customData:nil];
+    } else {
+        [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
+    }
+}
 
 #pragma mark - MPRewardedVideoDelegate
 
