@@ -35,6 +35,21 @@
 ### Framework 포함
 Link Binary With Libraries 옵션에 ADXLibrary 밑의 Frameworks 중, FBAudienceNetwork.framework을 제외한 나머지 라이브러리들을 추가합니다.
 
+# Add test device
+**AdMob Rewarded Video를 사용하신다면 개발중에는 반드시 아래 내용을 따라 테스트 디바이스를 등록하여 진행해주시기 바랍니다.**
+
+AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 같은 로그가 출력됩니다. 
+
+#### - iOS
+     <Google> To get test ads on this device, call:
+     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
+
+이 device ID를 복사하여 테스트 디바이스로 등록해주시면 됩니다. 
+```Swift
+let request = GADRequest()
+request.testDevices = ["e527e0336ebd9354411d932aa50910ca"]
+```
+
 # Banner Integration
 ## MyViewController.swift
 ```Swift
@@ -316,7 +331,7 @@ class MyViewController: UIViewController, UICollectionViewDataSource, UICollecti
 # Rewarded Video Ad Integration
 ## AdMob
 ### AppDelegate
-```Objective-C
+```Swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
 
         GADRewardBasedVideoAd.sharedInstance().load(GADRequest(), withAdUnitID: "<YOUR APP ID HERE>")
@@ -325,7 +340,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
     }
 ```
 ### MyViewController.m
-```Objective-C
+```Swift
 import GoogleMobileAds
 import VungleAdapter
 
@@ -390,7 +405,7 @@ class ADXAdMobRewardViewController: UIViewController, GADRewardBasedVideoAdDeleg
 
 ## MoPub
 ### MyViewController.m
-```Objective-C
+```Swift
 import MoPub
 
 class ADXRewardViewController: UIViewController, MPRewardedVideoDelegate {
