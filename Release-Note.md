@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.10.9.1 (Released 2018/04/19)
+
+      - optimize proguard rules
+
 * version 1.10.8 (Released 2018/04/14)
 
       - support UnityAds Interstitial
