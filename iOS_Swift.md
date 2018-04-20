@@ -126,6 +126,23 @@ extension ViewController : MPInterstitialAdControllerDelegate {
 ## Receiving optional delegate callbacks
 추가로 제공되는 콜백의 경우 MPInterstitialAdControllerDelegate를 참고하시면 됩니다.
 
+#  AppWall Integration
+### AppWall Initialize and Preload
+```Swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+        
+    AppWallFactory.init("<YOUR_APP_ID>", adUnitId: "<YOUR_ADUNIT_ID>")
+    AppWallFactory.preloadAppWall()
+}
+```
+### AppWall Show
+```Swift
+@IBAction func selectShowAd(_ sender: Any) {
+    AppWallFactory.showAppWall(self)
+}
+```
+
 # Native Ad Integration (for retrive View)
 ## AppDelegate.swift
 ```Swift
@@ -325,23 +342,6 @@ class MyViewController: UIViewController, UICollectionViewDataSource, UICollecti
     }
 
     ...
-}
-```
-
-#  AppWall Integration
-### AppWall Initialize and Preload
-```Swift
-override func viewDidLoad() {
-    super.viewDidLoad()
-        
-    AppWallFactory.init("<YOUR_APP_ID>", adUnitId: "<YOUR_ADUNIT_ID>")
-    AppWallFactory.preloadAppWall()
-}
-```
-### AppWall Show
-```Swift
-@IBAction func selectShowAd(_ sender: Any) {
-    AppWallFactory.showAppWall(self)
 }
 ```
 
