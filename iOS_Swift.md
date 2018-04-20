@@ -328,6 +328,23 @@ class MyViewController: UIViewController, UICollectionViewDataSource, UICollecti
 }
 ```
 
+#  AppWall Integration
+### AppWall Initialize and Preload
+```Swift
+override func viewDidLoad() {
+    super.viewDidLoad()
+        
+    AppWallFactory.init("<YOUR_APP_ID>", adUnitId: "<YOUR_ADUNIT_ID>")
+    AppWallFactory.preloadAppWall()
+}
+```
+### AppWall Show
+```Swift
+@IBAction func selectShowAd(_ sender: Any) {
+    AppWallFactory.showAppWall(self)
+}
+```
+
 # Rewarded Video Ad Integration
 ## AdMob
 ### AppDelegate
