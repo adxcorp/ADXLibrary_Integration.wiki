@@ -366,10 +366,26 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
     [self.placer loadAdsForAdUnitID:@"<YOUR_ADUNIT_ID_HERE>"];
 }
 ```
-
-# Rewarded Video Ad Integration
+#  AppWall Integration
+### AppWall Initialize and Preload
+```Objective-C
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    [AppWallFactory init:@"<YOUR_APP_ID>" adUnitId:@"<YOUR_ADUNIT_ID>"];
+    [AppWallFactory preloadAppWall];
+}
+```
+### AppWall Show
+```Objective-C
+- (IBAction)selectShowAd:(id)sender {
+    [AppWallFactory showAppWall:self];
+}
+```
+# Rewarded Video Integration
 ## AdMob
 ### AppDelegate
+
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Override point for customization after application launch.
@@ -379,8 +395,8 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
 }
 ```
 ### MyViewController.m
-```Objective-C
 
+```Objective-C
 @import GoogleMobileAds;
 @import VungleAdapter;
 
