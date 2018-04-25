@@ -49,7 +49,7 @@ AdRequest request = new AdRequest.Builder()
 
 ### 1) AndroidManifestTemplate.xml 수정
 - PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력합니다.
-- ADXUnityPackage를 import 하신 경우에는 ${applicationId}을 현재 사용하는 패키지명으로 수정합니다. (ADXRewardUnityPackage 사용시 불필요)
+- ADXUnityPackage를 import 하신 경우에는 ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
 
 ### 2) 초기화
 #### - Banner, Interstitial
