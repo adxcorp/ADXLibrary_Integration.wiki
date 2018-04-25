@@ -43,9 +43,9 @@ AdRequest request = new AdRequest.Builder()
 
 ### 0) Latest ADXLibrary
 
-    Version : 1.0.4
+    Version : 1.0.6
 
-    Release Date : 2018/03/19
+    Release Date : 2018/04/25
 
 ### 1) AndroidManifestTemplate.xml 수정
 - PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력합니다.
