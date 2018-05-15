@@ -37,6 +37,24 @@ AdRequest request = new AdRequest.Builder()
     .AddTestDevice("2077ef9a63d2b398840261c8221a0c9b")
     .Build();
 ```
+# Rewarded Video Targeting
+https://developers.google.com/admob/unity/targeting
+#### - COPPA
+```C#
+AdRequest request = new AdRequest.Builder()
+        .TagForChildDirectedTreatment(true)
+        .Build();
+```
+
+https://support.google.com/admob/answer/7562142
+#### - Ad content filtering
+```C#
+AdRequest request = new AdRequest.Builder()
+        .AddExtra("max_ad_content_rating", "G")
+        .Build();
+```
+
+
 
 # Integration
 
