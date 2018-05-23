@@ -32,6 +32,10 @@
 
 # iOS ADXLibrary - Objective-C, Swift
 
+* version 1.4.4 (Released 2018/05/23)
+
+      - fix MoPub SDK version
+
 * version 1.4.3 (Released 2018/04/14)
 
       - support DAP
