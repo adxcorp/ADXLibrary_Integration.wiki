@@ -3,9 +3,9 @@
 
 ## Latest ADXLibrary
 
-    Version : 1.4.3
+    Version : 1.4.4
 
-    Release Date : 2018/04/14
+    Release Date : 2018/05/23
 
 ## Install git-lfs
     1) git-lfs install
@@ -15,7 +15,7 @@
     git lfs install
 
 ## Podfile
-    pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.4.3'
+    pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.4.4'
 
 ## Project Setting
 
