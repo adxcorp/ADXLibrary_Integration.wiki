@@ -1,5 +1,13 @@
 # Android ADXLibrary
 
+* version 1.11.1 (Released 2018/04/25)
+
+      - remove UnityAds Interstitial
+
+* version 1.11.0 (Released 2018/04/21)
+
+      - update Mobvista SDK
+
 * version 1.10.9.1 (Released 2018/04/19)
 
       - optimize proguard rules
