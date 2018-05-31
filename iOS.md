@@ -6,9 +6,9 @@
 
 ## Latest ADXLibrary
 
-    Version : 1.4.4
+    Version : 1.5.0
 
-    Release Date : 2018/05/23
+    Release Date : 준비중
 
 ## Install git-lfs
     1) git-lfs install
@@ -41,6 +41,20 @@ Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전
 
 ### Build Settings
         Enable Bitcode = NO
+
+### AppDelegate
+```Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
+    [[MoPub sharedInstance] initializeSdkWithConfiguration:sdkConfig
+                                                completion:^{
+         [ADXGDPR.sharedInstance showADXConsent:^(ADXConsentState consentState, BOOL success) {
+         //*** success 호출 후 광고 관련 코드를 사용해주시기 바랍니다.
+          }];
+    }];
+    return YES;
+}
+```
 
 # Add test device
 **AdMob Rewarded Video를 사용하신다면 개발중에는 반드시 아래 내용을 따라 테스트 디바이스를 등록하여 진행해주시기 바랍니다.**
