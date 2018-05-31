@@ -43,6 +43,7 @@ Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전
         Enable Bitcode = NO
 
 ### AppDelegate
+AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
