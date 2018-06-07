@@ -7,6 +7,10 @@
 
     Release Date : 준비중
 
+### 0) compileSdkVersion (주의)
+
+> #### ADXLibrary는 compileSdkVersion 26 사용을 권장합니다. compileSdkVersion이 27인 경우 반드시 Google Play Service Ads 15.0.1 버전을 사용해주시기 바랍니다.
+
 ### 1) build.gradle
 ```Java
 android {
@@ -42,7 +46,7 @@ dependencies {
     compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.0'
 
     // Google Play Service Ads 12.0.1 버전을 사용합니다.
-    compile 'com.google.android.gms:play-services-ads:10.2.4'
+    compile 'com.google.android.gms:play-services-ads:12.0.1'
     // Facebook Audience Network SDK 4.28.2 버전을 사용합니다.
     compile 'com.facebook.android:audience-network-sdk:4.28.2'
 }
@@ -82,8 +86,9 @@ ADXConsentStateDenied
 // 개인정보 활용 동의 화면에서 승인을 선택한 사용자입니다. 개인화 광고가 노출됩니다.
 ADXConsentStateConfirm
 ```
-* Application 실행시 MainActivity에서 1회 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
+* Application 실행시 1회 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
 * EU 트래픽이 없으신 경우에는 saveResultGDPR를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 showAdxConsent를 호출하지 않으셔도 됩니다.
+* showAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
 * ADXGDPR.init(context, <AD Unit ID>)의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 
@@ -522,6 +527,10 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
         placements[1] = "<PLACEMENT ID 02 HERE>";
         placements[2] = "<PLACEMENT ID 03 HERE>";
         Bundle extras = new VungleExtrasBuilder(placements).build();
+
+        if (ADXGDPR.ADXConsentState.values()[ADXGDPR.getResultGDPR(this)] == ADXGDPR.ADXConsentState.ADXConsentStateDenied) {
+            extras.putString("npa", "1");
+        }
 
         AdRequest request =  new AdRequest.Builder()
                 .addNetworkExtrasBundle(VungleAdapter.class, extras)
