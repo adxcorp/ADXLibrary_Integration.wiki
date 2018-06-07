@@ -90,7 +90,7 @@ ADXConsentStateConfirm
 * EU 트래픽이 없으신 경우에는 saveResultGDPR를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 showAdxConsent를 호출하지 않으셔도 됩니다.
 * showAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
-* ADXGDPR.init(context, <AD Unit ID>)의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
+* ADXGDPR.init(context, "AD Unit ID")의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 
 
 ```JAVA
