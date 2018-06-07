@@ -22,7 +22,7 @@
 ### ADXLibrary
 
       pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.0'
-      pod 'mopub-ios-sdk', :git => 'https://adx-please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
+      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
 
 ### ADXLibrary Lite (v.1.5.0 준비중)
 Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전을 아래와 같이 사용하실수 있습니다.
