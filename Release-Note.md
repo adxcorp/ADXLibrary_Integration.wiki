@@ -2,7 +2,7 @@
 
 * version 1.12.0 (Released 2018/06/07)
 
-      - GDPR support
+      - support GDPR Consent
       - update Mobvista SDK
       - update Batmobi SDK
       - update DU SDK
@@ -50,6 +50,17 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary - Objective-C, Swift
+
+* version 1.5.1 (Released 2018/06/07)
+
+      - support GDPR Consent
+      - update Mobvista SDK
+      - update FAN SDK
+      - update AdMob SDK
+      - update Vungle SDK
+      - update DU SDK
+      - update Yeahmobi SDK
+      - update MoPub SDK
 
 * version 1.4.4 (Released 2018/05/23)
 
