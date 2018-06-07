@@ -461,16 +461,16 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
 
 - (void)loadAdAdMob {
     GADRequest *request = [GADRequest request];
-    VungleAdNetworkExtras *extras = [[VungleAdNetworkExtras alloc] init];
     
-    NSMutableArray *placements = [[NSMutableArray
-                                   alloc]initWithObjects:@"<VUNGLE PLACEMENT ID>", @"<VUNGLE PLACEMENT ID>", nil];
-    extras.allPlacements = placements;
-    [request registerAdNetworkExtras:extras];
+    //*** GDPR
+    if ([ADXGDPR.sharedInstance getConsentState] == ADXConsentStateDenied) {
+        GADExtras *extras = [[GADExtras alloc] init];
+        extras.additionalParameters = @{@"npa": @"1"};
+        [request registerAdNetworkExtras:extras];
+    }
     request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
-    
     [[GADRewardBasedVideoAd sharedInstance] loadRequest:request
-                                           withAdUnitID:@"<YOUR AD UNIT ID HERE>"];
+                                           withAdUnitID:"<YOUR AD UNIT ID HERE>"];
 }
 
 - (IBAction)selectShowAd:(id)sender {
