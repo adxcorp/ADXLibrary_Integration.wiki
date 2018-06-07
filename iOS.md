@@ -62,6 +62,9 @@ Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전
 
 // ADXGDPR에 설정된 사용자의 동의 정보를 확인하실 수 있습니다.
 - (ADXConsentState)getConsentState;
+
+// ADX의 Privacy Policy URL을 요청할 수 있습니다.
+- (NSURL *)getPrivacyPolicyURL;
 ```
 
 * ADXConsentState는 아래와 같은 4가지 상태가 존재합니다.
@@ -93,6 +96,23 @@ ADXConsentStateConfirm
     return YES;
 }
 ```
+* ADXGDPR의 debugState를 ADXDebugLocateInEEA로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
+```Objective-C
+[ADXGDPR.sharedInstance setDebugState:ADXDebugLocateInEEA];
+```
+* AdMob Rewarded Video를 사용하실 경우 AdRequest에 다음과 같이 extra data를 추가해주시면 됩니다.
+```Objective-C
+ GADRequest *request = [GADRequest request];
+    
+    //*** GDPR
+    if ([ADXGDPR.sharedInstance getConsentState] == ADXConsentStateDenied) {
+        GADExtras *extras = [[GADExtras alloc] init];
+        extras.additionalParameters = @{@"npa": @"1"};
+        [request registerAdNetworkExtras:extras];
+    }
+    request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
+```
+
 # Add test device
 **AdMob Rewarded Video를 사용하신다면 개발중에는 반드시 아래 내용을 따라 테스트 디바이스를 등록하여 진행해주시기 바랍니다.**
 
