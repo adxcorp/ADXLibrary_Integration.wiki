@@ -96,7 +96,7 @@ ADXConsentStateConfirm
     return YES;
 }
 ```
-* ADXGDPR의 debugState를 ADXDebugLocateInEEA로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
+* ADXGDPR의 debugState를 ADXDebugLocateInEEA로 설정하고 showADXConsent를 호출해주시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 ```Objective-C
 [ADXGDPR.sharedInstance setDebugState:ADXDebugLocateInEEA];
 ```
