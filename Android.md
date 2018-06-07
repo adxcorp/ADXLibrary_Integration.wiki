@@ -3,9 +3,9 @@
 
 ### Latest ADXLibrary
 
-    Version : 1.11.1
+    Version : 1.12.0
 
-    Release Date : 2018/04/25
+    Release Date : 준비중
 
 ### 1) build.gradle
 ```Java
@@ -24,31 +24,79 @@ repositories {
 // ...
 dependencies {
     // 라이브러리 전체를 포함할 경우(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.11.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.12.0'
 
     // 네이티브만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.11.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.0'
 
     // 전면/배너만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.11.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.0'
     // 한국 네트워크가 포함된 전면/배너 패키지(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.11.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.12.0'
 
     // 리워드 비디오만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.11.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.12.0'
 
     // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.11.1'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.11.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.0'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.0'
 
-    // Google Play Service Ads 10.2.4 버전을 사용합니다.
+    // Google Play Service Ads 12.0.1 버전을 사용합니다.
     compile 'com.google.android.gms:play-services-ads:10.2.4'
-    // Facebook Audience Network SDK 4.27.0 버전을 사용합니다.
-    compile 'com.facebook.android:audience-network-sdk:4.27.0'
+    // Facebook Audience Network SDK 4.28.2 버전을 사용합니다.
+    compile 'com.facebook.android:audience-network-sdk:4.28.2'
 }
 ```
 **- Play Services Ads 상위 버전이 필요하실 경우 11.x.x 이하 버전을 사용해주시기 바랍니다.**
 
+### GDPR Guide
+
+* GDPR 규정을 준수하기 위해 ADXGDPR class 에서 제공하고 있는 아래와 같은 function을 사용하실수 있습니다.
+
+```JAVA
+// ADXLibrary를 기본 consent 설정으로 초기화 합니다.
+public static void init(Context context, String mopubAdUnitId)
+
+// GDPR 규정을 준수하기 위하여 기존 동의 여부, EU 사용자 여부를 확인하여 개인정보 수집 및 이용에 대한 동의 화면을 노출하여 동의 정보를 저장합니다.
+public static void showAdxConsent(final Activity activity, final boolean isDebug, final ADXGDPR.ADXConsentListener gdprListener)
+
+// ADXGDPR에 설정된 사용자의 동의 정보를 확인하실 수 있습니다.
+public static int getResultGDPR(Context context)
+
+// ADX에서 제공하는 동의 화면을 사용하지 않으실 경우, 아래 function을 이용하여 직접 동의 여부를 설정하실수 있습니다.
+public static void saveResultGDPR(Context context, ADXGDPR.ADXConsentState consentState)
+
+// ADX의 Privacy Policy URL을 요청할 수 있습니다.
+public static String getPrivacyURL()
+
+```
+
+* ADXConsentState는 아래와 같은 4가지 상태가 존재합니다.
+```JAVA
+// 아직 동의 정보가 존재하지 않는 사용자로 설치 후 아직 setConsentState나 showADXConsent가 호출되지 않은 상태입니다. 개인화 광고가 노출되지 않습니다.
+ADXConsentStateUnknown
+// EU내의 사용자가 아니므로 동의여부가 불필요한 사용자입니다. 개인화 광고가 노출됩니다.
+ADXConsentStateNotRequired
+// 개인정보 활용 동의 화면에서 거절을 선택한 사용자입니다. 개인화 광고가 노출되지 않습니다.
+ADXConsentStateDenied
+// 개인정보 활용 동의 화면에서 승인을 선택한 사용자입니다. 개인화 광고가 노출됩니다.
+ADXConsentStateConfirm
+```
+* Application 실행시 MainActivity에서 1회 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
+* EU 트래픽이 없으신 경우에는 saveResultGDPR를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 showAdxConsent를 호출하지 않으셔도 됩니다.
+* 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
+* ADXGDPR.init(context, <AD Unit ID>)의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
+
+
+```JAVA
+ ADXGDPR.init(context, "YOUR AD Unit ID");
+        ADXGDPR.showAdxConsent(this, false, new ADXGDPR.ADXConsentListener() {
+            @Override
+            public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
+
+            }
+        });
+```
 # Add test device
 **AdMob을 이용하실 경우 가급적이면 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다.**
 
@@ -323,8 +371,8 @@ public class RewardedVideoActivity extends AppCompatActivity {
     
         mButton = (Button) findViewById(R.id.button);
     
-        MoPubRewardedVideos.initializeRewardedVideo(this);
-        MoPub.onCreate(this);
+        MoPubRewardedVideoManager.init(this);
+        MoPubRewardedVideoManager.updateActivity(this);
     
         loadRewardedVideo();
     
