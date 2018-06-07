@@ -1,5 +1,16 @@
 # Android ADXLibrary
 
+* version 1.12.0 (Released 2018/06/07)
+
+      - GDPR support
+      - update Mobvista SDK
+      - update Batmobi SDK
+      - update DU SDK
+      - update FAN SDK
+      - update AdMob SDK
+      - update MoPub SDK
+      - update Yeahmobi SDK
+
 * version 1.11.1 (Released 2018/04/25)
 
       - remove UnityAds Interstitial
