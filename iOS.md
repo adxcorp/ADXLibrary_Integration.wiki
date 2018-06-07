@@ -231,19 +231,7 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
 ```
 
 # Native Ad Integration (for retrive View)
-## AppDelegate
-```Objective-C
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Override point for customization after application launch.
-        
-    // register renderingViewClass
-    [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
-    // preload
-    [[NativeAdFactory sharedInstance] preloadAd:@"<YOUR_ADUNIT_ID_HERE>"];
-        
-    return YES;
-}
-```
+
 ## Define the Layout of Your Ad
 ### YourNativeAdView.h
 ```Objective-C
@@ -303,14 +291,22 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
 ```
 ### MyViewController.m
 ```Objective-C
+
+- (void)viewDidLoad {
+     [super viewDidLoad];
+     // register renderingViewClass
+     [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
+
+}
 - (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
     // native ad factory
     [[NativeAdFactory sharedInstance] addDelegate:self];
-        
     [[NativeAdFactory sharedInstance] loadAd:@"<YOUR_ADUNIT_ID_HERE>"];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:animated];
     [[NativeAdFactory sharedInstance] removeDelegate:self];
 }
 
@@ -336,17 +332,6 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
 
 ```
 # Native Ad Integration (for using Ad Placer)
-## AppDelegate
-```Objective-C
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    // Override point for customization after application launch.
-        
-    // register renderingViewClass
-    [[NativeAdFactory sharedInstance] setRenderingViewClass:@"<YOUR_ADUNIT_ID_HERE>" renderingViewClass:[NativeAdView class]];
-        
-    return YES;
-}
-```
 ## Define the Layout of Your Ad
 ### YourNativeAdView.h
 ```Objective-C
@@ -427,7 +412,9 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
     [super viewDidLoad];
 
     ...
-	    
+    // register renderingViewClass
+    [[NativeAdFactory sharedInstance] setRenderingViewClass:<YOUR_ADUNIT_ID_HERE> renderingViewClass:[NativeAdView class]];  
+  
     self.placer = [[NativeAdFactory sharedInstance] getCollectionViewAdPlacer:@"<YOUR_ADUNIT_ID_HERE>"
                                                                collectionView:self.mainCollectionView
                                                                viewController:self
@@ -550,7 +537,7 @@ MPInterstitialAdControllerDelegate에는 광고가 성공적으로 로드 되었
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     
-    [[MoPub sharedInstance] initializeRewardedVideoWithGlobalMediationSettings:nil delegate:self];
+    [MPRewardedVideo setDelegate:self forAdUnitId:<YOUR AD UNIT ID HERE>];
     [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
 }
 
