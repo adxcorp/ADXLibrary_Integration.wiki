@@ -21,10 +21,10 @@
 
 ### ADXLibrary
 
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.4.4'
+      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.0'
+      pod 'mopub-ios-sdk', :git => 'https://adx-please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
 
-### ADXLibrary Lite
-
+### ADXLibrary Lite (v.1.5.0 준비중)
 Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전을 아래와 같이 사용하실수 있습니다.
 
       pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.4.4'
@@ -42,19 +42,60 @@ Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전
 ### Build Settings
         Enable Bitcode = NO
 
-### AppDelegate
-AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
+### GDPR Guide
+
+* GDPR 규정을 준수하기 위해 ADXGDPR class 에서 제공하고 있는 아래와 같은 function을 사용하실수 있습니다.
+
+```Objective-C
+// ADXGDPR instance return
++ (ADXGDPR *)sharedInstance;
+
+// GDPR 규정을 준수하기 위하여 기존 동의 여부, EU 사용자 여부를 확인하여 개인정보 수집 및 이용에 대한 동의 화면을 노출하여 동의 정보를 저장합니다.
+- (void)showADXConsent:(ADXConsentCompletionBlock)completionBlock;
+
+// ADX에서 제공하는 동의 화면을 사용하지 않으실 경우, 아래 function을 이용하여 직접 동의 여부를 설정하실수 있습니다.
+- (void)setConsentState:(ADXConsentState)state;
+
+// ADXGDPR에 설정된 사용자의 동의 정보를 확인하실 수 있습니다.
+- (ADXConsentState)getConsentState;
+```
+
+* ADXConsentState는 아래와 같은 4가지 상태가 존재합니다.
+```Objective-C
+// 아직 동의 정보가 존재하지 않는 사용자로 설치 후 아직 setConsentState나 showADXConsent가 호출되지 않은 상태입니다. 개인화 광고가 노출되지 않습니다.
+ADXConsentStateUnknown
+// EU내의 사용자가 아니므로 동의여부가 불필요한 사용자입니다. 개인화 광고가 노출됩니다.
+ADXConsentStateNotRequired
+// 개인정보 활용 동의 화면에서 거절을 선택한 사용자입니다. 개인화 광고가 노출되지 않습니다.
+ADXConsentStateDenied
+// 개인정보 활용 동의 화면에서 승인을 선택한 사용자입니다. 개인화 광고가 노출됩니다.
+ADXConsentStateConfirm
+```
+* Application 실행시 AppDelegate에서 1회 showADXConsent를 호출하여 주시거나, setConsentState를 이용하여 동의 정보를 전달하여 주시면 됩니다.
+* 광고 관련 코드는 showADXConsent의 completion block이 호출된 후 사용하여 주세요.
+* AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
+
+
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
     [[MoPub sharedInstance] initializeSdkWithConfiguration:sdkConfig
                                                 completion:^{
          [ADXGDPR.sharedInstance showADXConsent:^(ADXConsentState consentState, BOOL success) {
-         //*** success 호출 후 광고 관련 코드를 사용해주시기 바랍니다.
+         //*** success가 호출 된 후 광고 관련 코드를 사용해주시기 바랍니다.
           }];
     }];
     return YES;
 }
+```
+**< 주의! >**
+
+showADXConsent의 completion block 내에서 광고 관련 코드를 바로 사용하실 때에는 반드시 main thread 에서 동작하게 해주시기 바랍니다!
+
+```
+dispatch_async(dispatch_get_main_queue(), ^{
+      [[NativeAdFactory sharedInstance] setRenderingViewClass:<YOUR NATIVE AD UNIT ID> renderingViewClass:[NativeAdView class]];
+});
 ```
 
 # Add test device
