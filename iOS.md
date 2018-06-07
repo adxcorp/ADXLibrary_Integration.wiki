@@ -4,6 +4,10 @@
 # Getting started with the ADXLibrary
 가입을 원하시면 join@adxcorp.kr로 연락 부탁 드립니다.
 
+이전 버전의 가이드가 필요하신 경우 아래 링크에서 확인해주시기 바랍니다.
+
+> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS/5835add2b7587f6c6f08389f797168870630544d)
+
 ## Latest ADXLibrary
 
     Version : 1.5.0
