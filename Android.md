@@ -1,5 +1,8 @@
 # Getting started with the ADXLibrary
 
+이전 버전의 가이드가 필요하신 경우 아래 링크에서 확인해주시기 바랍니다.
+
+> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android/e97586d6250639edf308a7c4891c2792b8076395)
 
 ### Latest ADXLibrary
 
