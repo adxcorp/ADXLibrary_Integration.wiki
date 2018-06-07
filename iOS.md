@@ -72,6 +72,7 @@ ADXConsentStateDenied
 ADXConsentStateConfirm
 ```
 * Application 실행시 AppDelegate에서 1회 showADXConsent를 호출하여 주시거나, setConsentState를 이용하여 동의 정보를 전달하여 주시면 됩니다.
+* EU 트래픽이 없으신 경우에는 setConsentState를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시고 showADXConsent 호출 없이 바로 사용하셔도 됩니다.
 * 광고 관련 코드는 showADXConsent의 completion block이 호출된 후 사용하여 주세요.
 * AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 
