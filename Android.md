@@ -8,7 +8,7 @@
 
     Version : 1.12.0
 
-    Release Date : 준비중
+    Release Date : 2018/06/07
 
 ### 0) compileSdkVersion (주의)
 
