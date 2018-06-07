@@ -12,7 +12,7 @@
 
 ### 0) compileSdkVersion (주의)
 
-> #### ADXLibrary는 compileSdkVersion 26 사용을 권장합니다. compileSdkVersion이 27인 경우 반드시 Google Play Service Ads 15.0.1 버전을 사용해주시기 바랍니다.
+> #### compileSdkVersion이 27 이상인 경우 반드시 Google Play Service Ads 15.0.1 버전을 사용해주시기 바랍니다.
 
 ### 1) build.gradle
 ```Java
@@ -54,14 +54,13 @@ dependencies {
     compile 'com.facebook.android:audience-network-sdk:4.28.2'
 }
 ```
-**- Play Services Ads 상위 버전이 필요하실 경우 11.x.x 이하 버전을 사용해주시기 바랍니다.**
 
 ### GDPR Guide
 
 * GDPR 규정을 준수하기 위해 ADXGDPR class 에서 제공하고 있는 아래와 같은 function을 사용하실수 있습니다.
 
 ```JAVA
-// ADXLibrary를 기본 consent 설정으로 초기화 합니다.
+// ADXLibrary의 GDPR 클래스를 초기화 합니다.
 public static void init(Context context, String mopubAdUnitId)
 
 // GDPR 규정을 준수하기 위하여 기존 동의 여부, EU 사용자 여부를 확인하여 개인정보 수집 및 이용에 대한 동의 화면을 노출하여 동의 정보를 저장합니다.
@@ -89,7 +88,7 @@ ADXConsentStateDenied
 // 개인정보 활용 동의 화면에서 승인을 선택한 사용자입니다. 개인화 광고가 노출됩니다.
 ADXConsentStateConfirm
 ```
-* Application 실행시 1회 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
+* Application 실행시 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
 * EU 트래픽이 없으신 경우에는 saveResultGDPR를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 showAdxConsent를 호출하지 않으셔도 됩니다.
 * showAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
