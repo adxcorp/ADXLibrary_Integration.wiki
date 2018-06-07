@@ -93,16 +93,6 @@ ADXConsentStateConfirm
     return YES;
 }
 ```
-**< 주의! >**
-
-showADXConsent의 completion block 내에서 광고 관련 코드를 바로 사용하실 때에는 반드시 main thread 에서 동작하게 해주시기 바랍니다!
-
-```
-dispatch_async(dispatch_get_main_queue(), ^{
-      [[NativeAdFactory sharedInstance] setRenderingViewClass:<YOUR NATIVE AD UNIT ID> renderingViewClass:[NativeAdView class]];
-});
-```
-
 # Add test device
 **AdMob Rewarded Video를 사용하신다면 개발중에는 반드시 아래 내용을 따라 테스트 디바이스를 등록하여 진행해주시기 바랍니다.**
 
