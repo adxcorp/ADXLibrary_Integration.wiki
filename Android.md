@@ -89,6 +89,19 @@ ADXConsentStateConfirm
 * Application 실행시 1회 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
 * EU 트래픽이 없으신 경우에는 saveResultGDPR를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 showAdxConsent를 호출하지 않으셔도 됩니다.
 * showAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
+* AdMob Rewarded Video를 사용하실 경우 AdRequest에 다음과 같이 extra data를 추가해주시면 됩니다.
+```JAVA
+Bundle extras = new VungleExtrasBuilder(placements).build();
+
+if (ADXGDPR.ADXConsentState.values()[ADXGDPR.getResultGDPR(this)] == ADXGDPR.ADXConsentState.ADXConsentStateDenied) {
+        extras.putString("npa", "1");
+}
+
+AdRequest request =  new AdRequest.Builder()
+        .addTestDevice("97E619D7296064A9130A9014FC1734D5")
+        .addNetworkExtrasBundle(VungleAdapter.class, extras)
+        .build();
+```
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
 * ADXGDPR.init(context, "AD Unit ID")의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 
@@ -250,24 +263,25 @@ public class AppWallActivity extends AppCompatActivity {
     }
 ```
 # Native Ad Integration (한개의 View를 가져와 사용하는 경우)
-### Application
+### MainActivity
 ```Java
 @Override
-public void onCreate() {
-    super.onCreate();
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-    NativeAdFactory.init(this);
+          NativeAdFactory.init(this);
 
-    // for Native Ad
-    NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.Builder(R.layout.layout_native_ad)
-            .mainImageId(R.id.mainImageId)
-            .iconImageId(R.id.iconImageId)
-            .titleId(R.id.titleId)
-            .callToActionId(R.id.callToActionId)
-            .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
-            .addExtra("ad_choices_container", R.id.ad_choices_container)
-            .build());
-    NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
+          // for Native Ad
+          NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.Builder(R.layout.layout_native_ad)
+                  .mainImageId(R.id.mainImageId)
+                  .iconImageId(R.id.iconImageId)
+                  .titleId(R.id.titleId)
+                  .callToActionId(R.id.callToActionId)
+                  .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
+                  .addExtra("ad_choices_container", R.id.ad_choices_container)
+                  .build());
+          NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
 }
 ```
 ### Activity (or Fragment)
@@ -312,23 +326,25 @@ private NativeAdFactory.NativeAdListener mListener = new NativeAdFactory.NativeA
 }
 ```
 # Native Ad Integration (RecyclerView를 이용하는 경우)
-### Application
+### MainActivity
 ```Java
 @Override
-public void onCreate() {
-    super.onCreate();
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-    NativeAdFactory.init(this);
+          NativeAdFactory.init(this);
 
-    // for Native Ad
-    NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.Builder(R.layout.layout_native_ad)
-            .mainImageId(R.id.mainImageId)
-            .iconImageId(R.id.iconImageId)
-            .titleId(R.id.titleId)
-            .callToActionId(R.id.callToActionId)
-            .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
-            .addExtra("ad_choices_container", R.id.ad_choices_container)
-            .build());
+          // for Native Ad
+          NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.Builder(R.layout.layout_native_ad)
+                  .mainImageId(R.id.mainImageId)
+                  .iconImageId(R.id.iconImageId)
+                  .titleId(R.id.titleId)
+                  .callToActionId(R.id.callToActionId)
+                  .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
+                  .addExtra("ad_choices_container", R.id.ad_choices_container)
+                  .build());
+          NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
 }
 ```
 ### Activity (or Fragment)
