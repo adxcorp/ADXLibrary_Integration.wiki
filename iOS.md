@@ -10,9 +10,9 @@
 
 ## Latest ADXLibrary
 
-    Version : 1.5.1
+    Version : 1.5.2
 
-    Release Date : 2018/06/07
+    Release Date : 2018/06/11
 
 ## Install git-lfs
     1) git-lfs install
