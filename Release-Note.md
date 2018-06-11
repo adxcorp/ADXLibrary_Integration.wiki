@@ -51,6 +51,10 @@
 
 # iOS ADXLibrary - Objective-C, Swift
 
+* version 1.5.2 (Released 2018/06/11)
+
+      - change Privacy Policy URL
+
 * version 1.5.1 (Released 2018/06/07)
 
       - support GDPR Consent
