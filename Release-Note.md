@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.12.1 (Released 2018/06/14)
+
+      - change Manifest
+
 * version 1.12.0 (Released 2018/06/07)
 
       - support GDPR Consent
