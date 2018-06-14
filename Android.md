@@ -6,9 +6,9 @@
 
 ### Latest ADXLibrary
 
-    Version : 1.12.0
+    Version : 1.12.1
 
-    Release Date : 2018/06/07
+    Release Date : 2018/06/14
 
 ### 0) compileSdkVersion (주의)
 
