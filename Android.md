@@ -94,13 +94,13 @@ ADXConsentStateConfirm
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
 * ADXGDPR.init(context, "AD Unit ID")의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 ```JAVA
- ADXGDPR.init(context, "YOUR AD Unit ID");
-        ADXGDPR.showAdxConsent(this, false, new ADXGDPR.ADXConsentListener() {
-            @Override
-            public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
+ADXGDPR.init(context, "YOUR AD Unit ID");
+ADXGDPR.showAdxConsent(this, false, new ADXGDPR.ADXConsentListener() {
+        @Override
+        public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
 
-            }
-        });
+        }
+});
 ```
 * AdMob Rewarded Video를 사용하실 경우 AdRequest에 다음과 같이 extra data를 추가해주시면 됩니다.
 ```JAVA
