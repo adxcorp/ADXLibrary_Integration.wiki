@@ -2,11 +2,11 @@
 
 * version 1.12.2 (Released 2018/06/15)
 
-      - bug fix
+      - change logic that gets a user-agent from android device
 
 * version 1.12.1 (Released 2018/06/14)
 
-      - change Manifest
+      - change AndroidManifest declaration for avoiding a crash from DAP
 
 * version 1.12.0 (Released 2018/06/07)
 
