@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.12.2 (Released 2018/06/15)
+
+      - bug fix
+
 * version 1.12.1 (Released 2018/06/14)
 
       - change Manifest
