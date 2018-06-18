@@ -92,6 +92,19 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.0 (Released 2018/06/19)
+
+      - support GDPR Consent
+      - update Yeahmobi SDK
+      - update FAN SDK
+      - update AdMob SDK
+      - update Mobvista SDK
+      - update DU SDK
+      - update UnityAds SDK
+      - update Batmobi SDK
+      - update Vungle SDK
+      - update MoPub SDK
+
 * Version 1.0.5 (Released 2018/04/03)
 
       - update UnityAds SDK to 2.2.0
