@@ -65,10 +65,10 @@ AdRequest request = new AdRequest.Builder()
 
     Release Date : 2018/06/19
 
-### 0) AndroidManifestTemplate.xml 수정
+### 1) AndroidManifestTemplate.xml 수정
 - PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력해주시고, ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
 
-### 1) Initialize ADXLibrary and GDPR
+### 2) Initialize ADXLibrary and GDPR
 
 - 발급받으신 Ad Unit ID 중 임의의 1개를 사용하여 Initialize 함수를 호출합니다.
 - ShowADXConsent() 함수 내에서 GDPR 규정에 따라 사용자의 지역과 동의 여부등을 확인하여 ADXConsent UI를 노출합니다.
@@ -103,7 +103,7 @@ if (ADXGDPRManager.GetConsentState() == 2) {
      extras.Extras.Add ("npa", "1");
 }
 ```
-### 2) Initialize AD
+### 3) Initialize AD
 
 #### - Banner, Interstitial
 ```C#
