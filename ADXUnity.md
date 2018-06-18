@@ -61,30 +61,68 @@ AdRequest request = new AdRequest.Builder()
 
 ### 0) Latest ADXLibrary
 
-    Version : 1.0.6
+    Version : 1.1.0
 
-    Release Date : 2018/04/25
+    Release Date : 2018/06/19
 
-### 1) AndroidManifestTemplate.xml 수정
-- PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력합니다.
-- ADXUnityPackage를 import 하신 경우에는 ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
+### 0) AndroidManifestTemplate.xml 수정
+- PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력해주시고, ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
 
-### 2) 초기화
+### 1) Initialize ADXLibrary and GDPR
+
+- 발급받으신 Ad Unit ID 중 임의의 1개를 사용하여 Initialize 함수를 호출합니다.
+- ShowADXConsent() 함수 내에서 GDPR 규정에 따라 사용자의 지역과 동의 여부등을 확인하여 ADXConsent UI를 노출합니다.
+- ShowADXConsent()를 호출하시고 OnADXConsentCompleted callback을 받은 뒤 광고 관련 함수들을 사용해주시기 바랍니다.
+
+```C#
+ADXGDPRManager.Initialize("<YOUR_ADUNIT_AD>");
+ADXGDPRManager.ShowADXConsent();
+```
+- 동의 여부를 확인/변경 하시는 경우 아래 함수를 사용하여 주시기 바랍니다.
+```C#
+// 0 : 동의여부가 존재하지 않는 상태
+// 1 : 동의여부가 필요없는 지역
+// 2 : 사용자가 개인정보 활용 및 수집을 거부한 상태
+// 3 : 사용자가 개인정보 활용 및 수집을 동의한 상태
+ADXGDPRManager.SetConsentState();
+ADXGDPRManager.GetConsentState();
+```
+- 유럽 외 지역에서 Consent UI를 확인하시고자 할 경우에는 Initialize() 후, DEBUG 상태로 변경해주신 다음 ShowADXConsent()를 호출해주세요.
+```C#
+// 0 : DEFAULT
+// 1 : DEBUG (InEEA)
+ADXGDPRManager.SetDebugState();
+```
+- AD(x)의 Privacy Policy 문서 URL은 아래 함수를 호출하여 사용하실수 있습니다.
+```C#
+ADXGDPRManager.GetPrivacyPolicyURL();
+```
+- Rewarded Video를 Request 하실 때에는 Vungle Extras에 아래 코드를 함께 추가해주시기 바랍니다. GDPR 규정을 준수할 필요가 없는 경우 추가하지 않으셔도 됩니다.
+```C#
+if (ADXGDPRManager.GetConsentState() == 2) {
+     extras.Extras.Add ("npa", "1");
+}
+```
+### 2) Initialize AD
+
 #### - Banner, Interstitial
 ```C#
 #if UNITY_ANDROID
-var allBannerAdUnits = new string[] { "<BANNER_ADUNIT_ID>" };
-var allInterstitialAdUnits = new string[] { "<INTERSTITIAL_ADUNIT_ID>" };
 
-MoPub.loadBannerPluginsForAdUnits(allBannerAdUnits);
-MoPub.loadInterstitialPluginsForAdUnits(allInterstitialAdUnits);
+var allBannerAdUnits = new string[] { "<ANDROID_BANNER_ADUNIT_ID>" };
+var allInterstitialAdUnits = new string[] { "<ANDROID_INTERSTITIAL_ADUNIT_ID>" };
+
+MoPub.LoadBannerPluginsForAdUnits(allBannerAdUnits);
+MoPub.LoadInterstitialPluginsForAdUnits(allInterstitialAdUnits);
+
 #elif UNITY_IPHONE
 
-var allBannerAdUnits = new string[] { "<BANNER_ADUNIT_ID>" };
-var allInterstitialAdUnits = new string[] { "<INTERSTITIAL_ADUNIT_ID>" };
+var allBannerAdUnits = new string[] { "<IOS_BANNER_ADUNIT_ID>" };
+var allInterstitialAdUnits = new string[] { "<IOS_INTERSTITIAL_ADUNIT_ID>" };
 
-MoPub.loadPluginsForAdUnits(allBannerAdUnits);
-MoPub.loadPluginsForAdUnits(allInterstitialAdUnits);
+MoPub.LoadBannerPluginsForAdUnits(allBannerAdUnits);
+MoPub.LoadInterstitialPluginsForAdUnits(allInterstitialAdUnits);
+
 #endif  
 ```
 #### - RewardedVideo
@@ -101,17 +139,17 @@ MobileAds.Initialize(appId);
 ```
 # Banner
 ```C#
-MoPub.createBanner ("<BANNER_ADUNIT_ID>", MoPubAdPosition.BottomCenter);  
+MoPub.CreateBanner ("<BANNER_ADUNIT_ID>", MoPub.AdPosition.BottomCenter);  
 ```
 
 # Interstitial
 #### 1) 전면 광고 로딩
 ```C#
-MoPub.requestInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");  
+MoPub.RequestInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");  
 ```
 #### 2) 전면 광고 출력
 ```C#
-MoPub.showInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");  
+MoPub.ShowInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");  
 ```
 
 # Rewarded Video
@@ -137,53 +175,55 @@ extras.SetAllPlacements(new string[] { "<VUNGLE_PLACEMENT_REFERENCE_ID>"});
 extras.SetAllPlacements(new string[] { "<VUNGLE_PLACEMENT_REFERENCE_ID>" });
 #endif
 
+if (ADXGDPRManager.GetConsentState() == 2) {
+     extras.Extras.Add ("npa", "1");
+}
+
 AdRequest request = new AdRequest.Builder().AddMediationExtras(extras).Build();
 this.rewardBasedVideo.LoadAd(request, adUnitId);
 ```
-#### 3) 리워드 비디오 출력
+#### 3) 리워드 비디오 재생
 ```C#
-if (rewardBasedVideo.IsLoaded()) {
-	rewardBasedVideo.Show();
-}
+rewardBasedVideo.Show();
 ```
 
 # CallBack
 #### - Banner
 ```C#
 // Fired when an ad loads in the banner. Includes the ad height.
-public static event Action<float> onAdLoadedEvent;
-	
+public static event Action<string, float> OnAdLoadedEvent;
+
 // Fired when an ad fails to load for the banner
-public static event Action<string> onAdFailedEvent;
+public static event Action<string, string> OnAdFailedEvent;
 
 // Android only. Fired when a banner ad is clicked
-public static event Action<string> onAdClickedEvent;
-	
+public static event Action<string> OnAdClickedEvent;
+
 // Android only. Fired when a banner ad expands to encompass a greater portion of the screen
-public static event Action<string> onAdExpandedEvent;
-	
+public static event Action<string> OnAdExpandedEvent;
+
 // Android only. Fired when a banner ad collapses back to its initial size
-public static event Action<string> onAdCollapsedEvent;
+public static event Action<string> OnAdCollapsedEvent;
 ```
 #### - Interstitial
 ```C#
 // Fired when an interstitial ad is loaded and ready to be shown
-public static event Action<string> onInterstitialLoadedEvent;
-	
+public static event Action<string> OnInterstitialLoadedEvent;
+
 // Fired when an interstitial ad fails to load
-public static event Action<string> onInterstitialFailedEvent;
-	
+public static event Action<string, string> OnInterstitialFailedEvent;
+
 // Fired when an interstitial ad is dismissed
-public static event Action<string> onInterstitialDismissedEvent;
-	
+public static event Action<string> OnInterstitialDismissedEvent;
+
 // iOS only. Fired when an interstitial ad expires
-public static event Action<string> onInterstitialExpiredEvent;
-	
+public static event Action<string> OnInterstitialExpiredEvent;
+
 // Android only. Fired when an interstitial ad is displayed
-public static event Action<string> onInterstitialShownEvent;
-	
+public static event Action<string> OnInterstitialShownEvent;
+
 // Android only. Fired when an interstitial ad is clicked
-public static event Action<string> onInterstitialClickedEvent;
+public static event Action<string> OnInterstitialClickedEvent;
 ```
 #### - Rewarded Video
 ```C#
@@ -207,6 +247,9 @@ event EventHandler<EventArgs> OnAdClosed;
 
 // Ad event fired when the reward based video ad is leaving the application.
 event EventHandler<EventArgs> OnAdLeavingApplication;
+
+// Ad event fired when the reward based video ad completes playing.
+event EventHandler<EventArgs> OnAdCompleted;
 ```	
 
 
