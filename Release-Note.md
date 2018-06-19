@@ -92,7 +92,7 @@
 
 # Unity ADXLibrary
 
-* Version 1.1.0 (Released 2018/06/19)
+* Version 1.1.1 (Released 2018/06/19)
 
       - support GDPR Consent
       - update Yeahmobi SDK
