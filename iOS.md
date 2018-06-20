@@ -14,6 +14,21 @@
 
     Release Date : 2018/06/11
 
+### 1.4.x 이하 버전에서 1.5.x 버전으로의 마이그레이션 안내
+AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다.
+```Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
+    [[MoPub sharedInstance] initializeSdkWithConfiguration:sdkConfig
+                                                completion:^{
+         [ADXGDPR.sharedInstance showADXConsent:^(ADXConsentState consentState, BOOL success) {
+         
+          }];
+    }];
+    return YES;
+}
+```
+
 ## Install git-lfs
     1) git-lfs install
     brew install git-lfs
