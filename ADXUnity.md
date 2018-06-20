@@ -37,6 +37,7 @@ AdRequest request = new AdRequest.Builder()
     .AddTestDevice("2077ef9a63d2b398840261c8221a0c9b")
     .Build();
 ```
+
 # Rewarded Video Targeting
 https://developers.google.com/admob/unity/targeting
 #### - COPPA
@@ -54,13 +55,12 @@ AdRequest request = new AdRequest.Builder()
         .Build();
 ```
 
-### 1.0.x 이하 버전에서 1.1.x 버전으로의 마이그레이션 안내
+## 1.0.x 이하 버전에서 1.1.x 버전으로의 마이그레이션 안내
 앱 실행시 1회, 광고 관련 코드를 호출하기 전에 아래와 같이 코드를 추가해주시면 됩니다.
 ```C#
 ADXGDPRManager.Initialize("<YOUR_ADUNIT_AD>");
 ADXGDPRManager.ShowADXConsent();
 ```
-
 # Integration
 
 
