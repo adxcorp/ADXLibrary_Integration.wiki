@@ -56,7 +56,7 @@ AdRequest request = new AdRequest.Builder()
 ```
 
 # Upgrade guide from 1.0.x to 1.1.x
-앱 실행시 1회, 광고 관련 코드를 호출하기 전에 아래와 같이 코드를 추가해주시면 됩니다.
+앱 실행 직후, 광고 관련 코드를 호출하기 전에 아래와 같이 코드를 추가해주시면 됩니다.
 ```C#
 ADXGDPRManager.Initialize("<YOUR_ADUNIT_AD>");
 ADXGDPRManager.ShowADXConsent();
