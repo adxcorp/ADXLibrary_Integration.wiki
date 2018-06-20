@@ -10,7 +10,7 @@
 
     Release Date : 2018/06/15
 
-### 1.11.x 이하 버전에서 1.12.x 버전으로의 마이그레이션 안내
+### Upgrade guide from 1.11.x to 1.12.x
 MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다.
 ```JAVA
 ADXGDPR.init(context, "YOUR AD Unit ID");
