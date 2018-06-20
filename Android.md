@@ -10,6 +10,17 @@
 
     Release Date : 2018/06/15
 
+### 1.11.x 이하 버전에서 1.12.x 버전으로의 마이그레이션 안내
+MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다.
+```JAVA
+ADXGDPR.init(context, "YOUR AD Unit ID");
+ADXGDPR.showAdxConsent(this, false, new ADXGDPR.ADXConsentListener() {
+        @Override
+        public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
+
+        }
+});
+```
 ### 0) compileSdkVersion (주의)
 
 > #### compileSdkVersion이 27 이상인 경우 반드시 Google Play Service Ads 15.0.1 버전을 사용해주시기 바랍니다.
@@ -115,6 +126,7 @@ AdRequest request =  new AdRequest.Builder()
         .addNetworkExtrasBundle(VungleAdapter.class, extras)
         .build();
 ```
+
 # Add test device
 **AdMob을 이용하실 경우 가급적이면 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다.**
 
