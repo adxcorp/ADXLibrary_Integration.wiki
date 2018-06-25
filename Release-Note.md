@@ -92,6 +92,11 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.2 (Released 2018/06/25)
+
+      - fix Unity 5.x.x IL2CPP build fail
+      - change consent save function
+
 * Version 1.1.1 (Released 2018/06/19)
 
       - support GDPR Consent
