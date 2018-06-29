@@ -2,7 +2,8 @@
 
 * version 1.12.3 (Released 2018/06/29)
 
-      - optimize dismissed function
+      - optimize interstitial dismissed function
+      - optimize native ad open function
 
 * version 1.12.2 (Released 2018/06/15)
 
