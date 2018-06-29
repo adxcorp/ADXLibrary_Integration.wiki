@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.12.3 (Released 2018/06/29)
+
+      - optimize dismissed function
+
 * version 1.12.2 (Released 2018/06/15)
 
       - change logic that gets a user-agent from android device
