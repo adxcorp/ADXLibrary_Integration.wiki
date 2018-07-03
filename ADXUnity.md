@@ -255,9 +255,7 @@ event EventHandler<EventArgs> OnAdLeavingApplication;
 
 // Ad event fired when the reward based video ad completes playing.
 event EventHandler<EventArgs> OnAdCompleted;
-```	
-
-
+```
 
 > #### 상세 가이드
 > Banner, Interstitial : https://www.mopub.com/resources/docs/unity-engine-integration/
@@ -265,4 +263,64 @@ event EventHandler<EventArgs> OnAdCompleted;
 > Rewarded Video : https://developers.google.com/admob/unity/rewarded-video
 
 
+# MoPub Rewarded Video
+
+#### 1) 리워드 비디오 초기화
+```C#
+#if UNITY_ANDROID
+var allRewardedAdUnits = new string[] { "<YOUR_ANDROID_AD_UNIT_ID>" };
+MoPub.LoadRewardedVideoPluginsForAdUnits(allRewardedAdUnits);
+#elif UNITY_IPHONE
+var allRewardedAdUnits = new string[] { "<YOUR_IOS_AD_UNIT_ID>" };
+MoPub.LoadRewardedVideoPluginsForAdUnits(allRewardedAdUnits);
+#endif
+```
+
+#### 2) 리워드 비디오 로드
+```C#
+#if UNITY_ANDROID
+MoPub.RequestRewardedVideo ("<YOUR_ANDROID_AD_UNIT_ID>"); 
+#elif UNITY_IPHONE
+MoPub.RequestRewardedVideo ("<YOUR_IOS_AD_UNIT_ID>"); 
+#endif
+```
+
+#### 2) 리워드 비디오 재생
+```C#
+#if UNITY_ANDROID
+MoPub.ShowRewardedVideo ("<YOUR_ANDROID_AD_UNIT_ID>"); 
+#elif UNITY_IPHONE
+MoPub.ShowRewardedVideo ("<YOUR_IOS_AD_UNIT_ID>"); 
+#endif
+```
+
+#### 3) callback
+```C#
+// Fired when a rewarded video finishes loading and is ready to be displayed
+public static event Action<string> OnRewardedVideoLoadedEvent;
+
+// Fired when a rewarded video fails to load. Includes the error message.
+public static event Action<string, string> OnRewardedVideoFailedEvent;
+
+// iOS only. Fired when a rewarded video expires
+public static event Action<string> OnRewardedVideoExpiredEvent;
+
+// Fired when an rewarded video is displayed
+public static event Action<string> OnRewardedVideoShownEvent;
+
+// Fired when an rewarded video is clicked
+public static event Action<string> OnRewardedVideoClickedEvent;
+
+// Fired when a rewarded video fails to play. Includes the error message.
+public static event Action<string, string> OnRewardedVideoFailedToPlayEvent;
+
+// Fired when a rewarded video completes. Includes all the data available about the reward.
+public static event Action<string, string, float> OnRewardedVideoReceivedRewardEvent;
+
+// Fired when a rewarded video closes
+public static event Action<string> OnRewardedVideoClosedEvent;
+
+// iOS only. Fired when a rewarded video event causes another application to open
+public static event Action<string> OnRewardedVideoLeavingApplicationEvent;
+```
 
