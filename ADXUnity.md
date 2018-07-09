@@ -66,9 +66,9 @@ ADXGDPRManager.ShowADXConsent();
 
 ### 0) Latest ADXLibrary
 
-    Version : 1.1.2
+    Version : 1.1.3
 
-    Release Date : 2018/06/25
+    Release Date : 2018/07/09
 
 ### 1) AndroidManifestTemplate.xml 수정
 - PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력해주시고, ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
