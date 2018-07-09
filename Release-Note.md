@@ -97,6 +97,10 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.3 (Released 2018/07/09)
+
+      - change dependency library in editor script
+
 * Version 1.1.2 (Released 2018/06/25)
 
       - fix Unity 5.x.x IL2CPP build fail
