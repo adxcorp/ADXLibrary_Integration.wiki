@@ -17,6 +17,10 @@ AdRequest request = new AdRequest.Builder()
         .Build();
 
 ```
+- iOS build run 시에 아래와 같이 MoPubSDKFramework를 로드하지 못하는 경우에는, Project > General > Embedded Binaries에 MoPubSDKFramework를 추가하여 주시기 바랍니다.
+```Objective-C
+dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
+```
 - **개발중 가급적이면 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다.**
 # Add test device
 
