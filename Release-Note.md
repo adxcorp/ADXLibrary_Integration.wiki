@@ -97,6 +97,11 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.4 (Released 2018/07/12)
+
+     - update DU SDK
+     - support MoPub Rewarded Video Mediation
+
 * Version 1.1.3 (Released 2018/07/09)
 
       - change dependency library in editor script
