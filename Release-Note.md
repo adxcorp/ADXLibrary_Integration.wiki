@@ -64,6 +64,11 @@
 
 # iOS ADXLibrary - Objective-C, Swift
 
+* version 1.5.3 (Released 2018/07/13)
+
+      - enhancement DU, Yeahmobi adapter
+      - change FAN Ad Choice style
+
 * version 1.5.2 (Released 2018/06/11)
 
       - change Privacy Policy URL
