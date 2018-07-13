@@ -46,7 +46,7 @@ AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코
 ### ADXLibrary Lite (v.1.5.0 준비중)
 Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전을 아래와 같이 사용하실수 있습니다.
 
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.4.4'
+      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.4.3'
 
 
 ## Project Setting
