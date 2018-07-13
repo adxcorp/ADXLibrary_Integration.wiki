@@ -10,9 +10,9 @@
 
 ## Latest ADXLibrary
 
-    Version : 1.5.2
+    Version : 1.5.3
 
-    Release Date : 2018/06/11
+    Release Date : 2018/07/14
 
 ### Upgrade guide from 1.4.x to 1.5.x
 AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다.
@@ -40,7 +40,7 @@ AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코
 
 ### ADXLibrary
 
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.2'
+      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.3'
       pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
 
 ### ADXLibrary Lite (v.1.5.0 준비중)
