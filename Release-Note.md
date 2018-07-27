@@ -1,5 +1,13 @@
 # Android ADXLibrary
 
+* version 1.12.4 (Released 2018/07/27)
+
+      - update Batmobi SDK
+      - update DU CW SDK
+      - update DU Video SDK
+      - optimize ADXGDPR function
+      - remove Vungle mediation adapter
+
 * version 1.12.3 (Released 2018/06/29)
 
       - optimize interstitial dismissed function
