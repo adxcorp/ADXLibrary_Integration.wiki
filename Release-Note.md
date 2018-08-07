@@ -1,5 +1,12 @@
 # Android ADXLibrary
 
+* version 1.12.5 (Released 2018/08/07)
+
+      - update MoPub SDK
+      - support ironSource
+      - remove Vungle
+      - optimize ADXGDPR function
+
 * version 1.12.4 (Released 2018/07/27)
 
       - update Batmobi SDK
