@@ -2,25 +2,61 @@
 
 이전 버전의 가이드가 필요하신 경우 아래 링크에서 확인해주시기 바랍니다.
 
-> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android/e97586d6250639edf308a7c4891c2792b8076395)
+> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android/ec256df207061c62843ca62c0cb6696141435d3f)
 
 ### Latest ADXLibrary
 
-    Version : 1.12.4
+    Version : 1.12.5
 
-    Release Date : 2018/07/27
+    Release Date : 배포예정
 
 ### Upgrade guide from 1.11.x to 1.12.x
-MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다.
+MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 추가해주시면 됩니다.
+
+#### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
 ```JAVA
-ADXGDPR.init(context, "YOUR AD Unit ID");
-ADXGDPR.showAdxConsent(this, false, new ADXGDPR.ADXConsentListener() {
+ADXGDPR.initWithShowAdxConsent(activity, "<YOUR AD Unit ID>", isDebug, new ADXGDPR.ADXConsentListener() {
+        @Override
+        public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
+                
+        }
+});
+```
+#### 2) 직접 동의 여부를 설정하시는 경우
+```JAVA
+ADXGDPR.initWithSaveGDPRState(activity, "<YOUR AD Unit ID>", adxConsentState, new ADXGDPR.ADXConsentListener() {
         @Override
         public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
 
         }
 });
 ```
+
+#### (주의) Native Ad와 관련된 function을 initialize function과 동일한 activity에서 호출하시는 경우
+initWithShowAdxConsent 또는 initWithSaveGDPRState와 같은 initialize function을 호출하시기 전, NativeAdFactory.init()과 NativeAdFactory.setViewBinder()를 먼저 호출해주시고, 아래 예시 코드와 같이 ADXConsentListener의 onResult 내에서 NativeAdFactory.preloadAd()를 호출해주셔야 합니다.
+
+```JAVA
+NativeAdFactory.init(context);
+NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.Builder(R.layout.layout_native_ad)
+                .mainImageId(R.id.mainImageId)
+                .iconImageId(R.id.iconImageId)
+                .titleId(R.id.titleId)
+                .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
+                .callToActionId(R.id.callToActionId)
+                .addExtra("ad_choices_container", R.id.ad_choices_container)
+                .build());
+
+ADXGDPR.initWithShowAdxConsent(this, DefineAdUnitId.BANNER_AD_UNIT_ID, true, new ADXGDPR.ADXConsentListener() {
+        @Override
+        public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
+                NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
+        }
+
+});
+```
+
+
+
 ### 0) compileSdkVersion (주의)
 
 > #### compileSdkVersion이 27 이상인 경우 반드시 Google Play Service Ads 15.0.1 버전을 사용해주시기 바랍니다.
@@ -42,22 +78,22 @@ repositories {
 // ...
 dependencies {
     // 라이브러리 전체를 포함할 경우(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.12.4'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.12.5'
 
     // 네이티브만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.4'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.5'
 
     // 전면/배너만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.4'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.5'
     // 한국 네트워크가 포함된 전면/배너 패키지(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.12.4'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.12.5'
 
     // 리워드 비디오만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.12.4'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.12.5'
 
     // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.4'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.4'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.5'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.5'
 
     // Google Play Service Ads 12.0.1 버전을 사용합니다.
     compile 'com.google.android.gms:play-services-ads:12.0.1'
@@ -71,16 +107,16 @@ dependencies {
 * GDPR 규정을 준수하기 위해 ADXGDPR class 에서 제공하고 있는 아래와 같은 function을 사용하실수 있습니다.
 
 ```JAVA
-// ADXLibrary의 GDPR 클래스를 초기화 합니다.
-public static void init(Context context, String mopubAdUnitId)
+// ADXLibrary의 GDPR 클래스를 초기화 하고, GDPR 규정을 준수하기 위하여 기존 동의 여부와 EU 사용자 여부를 확인하여 개인정보 수집 및 이용에 대한 동의 화면을 노출하여 동의 정보를 저장합니다.
+public static void initWithShowAdxConsent(final Activity activity, String mopubAdUnitId, final boolean isDebug, final ADXConsentListener gdprListener)
 
-// GDPR 규정을 준수하기 위하여 기존 동의 여부, EU 사용자 여부를 확인하여 개인정보 수집 및 이용에 대한 동의 화면을 노출하여 동의 정보를 저장합니다.
-public static void showAdxConsent(final Activity activity, final boolean isDebug, final ADXGDPR.ADXConsentListener gdprListener)
+// ADXLibrary의 GDPR 클래스를 초기화 하고, 동의 화면 노출 없이 직접 동의 여부를 설정합니다.
+public static void initWithSaveGDPRState(final Context context, final String mopubAdUnitId, final ADXConsentState consentState, final ADXConsentListener gdprListener)
 
 // ADXGDPR에 설정된 사용자의 동의 정보를 확인하실 수 있습니다.
 public static int getResultGDPR(Context context)
 
-// ADX에서 제공하는 동의 화면을 사용하지 않으실 경우, 아래 function을 이용하여 직접 동의 여부를 설정하실수 있습니다.
+// 직접 동의 여부를 설정합니다.
 public static void saveResultGDPR(Context context, ADXGDPR.ADXConsentState consentState)
 
 // ADX의 Privacy Policy URL을 요청할 수 있습니다.
@@ -90,7 +126,7 @@ public static String getPrivacyURL()
 
 * ADXConsentState는 아래와 같은 4가지 상태가 존재합니다.
 ```JAVA
-// 아직 동의 정보가 존재하지 않는 사용자로 설치 후 아직 setConsentState나 showADXConsent가 호출되지 않은 상태입니다. 개인화 광고가 노출되지 않습니다.
+// 동의여부가 존재하지 않는 사용자로, initialize function 미호출 상태입니다. 개인화 광고가 노출되지 않습니다.
 ADXConsentStateUnknown
 // EU내의 사용자가 아니므로 동의여부가 불필요한 사용자입니다. 개인화 광고가 노출됩니다.
 ADXConsentStateNotRequired
@@ -99,20 +135,13 @@ ADXConsentStateDenied
 // 개인정보 활용 동의 화면에서 승인을 선택한 사용자입니다. 개인화 광고가 노출됩니다.
 ADXConsentStateConfirm
 ```
-* Application 실행시 ADXGDPR initialize 후 showAdxConsent를 호출하여 주시거나, showAdxConsent 대신 saveResultGDPR를 이용하여 동의 정보를 전달하여 주시면 됩니다.
-* EU 트래픽이 없으신 경우에는 saveResultGDPR를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 showAdxConsent를 호출하지 않으셔도 됩니다.
-* showAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
+* Application 실행시 원하시는 방식에 맞춰 initWithShowAdxConsent 또는 initWithSaveGDPRState를 호출해주시면 됩니다.
+* EU 트래픽이 없으신 경우에는 initWithSaveGDPRState를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 됩니다.
+* initWithShowAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
-* ADXGDPR.init(context, "AD Unit ID")의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
-```JAVA
-ADXGDPR.init(context, "YOUR AD Unit ID");
-ADXGDPR.showAdxConsent(this, false, new ADXGDPR.ADXConsentListener() {
-        @Override
-        public void onResult(ADXGDPR.ADXConsentState adxConsentState) {
-
-        }
-});
-```
+* NativeAdFactory의 init()과
+setViewBinder()가 initialize function과 동일한 avticity에서 호출될 경우, initialize function 보다 먼저 호출해주세요.
+* initialize function의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 * AdMob Rewarded Video를 사용하실 경우 AdRequest에 다음과 같이 extra data를 추가해주시면 됩니다.
 ```JAVA
 Bundle extras = new VungleExtrasBuilder(placements).build();
