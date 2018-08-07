@@ -8,7 +8,7 @@
 
     Version : 1.12.5
 
-    Release Date : 배포예정
+    Release Date : 2018/08/07
 
 ### Upgrade guide from 1.11.x to 1.12.x
 MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 추가해주시면 됩니다.
