@@ -8,7 +8,7 @@
 
     Version : 1.1.5
 
-    Release Date : 배포예정
+    Release Date : 2018/08/07
 
 ## Upgrade guide from 1.0.x to 1.1.x
 앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
