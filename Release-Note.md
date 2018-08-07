@@ -79,6 +79,12 @@
 
 # iOS ADXLibrary - Objective-C, Swift
 
+* version 1.5.4 (Released 2018/08/07)
+
+      - update MoPub SDK
+      - support ironSource
+      - remove Vungle
+
 * version 1.5.3 (Released 2018/07/13)
 
       - enhancement DU, Yeahmobi adapter
