@@ -3,7 +3,7 @@
 * version 1.12.5 (Released 2018/08/07)
 
       - update MoPub SDK
-      - support ironSource
+      - support ironSource Rewarded Video Mediation
       - remove Vungle
       - optimize ADXGDPR function
 
@@ -82,7 +82,7 @@
 * version 1.5.4 (Released 2018/08/07)
 
       - update MoPub SDK
-      - support ironSource
+      - support ironSource Rewarded Video Mediation
       - remove Vungle
 
 * version 1.5.3 (Released 2018/07/13)
@@ -126,8 +126,9 @@
 * Version 1.1.5 (Released 2018/08/07)
 
       - update MoPub plugin
-      - support ironSource
+      - support ironSource Rewarded Video Mediation
       - remove Vungle
+      - optimize ADXGDPR function
 
 * Version 1.1.4 (Released 2018/07/12)
 
