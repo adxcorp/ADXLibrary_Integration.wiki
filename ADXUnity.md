@@ -1,4 +1,30 @@
-# Notice
+# Getting started with the ADXLibrary
+
+이전 버전의 가이드가 필요하신 경우 아래 링크에서 확인해주시기 바랍니다.
+
+> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/ADXUnity/315fc67c975006ea23e7b3577ce93e0d9d1de7c7)
+
+## Latest ADXLibrary
+
+    Version : 1.1.5
+
+    Release Date : 배포예정
+
+## Upgrade guide from 1.0.x to 1.1.x
+앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
+OnADXConsentCompleted가 호출된 다음 광고 관련 코드를 호출해주시면 됩니다.
+##### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
+```C#
+ADXGDPRManager.InitializeWithShowADXConsent (bannerAdUnitID, debugState);
+DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+```
+##### 2) 직접 동의 여부를 설정하시는 경우
+```C#
+ADXGDPRManager.InitializeWithSetConsentState ("YOUR AD UNIT ID", consentState);
+DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+```
+
+## Notice
 - 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 GoogleMobileAds, PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
 - 모든 Function은 Android UI Thread에서 호출되어야 합니다.
 - Android UI Thread에서 Function을 호출하는 방법은 아래와 같습니다.
@@ -22,7 +48,7 @@ AdRequest request = new AdRequest.Builder()
 dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 ```
 - **개발중 가급적이면 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다.**
-# Add test device
+## Add test device
 
 ADXLibrary를 적용하여 광고를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
@@ -42,7 +68,7 @@ AdRequest request = new AdRequest.Builder()
     .Build();
 ```
 
-# Rewarded Video Targeting
+## Rewarded Video Targeting
 https://developers.google.com/admob/unity/targeting
 #### - COPPA
 ```C#
@@ -59,20 +85,8 @@ AdRequest request = new AdRequest.Builder()
         .Build();
 ```
 
-# Upgrade guide from 1.0.x to 1.1.x
-앱 실행 직후 1회 호출되도록, 광고 관련 코드를 호출하기 전에 아래와 같이 코드를 추가해주시면 됩니다.
-```C#
-ADXGDPRManager.Initialize("<YOUR_ADUNIT_AD>");
-ADXGDPRManager.ShowADXConsent();
-```
+
 # Integration
-
-
-### 0) Latest ADXLibrary
-
-    Version : 1.1.4
-
-    Release Date : 2018/07/12
 
 ### 1) AndroidManifestTemplate.xml 수정
 - PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력해주시고, ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
@@ -80,12 +94,24 @@ ADXGDPRManager.ShowADXConsent();
 ### 2) Initialize ADXLibrary and GDPR
 
 - 발급받으신 Ad Unit ID 중 임의의 1개를 사용하여 Initialize 함수를 호출합니다.
-- ShowADXConsent() 함수 내에서 GDPR 규정에 따라 사용자의 지역과 동의 여부등을 확인하여 ADXConsent UI를 노출합니다.
-- ShowADXConsent()를 호출하시고 OnADXConsentCompleted callback을 받은 뒤 광고 관련 함수들을 사용해주시기 바랍니다.
+- OnADXConsentCompleted callback을 받은 뒤 광고 관련 함수들을 사용해주시기 바랍니다.
 
+##### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
+##### 유럽 외 지역에서 Consent UI를 확인하시고자 할 경우에는 debugState를 1로 설정해주세요.
 ```C#
-ADXGDPRManager.Initialize("<YOUR_ADUNIT_AD>");
-ADXGDPRManager.ShowADXConsent();
+// debugState 0 : DEFAULT
+// debugState 1 : DEBUG (InEEA)
+ADXGDPRManager.InitializeWithShowADXConsent ("YOUR AD UNIT ID", debugState);
+DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+```
+##### 2) 직접 동의 여부를 설정하시는 경우
+```C#
+// consentState 0 : 동의여부가 존재하지 않는 상태
+// consentState 1 : 동의여부가 필요없는 지역
+// consentState 2 : 사용자가 개인정보 활용 및 수집을 거부한 상태
+// consentState 3 : 사용자가 개인정보 활용 및 수집을 동의한 상태
+ADXGDPRManager.InitializeWithSetConsentState ("YOUR AD UNIT ID", consentState);
+DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 - 동의 여부를 확인/변경 하시는 경우 아래 함수를 사용하여 주시기 바랍니다.
 ```C#
@@ -96,20 +122,17 @@ ADXGDPRManager.ShowADXConsent();
 ADXGDPRManager.SetConsentState();
 ADXGDPRManager.GetConsentState();
 ```
-- 유럽 외 지역에서 Consent UI를 확인하시고자 할 경우에는 Initialize() 후, DEBUG 상태로 변경해주신 다음 ShowADXConsent()를 호출해주세요.
-```C#
-// 0 : DEFAULT
-// 1 : DEBUG (InEEA)
-ADXGDPRManager.SetDebugState();
-```
 - AD(x)의 Privacy Policy 문서 URL은 아래 함수를 호출하여 사용하실수 있습니다.
 ```C#
 ADXGDPRManager.GetPrivacyPolicyURL();
 ```
-- Rewarded Video를 Request 하실 때에는 Vungle Extras에 아래 코드를 함께 추가해주시기 바랍니다. GDPR 규정을 준수할 필요가 없는 경우 추가하지 않으셔도 됩니다.
+- Rewarded Video를 Request 하실 때에는 아래 코드를 함께 추가해주시기 바랍니다. GDPR 규정을 준수할 필요가 없는 경우 추가하지 않으셔도 됩니다.
 ```C#
-if (ADXGDPRManager.GetConsentState() == 2) {
-     extras.Extras.Add ("npa", "1");
+if (ADXGDPRManager.GetConsentState () == 2) {
+     AdRequest request = new AdRequest.Builder ()
+                                      .AddExtra ("npa", "1")
+                                      .Build ();
+     ewardedVideo.LoadAd (request, admobRvAdUnitID);
 }
 ```
 ### 3) Initialize AD
@@ -176,20 +199,19 @@ string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
 string adUnitId = "unexpected_platform";
 #endif
 
-VungleRewardedVideoMediationExtras extras = new VungleRewardedVideoMediationExtras();
-
-#if UNITY_ANDROID
-extras.SetAllPlacements(new string[] { "<VUNGLE_PLACEMENT_REFERENCE_ID>"});
-#elif UNITY_IPHONE
-extras.SetAllPlacements(new string[] { "<VUNGLE_PLACEMENT_REFERENCE_ID>" });
-#endif
-
-if (ADXGDPRManager.GetConsentState() == 2) {
-     extras.Extras.Add ("npa", "1");
+if (ADXGDPRManager.GetConsentState () == 2) {
+     // Create an empty ad request.
+     AdRequest request = new AdRequest.Builder ()
+                                      .AddExtra ("npa", "1")
+                                      .Build ();
+     rewardedVideo.LoadAd (request, adUnitId);
+} else {
+     // Create an empty ad request.
+     AdRequest request = new AdRequest.Builder ()
+                                      .Build ();
+     rewardedVideo.LoadAd (request, adUnitId);
 }
 
-AdRequest request = new AdRequest.Builder().AddMediationExtras(extras).Build();
-this.rewardBasedVideo.LoadAd(request, adUnitId);
 ```
 #### 3) 리워드 비디오 재생
 ```C#
