@@ -544,7 +544,7 @@ public class RewardedVideoActivity extends AppCompatActivity {
 # AdMob Rewarded Video Ad Integration
 1) App ID를 이용하여 MobileAds.initialize()로 초기화
 2) MobileAds.getRewardedVideoAdInstance()로 RewardedVideoAd instence를 받아오시고
-3) AdRequest를 생성하여 extra로 vungle placement id를 추가하고, AD Unit ID와 함께 loadAd()로 광고를 로드합니다.
+3) AdRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가하고, AD Unit ID와 함께 loadAd()로 광고를 로드합니다.
 4) 사용자가 광고를 모두 시청 완료한 경우 onRewarded 콜백이 올라오게 되므로 해당 콜백 내에서 리워드 지급 처리를 해주시면 됩니다.
 
 
@@ -578,20 +578,18 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
             }
         });
     }
+
+
     private void loadRewardedVideoDataAdMob() {
-        String[] placements = new String[3];
-        placements[0] = "<PLACEMENT ID 01 HERE>";
-        placements[1] = "<PLACEMENT ID 02 HERE>";
-        placements[2] = "<PLACEMENT ID 03 HERE>";
-        Bundle extras = new VungleExtrasBuilder(placements).build();
+        Bundle extras = new Bundle();
 
         if (ADXGDPR.ADXConsentState.values()[ADXGDPR.getResultGDPR(this)] == ADXGDPR.ADXConsentState.ADXConsentStateDenied) {
             extras.putString("npa", "1");
         }
 
         AdRequest request =  new AdRequest.Builder()
-                .addNetworkExtrasBundle(VungleAdapter.class, extras)
-                .addTestDevice("4004489C018AF66569C76C82351F84F3")
+                .addTestDevice("97E619D7296064A9130A9014FC1734D5")
+                .addNetworkExtrasBundle(AdMobAdapter.class, extras)
                 .build();
 
         mRewardedVideoAd.loadAd("<YOUT AD UNIT ID HERE>", request);
