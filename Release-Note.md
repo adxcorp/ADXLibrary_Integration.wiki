@@ -123,6 +123,12 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.5 (Released 2018/08/07)
+
+      - update MoPub plugin
+      - support ironSource
+      - remove Vungle
+
 * Version 1.1.4 (Released 2018/07/12)
 
       - update DU SDK
