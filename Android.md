@@ -11,7 +11,7 @@
     Release Date : 2018/08/10
 
 ### Upgrade guide from 1.11.x to 1.12.x
-MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 추가해주시면 됩니다.
+MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 추가해주시면 됩니다. onResult가 호출 된 다음 광고 관련 코드를 작성해주세요.
 
 #### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
 ```JAVA
