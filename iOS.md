@@ -128,8 +128,8 @@ ADXConsentStateConfirm
     request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
 ```
 
-# Add test device
-**AdMob Rewarded Video를 사용하신다면 개발중에는 반드시 아래 내용을 따라 테스트 디바이스를 등록하여 진행해주시기 바랍니다.**
+# (주의) Add test device
+**AdMob을 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
 
 AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 같은 로그가 출력됩니다. 
 
