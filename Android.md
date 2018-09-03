@@ -156,8 +156,8 @@ AdRequest request =  new AdRequest.Builder()
         .build();
 ```
 
-# Add test device
-**AdMob을 이용하실 경우 가급적이면 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다.**
+# (주의) Add test device
+**AdMob을 이용하실 경우 개발중 반드시 아래 항목을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
 
 AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
