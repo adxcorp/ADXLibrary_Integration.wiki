@@ -10,6 +10,11 @@
 
     Release Date : 2018/08/07
 
+전체 : https://drive.google.com/open?id=1lILNl8PXiDdx8QO0j8nIzDeDCoHfB9qa
+
+리워드 비디오 only : https://drive.google.com/open?id=11_M3YQqUUxFE6BZfVy21D7gWtDN1QTO9
+
+
 ## Upgrade guide from 1.0.x to 1.1.x
 앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
 OnADXConsentCompleted가 호출된 다음 광고 관련 코드를 호출해주시면 됩니다.
