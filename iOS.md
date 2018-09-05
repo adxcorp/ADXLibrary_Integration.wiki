@@ -28,7 +28,23 @@ AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코
     return YES;
 }
 ```
+### (주의) Rewarded Video 연동 선택
+MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate method 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.
 
+### (주의) Add test device
+**AdMob을 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
+
+AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 같은 로그가 출력됩니다. 
+
+#### - iOS
+     <Google> To get test ads on this device, call:
+     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
+
+이 device ID를 복사하여 테스트 디바이스로 등록해주시면 됩니다. 
+```Objective-C
+GADRequest *request = [GADRequest request];
+request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
+```
 ## Install git-lfs
     1) git-lfs install
     brew install git-lfs
@@ -128,20 +144,6 @@ ADXConsentStateConfirm
     request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
 ```
 
-# (주의) Add test device
-**AdMob을 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
-
-AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 같은 로그가 출력됩니다. 
-
-#### - iOS
-     <Google> To get test ads on this device, call:
-     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
-
-이 device ID를 복사하여 테스트 디바이스로 등록해주시면 됩니다. 
-```Objective-C
-GADRequest *request = [GADRequest request];
-request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
-```
 # Banner Integration
 ## MyViewController.h
 ```Objective-C
