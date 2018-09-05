@@ -57,7 +57,7 @@ ADXGDPR.initWithShowAdxConsent(this, DefineAdUnitId.BANNER_AD_UNIT_ID, true, new
 
 
 
-### 0) compileSdkVersion (주의)
+### 0) (주의) compileSdkVersion
 
 > #### compileSdkVersion이 27 이상인 경우 반드시 Google Play Service Ads 15.0.1 버전을 사용해주시기 바랍니다.
 
@@ -100,6 +100,26 @@ dependencies {
     // Facebook Audience Network SDK 4.28.2 버전을 사용합니다.
     compile 'com.facebook.android:audience-network-sdk:4.28.2'
 }
+```
+### 2) (주의) Rewarded Video 연동 선택
+MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 callback 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.
+
+### 3) (주의) Add test device
+**AdMob을 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
+
+AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
+
+#### - Android
+     <Google> To get test ads on this device, call:
+     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
+
+
+출력 된 Device ID를 복사하여 아래와 같이 AdRequest에서 AddTestDevice를 call 하도록 수정해주세요.
+
+```JAVA
+AdRequest request = new AdRequest.Builder()
+    .addTestDevice("2077ef9a63d2b398840261c8221a0c9b")
+    .build();
 ```
 
 ### GDPR Guide
@@ -156,23 +176,6 @@ AdRequest request =  new AdRequest.Builder()
         .build();
 ```
 
-# (주의) Add test device
-**AdMob을 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
-
-AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
-
-#### - Android
-     <Google> To get test ads on this device, call:
-     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
-
-
-출력 된 Device ID를 복사하여 아래와 같이 AdRequest에서 AddTestDevice를 call 하도록 수정해주세요.
-
-```JAVA
-AdRequest request = new AdRequest.Builder()
-    .addTestDevice("2077ef9a63d2b398840261c8221a0c9b")
-    .build();
-```
 # Banner Integration
 ### 1) XML 레이아웃에 아래와 같이 MoPubView를 선언합니다.
 ```Java
