@@ -6,13 +6,13 @@
 
 ## Latest ADXLibrary
 
-    Version : 1.1.5
+    Version : 1.1.6
 
-    Release Date : 2018/08/07
+    Release Date : 2018/09/11
 
-- 전체 : https://drive.google.com/open?id=1lILNl8PXiDdx8QO0j8nIzDeDCoHfB9qa
+- 전체 : https://drive.google.com/file/d/15DnJeZLoIzIR3HsC63X5I69uvZeL8Fft/view?usp=sharing
 
-- 리워드 비디오 only : https://drive.google.com/open?id=11_M3YQqUUxFE6BZfVy21D7gWtDN1QTO9
+- 리워드 비디오 only : https://drive.google.com/file/d/1RB9Tlttf2rj-sg-th2OhZM35Nf0nT8mi/view?usp=sharing
 
 
 ## Upgrade guide from 1.0.x to 1.1.x
