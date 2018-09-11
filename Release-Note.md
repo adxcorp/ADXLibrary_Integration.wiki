@@ -123,6 +123,15 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.6 (Released 2018/09/11)
+
+      - update AdMob Unity Plugin
+      - update Mobvista SDK
+      - update Batmobi SDK
+      - update Yeahmobi SDK
+      - change GDPR Consent State check
+        (Only denied state serve non personal ads)
+
 * Version 1.1.5 (Released 2018/08/07)
 
       - update MoPub plugin
