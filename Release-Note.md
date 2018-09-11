@@ -123,6 +123,7 @@
 
 # Unity ADXLibrary
 
+
 * Version 1.1.6 (Released 2018/09/11)
 
       - update AdMob Unity Plugin
