@@ -85,7 +85,15 @@
 
 * Version 1.10.4 (Released 2018/02/06)
 
-# iOS ADXLibrary - Objective-C, Swift
+# iOS ADXLibrary
+
+* version 1.5.5 (Released 2018/09/11)
+
+      - update Mobvista SDK
+      - update Yeahmobi SDK
+      - support Batmobi Banner/Interstitial
+      - ADXLibrary Version Log
+      - non personalized ads served only Denied State user
 
 * version 1.5.4 (Released 2018/08/07)
 
