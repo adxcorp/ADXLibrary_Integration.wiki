@@ -1,5 +1,13 @@
 # Android ADXLibrary
 
+* version 1.12.7 (Released 2018/08/07)
+
+       - update Mobvista SDK
+       - update Yeahmobi SDK
+       - update Batmobi SDK
+       - ADXLibrary Version Log
+       - non personalized ads served only Denied State user
+
 * version 1.12.5 (Released 2018/08/07)
 
       - update MoPub SDK
