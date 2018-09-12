@@ -5,6 +5,7 @@
        - update Mobvista SDK
        - update Yeahmobi SDK
        - update Batmobi SDK
+       - support MobPower Native
        - ADXLibrary Version Log
        - non personalized ads served only Denied State user
 
