@@ -1,10 +1,15 @@
 # Android ADXLibrary
 
+* version 1.12.8 (Released 2018/09/14)
+
+       - change YouAppi Manifest
+
 * version 1.12.7 (Released 2018/08/07)
 
        - update Mobvista SDK
        - update Yeahmobi SDK
        - update Batmobi SDK
+       - support YouAppi Rewarded Video
        - support MobPower Native
        - ADXLibrary Version Log
        - non personalized ads served only Denied State user
