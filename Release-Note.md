@@ -3,6 +3,7 @@
 * version 1.12.8 (Released 2018/09/14)
 
        - change YouAppi Manifest
+       - update YouAppi SDK
 
 * version 1.12.7 (Released 2018/08/07)
 
