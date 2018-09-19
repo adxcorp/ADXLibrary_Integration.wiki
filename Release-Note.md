@@ -5,7 +5,7 @@
        - change YouAppi Manifest
        - update YouAppi SDK
 
-* version 1.12.7 (Released 2018/08/07)
+* version 1.12.7 (Released 2018/09/11)
 
        - update Mobvista SDK
        - update Yeahmobi SDK
