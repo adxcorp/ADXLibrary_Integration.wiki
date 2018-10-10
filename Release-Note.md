@@ -1,5 +1,10 @@
 # Android ADXLibrary
 
+
+* version 1.12.9 (Released 2018/10/10)
+
+       - change YouAppi Consent State
+
 * version 1.12.8 (Released 2018/09/14)
 
        - change YouAppi Manifest
