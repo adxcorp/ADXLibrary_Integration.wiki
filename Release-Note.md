@@ -1,5 +1,8 @@
 # Android ADXLibrary
 
+* version 1.12.10 (Released 2018/10/15)
+
+       - add NativeAdFactory clear() function
 
 * version 1.12.9 (Released 2018/10/10)
 
