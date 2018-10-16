@@ -1,5 +1,10 @@
 # Android ADXLibrary
 
+* version 1.12.11 (Released 2018/10/16)
+
+       - add isInitialized function for checking an initialized state
+       - crash fixed that when callback after call "clear" function at NativeAdFactory
+
 * version 1.12.10 (Released 2018/10/15)
 
        - add NativeAdFactory clear() function
