@@ -6,9 +6,9 @@
 
 ### Latest ADXLibrary
 
-    Version : 1.12.10
+    Version : 1.12.11
 
-    Release Date : 2018/10/15
+    Release Date : 2018/10/16
 
 ### Upgrade guide from 1.11.x to 1.12.x
 MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 같이 추가해주시면 됩니다. onResult가 호출 된 다음 광고 관련 코드를 작성해주세요.
