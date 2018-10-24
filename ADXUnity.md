@@ -21,12 +21,12 @@ OnADXConsentCompleted가 호출된 다음 광고 관련 코드를 호출해주�
 ##### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
 ```C#
 ADXGDPRManager.InitializeWithShowADXConsent (bannerAdUnitID, debugState);
-DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 ##### 2) 직접 동의 여부를 설정하시는 경우
 ```C#
 ADXGDPRManager.InitializeWithSetConsentState ("YOUR AD UNIT ID", consentState);
-DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 
 ## Notice
