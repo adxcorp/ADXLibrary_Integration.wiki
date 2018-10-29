@@ -1,5 +1,12 @@
 # Android ADXLibrary
 
+* version 1.12.12 (Released 2018/10/29)
+
+      - update Batmobi SDK
+      - update MobPower SDK
+      - support Batmobi Rewarded Video
+      - support MobPower Rewarded Video
+
 * version 1.12.11 (Released 2018/10/16)
 
        - add isInitialized function for checking an initialized state
@@ -158,6 +165,13 @@
 * Version 1.4.1 (Released 2018/01/03)
 
 # Unity ADXLibrary
+
+* Version 1.1.7 (Released 2018/10/29)
+
+      - update Batmobi SDK
+      - update MobPower SDK
+      - support Batmobi Rewarded Video
+      - support MobPower Rewarded Video
 
 
 * Version 1.1.6 (Released 2018/09/11)
