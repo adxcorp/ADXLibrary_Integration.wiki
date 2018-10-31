@@ -8,3 +8,5 @@
 #### [- AppWall, Native](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS-AppWall,-Native)
 
 #### [- Rewarded Video](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS-Rewarded-Video)
+
+#### [- Release Note](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Release-Note#ios-adxlibrary)
