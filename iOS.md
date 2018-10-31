@@ -4,18 +4,53 @@
 # Getting started with the ADXLibrary
 가입을 원하시면 join@adxcorp.kr로 연락 부탁 드립니다.
 
-이전 버전의 가이드가 필요하신 경우 아래 링크에서 확인해주시기 바랍니다.
-
-> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS/5835add2b7587f6c6f08389f797168870630544d)
-
-## Latest ADXLibrary
+## 0) Latest ADXLibrary
 
     Version : 1.5.5
 
     Release Date : 2018/09/11
 
-### Upgrade guide from 1.4.x to 1.5.x
-AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다. completion이 호출 된 후 광고 관련 코드를 추가해주세요.
+## 1) Using Cocoapods
+
+### Podfile
+#### - ADXLibrary
+      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.5'
+      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.2.0.3'
+
+#### - ADXLibrary Lite (1.5.5 지원 준비중)
+Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전을 아래와 같이 사용하실수 있습니다.
+
+      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.5.3'
+      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
+
+###  Install git-lfs
+    1) git-lfs install
+    brew install git-lfs
+
+    2) please put this command at your project folder
+    git lfs install
+
+
+## 2) Project Setting
+
+### Info.plist
+        <key>NSAppTransportSecurity</key>
+        <dict>
+                <key>NSAllowsArbitraryLoads</key>
+                <true/>
+        </dict>
+
+### Build Settings
+        Enable Bitcode = NO
+
+## 3) Initialize
+
+AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다. 발급받으신 Ad Unit ID 중 하나만 사용하여 initialize 해주시고, completion이 호출 된 다음 광고 관련 코드를 작성해주세요. initialize function은 한 번만 호출해주시면 됩니다.
+
+EU 트래픽이 없으신 경우에는 initWithSaveGDPRState를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 되며, initWithShowAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
+
+상세한 내용은 하단의 GDPR 가이드를 참고하여 주시면 됩니다.
+
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
@@ -28,13 +63,13 @@ AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코
     return YES;
 }
 ```
-### (주의) Rewarded Video 연동 선택
+## 4) Rewarded Video 연동 선택
 MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate method 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.
 
-### (주의) Add test device
-**AdMob을 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
+## 5) Add test device
+AdMob Rewarded Video를 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.
 
-AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 같은 로그가 출력됩니다. 
+AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
 #### - iOS
      <Google> To get test ads on this device, call:
@@ -45,39 +80,8 @@ AdMob Rewarded Video 코드가 포함된 Application을 실행하면 아래와 �
 GADRequest *request = [GADRequest request];
 request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
 ```
-## Install git-lfs
-    1) git-lfs install
-    brew install git-lfs
 
-    2) please put this command at your project folder
-    git lfs install
-
-## Podfile
-
-### ADXLibrary
-
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.5'
-      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.2.0.3'
-
-### ADXLibrary Lite (1.5.4 지원 준비중)
-Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전을 아래와 같이 사용하실수 있습니다.
-
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.5.3'
-      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
-
-## Project Setting
-
-### Info.plist
-        <key>NSAppTransportSecurity</key>
-        <dict>
-                <key>NSAllowsArbitraryLoads</key>
-                <true/>
-        </dict>
-
-### Build Settings
-        Enable Bitcode = NO
-
-### GDPR Guide
+# GDPR Guide
 
 * GDPR 규정을 준수하기 위해 ADXGDPR class 에서 제공하고 있는 아래와 같은 function을 사용하실수 있습니다.
 
