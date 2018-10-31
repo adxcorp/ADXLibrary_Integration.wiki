@@ -47,10 +47,6 @@ Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전
 
 AppDelegate에서 광고 관련 코드를 호출하기 전, 아래와 같이 코드를 추가해주시면 됩니다. 발급받으신 Ad Unit ID 중 하나만 사용하여 initialize 해주시고, completion이 호출 된 다음 광고 관련 코드를 작성해주세요. initialize function은 한 번만 호출해주시면 됩니다.
 
-EU 트래픽이 없으신 경우에는 initWithSaveGDPRState를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 되며, initWithShowAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
-
-상세한 내용은 하단의 GDPR 가이드를 참고하여 주시면 됩니다.
-
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
