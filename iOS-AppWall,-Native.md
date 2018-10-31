@@ -97,9 +97,8 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
 }
 ```
 
-# Native Ad Integration
 
-## 1) 하나의 View로 사용하실 경우
+## 2) 하나의 View로 사용하실 경우
 
 ### MyViewController.m
 ```Objective-C
@@ -143,7 +142,7 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
 }
 
 ```
-## 2) TableView, CollectionView에서 Placer를 사용하시는 경우
+## 3) TableView, CollectionView에서 Placer를 사용하시는 경우
 
 Placer를 사용하시는 경우 Cell의 position 정보가 달라지기 때문에, TableView는 MPTableViewAdPlacer, CollectionView는 MPCollectionViewAdPlacer의 header 파일을 참고하시어 대체 method를 사용해주시기 바랍니다.
 
