@@ -79,6 +79,24 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
 @end
 ```
 
+
+### AppDelegate.m
+```Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    
+    MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR_ADUNIT_ID_HERE>];
+    [[MoPub sharedInstance] initializeSdkWithConfiguration:sdkConfig
+                                                completion:^{
+                                                    [ADXGDPR.sharedInstance showADXConsent:^(ADXConsentState consentState, BOOL success) {
+                                                        
+                                                        [[NativeAdFactory sharedInstance] setRenderingViewClass:<YOUR_NATIVE_ADUNIT_ID_HERE>
+                                                                                             renderingViewClass:[YoutNativeAdView class]];
+                                                    }];
+                                                }];
+    return YES;
+}
+```
+
 # Native Ad Integration (for retrive View)
 
 ## 1) 하나의 View로 사용하실 경우
