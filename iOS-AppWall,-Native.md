@@ -34,7 +34,7 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
         
 @end
 ```
-### YoutNativeAdView.m
+### YourNativeAdView.m
 ```Objective-C        
 @implementation YourNativeAdView
         
@@ -90,7 +90,7 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
                                                     [ADXGDPR.sharedInstance showADXConsent:^(ADXConsentState consentState, BOOL success) {
                                                         
                                                         [[NativeAdFactory sharedInstance] setRenderingViewClass:<YOUR_NATIVE_ADUNIT_ID_HERE>
-                                                                                             renderingViewClass:[YoutNativeAdView class]];
+                                                                                             renderingViewClass:[YourNativeAdView class]];
                                                     }];
                                                 }];
     return YES;
