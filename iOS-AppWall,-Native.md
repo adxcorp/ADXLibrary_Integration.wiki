@@ -97,7 +97,7 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
 }
 ```
 
-# Native Ad Integration (for retrive View)
+# Native Ad Integration
 
 ## 1) 하나의 View로 사용하실 경우
 
