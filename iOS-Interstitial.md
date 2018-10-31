@@ -1,6 +1,6 @@
 # Interstitial Integration
 
-## 1) Banner Ad 구현
+## 1) Interstitial Ad 구현
 
 ### MyViewController.h
 ```Objective-C
