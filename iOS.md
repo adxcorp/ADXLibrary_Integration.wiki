@@ -3,7 +3,7 @@
 
 #### [- Banner](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS-Banner)
 
-#### [- Interstitial](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Interstitial)
+#### [- Interstitial](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS-Interstitial)
 
 #### [- AppWall, Native](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS-AppWall,-Native)
 
