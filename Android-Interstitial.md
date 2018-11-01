@@ -3,7 +3,7 @@
 ## 1) Layout
 Interstitial Ad의 경우 layout을 구성하실 필요가 없습니다.
 
-## 2) Interstitial Ad load, show, destroy
+## 2) Loading, showing and destroying Interstitial Ads
 MoPubInterstitial에 InterstitialAdListener를 추가하여 주시고, Interstitial Ad를 load 하시면 됩니다. 광고 로드가 완료되어 onInterstitialLoaded callback 을 받으시면 show 하실 수 있습니다.
 
 ```Java
