@@ -1,6 +1,6 @@
 # Interstitial Integration
 
-## 1) layout
+## 1) Layout
 Interstitial Ad의 경우 layout을 구성하실 필요가 없습니다.
 
 ## 2) Interstitial Ad load, show, destroy
