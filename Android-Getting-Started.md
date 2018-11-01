@@ -1,5 +1,5 @@
 
-# Getting started with the ADXLibrary
+# Getting started with ADXLibrary
 가입을 원하시면 join@adxcorp.kr로 연락 부탁 드립니다.
 
 ## 0. Latest ADXLibrary
