@@ -1,12 +1,12 @@
 
-#### [- Getting Started](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Getting-Started)
+#### - Getting Started ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Getting-Started)|[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Getting-Started))
 
-#### [- Banner](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Banner)
+#### - Banner ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Banner)/[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Banner))
 
-#### [- Interstitial](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Interstitial)
+#### - Interstitial ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Interstitial)/[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Interstitial))
 
-#### [- AppWall, Native](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-AppWall,-Native)
+#### - AppWall, Native ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-AppWall,-Native)/[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-AppWall,-Native))
 
-#### [- Rewarded Video](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Rewarded-Video)
+#### - Rewarded Video ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Rewarded-Video)/[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Rewarded-Video))
 
 #### [- Release Note](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Release-Note#android-adxlibrary)
