@@ -47,7 +47,7 @@ AppDelegate에서 광고 관련 코드를 호출하기 전, 발급받으신 Ad U
 
 EU 트래픽이 없으신 경우에는 setConsentState를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시고 showADXConsent 호출 없이 바로 사용하시면 됩니다.
 
-상세한 내용은 하단의 [GDPR 가이드](https://github.com/adxcorp/ADXLibrary_Android/wiki/iOS-SDK-Getting-Started#gdpr-guide)를 참고하여 주시면 됩니다.
+상세한 내용은 하단의 [GDPR 가이드](https://github.com/adxcorp/ADXLibrary_Integration/wiki/iOS-Getting-Started#gdpr-guide)를 참고하여 주시면 됩니다.
 
 ```Objective-C
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
