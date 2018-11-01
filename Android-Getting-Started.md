@@ -54,7 +54,7 @@ MainActivity onCreate에서 광고 관련 코드를 호출하기 전, 아래와 
 
 EU 트래픽이 없으신 경우에는 initWithSaveGDPRState를 이용하여 ADXConsentStateNotRequired로 동의 여부를 업데이트 해주시면 되며, initWithShowAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 
-상세한 내용은 하단의 [GDPR 가이드](https://github.com/adxcorp/ADXLibrary_Android/wiki/Android-SDK---Getting-Started#-gdpr-guide)를 참고하여 주시면 됩니다.
+상세한 내용은 하단의 [GDPR 가이드](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Getting-Started#-gdpr-guide)를 참고하여 주시면 됩니다.
 
 
 #### - 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
