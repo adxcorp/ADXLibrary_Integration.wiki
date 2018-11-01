@@ -158,7 +158,7 @@ ADXConsentStateConfirm
 * initWithShowAdxConsent의 isDebug를 true로 설정하시면 EU 내에서 노출되는 Consent UI를 확인하실수 있습니다.
 * 광고 관련 코드는 ADXConsentListener의 onResult가 호출된 후 사용하여 주세요.
 * NativeAdFactory의 init()과
-setViewBinder()가 initialize function과 동일한 avticity에서 호출될 경우, initialize function 보다 먼저 호출해주세요.
+setViewBinder()가 initialize function과 동일한 activity에서 호출될 경우, initialize function 보다 먼저 호출해주세요.
 * initialize function의 AD Unit ID는 발급받으신 것들 중 임의의 것을 하나 사용해주시면 됩니다.
 * AdMob Rewarded Video를 사용하실 경우 AdRequest에 다음과 같이 extra data를 추가해주셔야 합니다.
 ```JAVA
