@@ -36,15 +36,15 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
     Other Linker Flags = add -ObjC 
 
 ### Framework 포함
-In your project targets settings under 'Link Binary With Libraries' option, add all libraries except 'FBAudienceNetwork.framework' from the list of Frameworks under ADXLibrary.
+In your project targets settings under ```Link Binary With Libraries``` option, add all libraries except ```FBAudienceNetwork.framework``` from the list of Frameworks under ADXLibrary.
 
 ## 3) Using Rewarded Video Ads
 When serving Rewarded Video Ads, you must use either MoPub or AdMob mediation but do not use both. If both mediations are used for serving Rewarded Video Ads, delegate method may not get called.
 
 ## 4) Add test device
-**When serving AdMob Rewarded Video, you must register your test device. Testing without registering your test device may lead to your account being banned. Follow the following instructions:**
+**When serving AdMob Rewarded Video Ads, you must register your test device. Testing without registering your test device may lead to your account being banned. Follow the following instructions:**
 
-When you run your application and load Rewarded Video using AdMob, you will see the following log: 
+When you run your application and load Rewarded Video Ads using AdMob, you will see the following log: 
 
 #### - iOS
      <Google> To get test ads on this device, call:
