@@ -108,9 +108,9 @@ ADXGDPR.initWithShowAdxConsent(this, DefineAdUnitId.BANNER_AD_UNIT_ID, true, new
 When serving Rewarded Video Ads, you must use either MoPub or AdMob mediation but do not use both. If both mediations are used for serving Rewarded Video Ads, callback method may not get called.
 
 ## 4. Add test device
-**When serving AdMob Rewarded Video, you must register your test device. Testing without registering your test device may lead to your account being banned. Follow the following instructions:**
+**When serving AdMob Rewarded Video Ads, you must register your test device. Testing without registering your test device may lead to your account being banned. Follow the following instructions:**
 
-When you run your application and load Rewarded Video using AdMob, you will see the following log:  
+When you run your application and load Rewarded Video Ads using AdMob, you will see the following log:  
 
      <Google> To get test ads on this device, call:
      request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
@@ -145,7 +145,7 @@ public static void saveResultGDPR(Context context, ADXGDPR.ADXConsentState conse
 public static String getPrivacyURL()
 ```
 
-* ADXConsentState can be one of the following four values:
+* ```ADXConsentState``` can be one of the following four values:
 ```JAVA
 // user consent is unknown. Initialization method hasn't been called.
 ADXConsentStateUnknown
@@ -163,7 +163,7 @@ ADXConsentStateConfirm
 * Ad-related methods can be called only after ```ADXConsentListener.onResult``` has been called.
 * If you are calling initialization method and ```NativeAdFactory.init()``` and  ```setViewBinder()``` in the same activity, make sure to call ```NativeAdFactory.init()``` and  ```setViewBinder()``` before the initialization method.
 * You can use any one of Ad Unit IDs you have received from us when calling initialize method.
-* When using AdMob Rewarded Video, you need to add extra data to AdRequest as follows:
+* When using AdMob Rewarded Video Ads, you need to add extra data to ```AdRequest``` as follows:
 ```JAVA
 Bundle extras = new Bundle();
 if (ADXGDPR.ADXConsentState.values()[ADXGDPR.getResultGDPR(this)] == ADXGDPR.ADXConsentState.ADXConsentStateDenied) {
