@@ -8,7 +8,7 @@ Add ```MoPubView``` to layout
     android:layout_height="50dp"
 />
 ```
-### 2) Loading and destroying Banner
+### 2) Loading and destroying Banner Ad
 
 You can load and destroy Banner Ad as follows:
 
