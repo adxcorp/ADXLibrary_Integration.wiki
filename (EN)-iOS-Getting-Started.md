@@ -64,7 +64,7 @@ For more information, please refer to [GDPR Guide](https://github.com/adxcorp/AD
 When serving Rewarded Video Ads, you must use either MoPub or AdMob mediation but do not use both. If both mediations are used for serving Rewarded Video Ads, delegate method may not get called.
 
 ## 5) Add test device
-**When serving AdMob Rewarded Video, you must register your test device. Testing without registering your test device may lead to your account being banned. Follow the following instructions:**
+**When serving AdMob Rewarded Video Ads, you must register your test device. Testing without registering your test device may lead to your account being banned. Follow the following instructions:**
 
 When you run your application and load Rewarded Video using AdMob, you will see the following log:
 
@@ -92,14 +92,14 @@ request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
 // you can use the following method to manually set GDPR consent state without exposing GDPR consent form.
 - (void)setConsentState:(ADXConsentState)state;
 
-// gets user's GDPR consent state stored in ADXGDPR
+// gets user's GDPR consent state stored in ```ADXGDPR```
 - (ADXConsentState)getConsentState;
 
 // gets AD(x) Privacy Policy URL
 - (NSURL *)getPrivacyPolicyURL;
 ```
 
-* ADXConsentState can be one of the following four values:
+* ```ADXConsentState``` can be one of the following four values:
 ```Objective-C
 // user consent is unknown. Neither ```setConsentState``` or ```showADXConsent``` has been called after installation.
 ADXConsentStateUnknown
@@ -132,7 +132,7 @@ ADXConsentStateConfirm
 ```Objective-C
 [ADXGDPR.sharedInstance setDebugState:ADXDebugLocateInEEA];
 ```
-* When using AdMob Rewarded Video, add the extra data to ```AdRequest``` as follows:
+* When using AdMob Rewarded Video Ads, add the extra data to ```AdRequest``` as follows:
 ```Objective-C
  GADRequest *request = [GADRequest request];
     
