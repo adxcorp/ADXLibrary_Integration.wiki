@@ -4,7 +4,7 @@
 
 1. Call ```MobileAds.initialize()``` with App ID to initialize
 2. Add ```RewardedVideoAdListener``` 
-3. Create AdRequest. If you require GDPR consent, add npa data as extra (Set npa to '1' only when state is ADXConsentStateDenied)
+3. Create ```AdRequest```. If you require GDPR consent, add npa data as extra (Set npa to '1' only when state is ```ADXConsentStateDenied```)
 4. Call ```loadAd``` with AD Unit ID to load ad
 5. ```onRewardedVideoAdLoaded``` callback gets called when ad has been successfully loaded
 6. Check if ad is available by calling ```isLoaded()``` and then call ```show()``` to show rewarded video ad
@@ -101,7 +101,7 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
 **Loading Rewarded Video Ads take some time. It is recommended that you pre-load it before using it.**
 
 1. Initialize ```MoPubRewardedVideoManager``` with current activity
-2. Add _RewardedVideoListener_
+2. Add ```RewardedVideoListener```
 3. Load rewarded video by calling ```loadRewardedVideo()```
 4. When rewarded video is loaded, ```onRewardedVideoLoadSuccess``` callback gets called 
 5. Call ```hasRewardedVideo()``` to make sure there is an ad to display then call ```showRewardedVideo()``` to show rewarded video ad
