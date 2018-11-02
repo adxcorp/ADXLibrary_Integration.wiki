@@ -4,7 +4,7 @@
 
 1. Configure ```GADMobileAds``` using App ID
 2. Add ```GADRewardBasedVideoAd``` delegate 
-3. Create ```GADRequest```. If you require GDPR consent, add npa data as extra (Set npa to '1' only when state is ADXConsentStateDenied)
+3. Create ```GADRequest```. If you require GDPR consent, add ```npa``` data as extra (Set ```npa``` to '1' only when state is ```ADXConsentStateDenied```)
 4. Call ```GADRewardBasedVideoAd```'s ```loadRequest: withAdUnitID:``` to load ad
 5. ```rewardBasedVideoAdDidReceiveAd:``` gets called when ad has been loaded
 6. Check if ad is available by calling ```GADRewardBasedVideoAd```'s ```isReady``` then call ```presentFromRootViewController:``` to show rewarded video ad
