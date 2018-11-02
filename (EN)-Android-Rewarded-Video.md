@@ -4,7 +4,7 @@
 
 1. Call ```MobileAds.initialize()``` with App ID to initialize
 2. Add ```RewardedVideoAdListener``` 
-3. Create ```AdRequest```. If you require GDPR consent, add npa data as extra (Set npa to '1' only when state is ```ADXConsentStateDenied```)
+3. Create ```AdRequest```. If you require GDPR consent, add ```npa``` data as extra (Set ```npa``` to '1' only when state is ```ADXConsentStateDenied```)
 4. Call ```loadAd``` with AD Unit ID to load ad
 5. ```onRewardedVideoAdLoaded``` callback gets called when ad has been successfully loaded
 6. Check if ad is available by calling ```isLoaded()``` and then call ```show()``` to show rewarded video ad
