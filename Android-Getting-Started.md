@@ -66,7 +66,7 @@ ADXGDPR.initWithShowAdxConsent(activity, "<YOUR AD Unit ID>", isDebug, new ADXGD
         }
 });
 ```
-#### - 직접 동의 여부를 설정하시는 경우 (동의 UI 
+#### - 직접 동의 여부를 설정하시는 경우 (동의 UI 노출되지 않음)
 ```JAVA
 ADXGDPR.initWithSaveGDPRState(activity, "<YOUR AD Unit ID>", adxConsentState, new ADXGDPR.ADXConsentListener() {
         @Override
