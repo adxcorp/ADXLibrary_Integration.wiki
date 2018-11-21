@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.12.13 (Released 2018/11/21)
+
+      - fix Batmobi Native not works click on cached view
+
 * version 1.12.12 (Released 2018/10/29)
 
       - update Batmobi SDK
