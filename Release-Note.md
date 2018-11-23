@@ -170,6 +170,10 @@
 
 # Unity ADXLibrary
 
+* Version 1.1.8 (Released 2018/11/23)
+
+      - update FAN SDK
+
 * Version 1.1.7 (Released 2018/10/29)
 
       - update Batmobi SDK
