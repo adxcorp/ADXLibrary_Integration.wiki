@@ -30,7 +30,7 @@ ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 
 ## Notice
-- 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 GoogleMobileAds, PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
+- 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
 - 모든 Function은 Android UI Thread에서 호출되어야 합니다.
 - Android UI Thread에서 Function을 호출하는 방법은 아래와 같습니다.
 ```C#
