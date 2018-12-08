@@ -1,5 +1,10 @@
 # Android ADXLibrary
 
+* version 1.12.14 (Released 2018/12/08)
+
+      - remove Batmobi
+      - remove Yeahmobi
+
 * version 1.12.13 (Released 2018/11/21)
 
       - fix Batmobi Native not works click on cached view
@@ -169,6 +174,12 @@
 * Version 1.4.1 (Released 2018/01/03)
 
 # Unity ADXLibrary
+
+* Version 1.1.10 (Released 2018/12/08)
+
+      - support Vungle
+      - remove Batmobi
+      - remove Yeahmobi
 
 * Version 1.1.8 (Released 2018/11/23)
 
