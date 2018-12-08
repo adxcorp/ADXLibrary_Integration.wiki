@@ -6,9 +6,9 @@
 
 ## Latest ADXLibrary
 
-    Version : 1.1.8
+    Version : 1.1.10
 
-    Release Date : 2018/11/23
+    Release Date : 2018/12/08
 
 - 전체 : https://drive.google.com/file/d/1DEpOEEoRsFOz87QfjZFNWhCNNcEzkgSb/view?usp=sharing
 
