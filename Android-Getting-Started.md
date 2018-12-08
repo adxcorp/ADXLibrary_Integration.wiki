@@ -25,7 +25,7 @@ repositories {
 // ...
 dependencies {
     // 라이브러리 전체를 포함할 경우(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.12.13'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.12.14'
 
     // 네이티브만 포함할 경우
     compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.14'
