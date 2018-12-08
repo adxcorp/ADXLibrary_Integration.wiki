@@ -10,9 +10,9 @@
 
     Release Date : 2018/12/08
 
-- 전체 : https://drive.google.com/file/d/1DEpOEEoRsFOz87QfjZFNWhCNNcEzkgSb/view?usp=sharing
+- 전체 : https://drive.google.com/file/d/1cF2TXgVyXaZcaaI02_kcnSM1reF_GGjk/view?usp=sharing
 
-- 리워드 비디오 only : https://drive.google.com/file/d/1BS1FzcG22a40ED5EvEA_PMNmSDKNLbI4/view?usp=sharing
+- 리워드 비디오 only : https://drive.google.com/file/d/1_Sgk5DtdgNSWECsKBPDdF63LDN_-XRMg/view?usp=sharing
 
 
 ## Upgrade guide from 1.0.x to 1.1.x
