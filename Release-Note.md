@@ -2,8 +2,8 @@
 
 * version 1.12.14 (Released 2018/12/08)
 
-      - remove Batmobi
-      - remove Yeahmobi
+      - remove Batmobi SDK
+      - remove Yeahmobi SDK
 
 * version 1.12.13 (Released 2018/11/21)
 
