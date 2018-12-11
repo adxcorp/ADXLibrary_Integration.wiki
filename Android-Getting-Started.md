@@ -9,6 +9,9 @@
     Release Date : 2018/12/08
 
 ## 1. build.gradle 추가
+***현재 FAN에서 참조하는 exoplayer가 jcenter에서 삭제되어 찾지 못하는 현상이 발생하고 있습니다. 임시 조치로 아래 gradle 내용과 같이 exoplayer에 접근 가능한 repository URL을 추가해주시면 해결 가능합니다.***
+
+***해당 이슈에 대한 상세 내용은 [여기](https://github.com/google/ExoPlayer/issues/5225)를 참고 부탁드리겠습니다.***
 ```Java
 android {
     defaultConfig {
