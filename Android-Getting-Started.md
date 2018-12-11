@@ -20,6 +20,8 @@ repositories {
     jcenter()
     maven { url 'https://jitpack.io' }
     maven { url 'https://maven.google.com' }
+    // FAN에서 참조하는 exoplayer가 jcenter에서 삭제되어 찾지 못하는 현상이 발생하고 있어, 임시조치로 아래 repository URL 추가 필요 
+    maven { url 'https://google.bintray.com/exoplayer/' }
 }
 
 // ...
