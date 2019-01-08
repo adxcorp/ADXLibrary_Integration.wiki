@@ -15,18 +15,12 @@
       pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.5'
       pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.2.0.3'
 
-#### - ADXLibrary Lite (1.5.5 지원 준비중)
-Rewarded Video를 사용하지 않으시는 경우 좀 더 가벼운 Lite 버전을 아래와 같이 사용하실수 있습니다.
-
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.5.3'
-      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
-
 ###  Install git-lfs
     1) git-lfs install
     brew install git-lfs
 
     2) please put this command at your project folder
-    git lfs install
+    sudo git lfs install --system
 
 
 ## 2) Project Setting
