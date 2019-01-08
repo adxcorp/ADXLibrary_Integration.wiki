@@ -123,6 +123,13 @@
 
 # iOS ADXLibrary
 
+* version 1.5.7 (Released 2019/01/08)
+
+      - update Facebook Audience Network SDK
+      - update Google Mobile Ads SDK
+      - update MoPub SDK
+      - package source files to framework
+
 * version 1.5.5 (Released 2018/09/11)
 
       - update Mobvista SDK
