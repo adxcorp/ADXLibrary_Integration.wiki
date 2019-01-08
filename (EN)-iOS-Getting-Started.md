@@ -4,29 +4,25 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.5.5
+    Version : 1.5.7
 
-    Release Date : 2018/09/11
+    Release Date : 2018/01/08
 
 ## 1) Using Cocoapods
 
 ### Podfile
 #### - ADXLibrary
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.5'
-      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.2.0.3'
+      source 'https://please:contact@github.com/adxcorp/AdxLibrary_iOS_Release.git'
+      source 'https://github.com/CocoaPods/Specs.git'      
 
-#### - ADXLibrary Lite (v1.5.5 to be ready soon)
-If you don't need Rewarded Video Ads, you can use Lite version as follows:
-
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS_lite.git', :tag => '1.5.3'
-      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.0.0.2'
+      pod 'ADXLibrary', '1.5.7'
 
 ###  Install git-lfs
     1) git-lfs install
     brew install git-lfs
 
-    2) please put this command at your project folder
-    git lfs install
+    2) please put this command
+    sudo git lfs install --system
 
 
 ## 2) Project Setting
