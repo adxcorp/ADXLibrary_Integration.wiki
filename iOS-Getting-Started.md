@@ -4,22 +4,24 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.5.5
+    Version : 1.5.7
 
-    Release Date : 2018/09/11
+    Release Date : 2019/01/08
 
 ## 1) Using Cocoapods
 
 ### Podfile
 #### - ADXLibrary
-      pod 'ADXLibrary', :git => 'https://please:contact@github.com/adxcorp/ADXLibrary_iOS.git', :tag => '1.5.5'
-      pod 'mopub-ios-sdk', :git => 'https://please:contact@github.com/adxcorp/mopub-ios-sdk.git', :tag => '5.2.0.3'
+      source 'https://please:contact@github.com/adxcorp/AdxLibrary_iOS_Release.git'
+      source 'https://github.com/CocoaPods/Specs.git'      
+
+      pod 'ADXLibrary', '1.5.7'
 
 ###  Install git-lfs
     1) git-lfs install
     brew install git-lfs
 
-    2) please put this command at your project folder
+    2) please put this command
     sudo git lfs install --system
 
 
