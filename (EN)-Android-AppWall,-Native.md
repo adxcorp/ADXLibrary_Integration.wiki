@@ -48,8 +48,14 @@ Native Ad requires you to provide Icon Image, Title Text, CTA Button, Sponsored(
                   .titleId(R.id.titleId)
                   .callToActionId(R.id.callToActionId)
                   .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
-                  .addExtra("ad_choices_container", R.id.ad_choices_container)
                   .build());
+          NativeAdFactory.setAdxViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ADXViewBinder.Builder(R.layout.layout_media_native_ad)
+                .mediaViewContainerId(R.id.mediaContainerId)
+                .adIconViewContainerId(R.id.adIconContainerId)
+                .titleId(R.id.titleId)
+                .adChoiceContainerId(R.id.adChoicesContainerId)
+                .callToActionId(R.id.callToActionId)
+                .build());
           NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
 }
 ```
@@ -111,8 +117,14 @@ private NativeAdFactory.NativeAdListener mListener = new NativeAdFactory.NativeA
                   .titleId(R.id.titleId)
                   .callToActionId(R.id.callToActionId)
                   .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
-                  .addExtra("ad_choices_container", R.id.ad_choices_container)
                   .build());
+          NativeAdFactory.setAdxViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ADXViewBinder.Builder(R.layout.layout_media_native_ad)
+                .mediaViewContainerId(R.id.mediaContainerId)
+                .adIconViewContainerId(R.id.adIconContainerId)
+                .titleId(R.id.titleId)
+                .adChoiceContainerId(R.id.adChoicesContainerId)
+                .callToActionId(R.id.callToActionId)
+                .build());
           NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
 }
 ```
