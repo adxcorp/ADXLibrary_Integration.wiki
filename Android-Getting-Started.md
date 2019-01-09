@@ -4,14 +4,11 @@
 
 ## 0. Latest ADXLibrary
 
-    Version : 1.12.14
+    Version : 1.13.2
 
-    Release Date : 2018/12/08
+    Release Date : 2019/01/09
 
 ## 1. build.gradle 추가
-***현재 FAN에서 참조하는 exoplayer가 jcenter에서 삭제되어 찾지 못하는 현상이 발생하고 있습니다. 임시 조치로 아래 gradle 내용과 같이 exoplayer에 접근 가능한 repository URL을 추가해주시면 해결 가능합니다.***
-
-***해당 이슈에 대한 상세 내용은 [여기](https://github.com/google/ExoPlayer/issues/5225)를 참고 부탁드리겠습니다.***
 ```Java
 android {
     defaultConfig {
@@ -23,35 +20,32 @@ repositories {
     jcenter()
     maven { url 'https://jitpack.io' }
     maven { url 'https://maven.google.com' }
-    // FAN에서 참조하는 exoplayer가 jcenter에서 삭제되어 찾지 못하는 현상이 발생하고 있어,
-    // 임시조치로 아래 repository URL 추가 필요 
-    maven { url 'https://google.bintray.com/exoplayer/' }
 }
 
 // ...
 dependencies {
     // 라이브러리 전체를 포함할 경우(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.12.14'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.13.2'
 
     // 네이티브만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.14'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.13.2'
 
     // 전면/배너만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.14'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.13.2'
     // 한국 네트워크가 포함된 전면/배너 패키지(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.12.14'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard-korea:1.13.2'
 
     // 리워드 비디오만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.12.14'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.13.2'
 
     // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.12.14'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.12.14'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.13.2'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.13.2'
 
-    // Google Play Service Ads 12.0.1 버전을 사용합니다.
-    compile 'com.google.android.gms:play-services-ads:12.0.1'
-    // Facebook Audience Network SDK 4.28.2 버전을 사용하고 있습니다.
-    compile 'com.facebook.android:audience-network-sdk:4.28.2'
+    // Google Play Service Ads 15.0.1 버전을 사용합니다.
+    compile 'com.google.android.gms:play-services-ads:15.0.1'
+    // Facebook Audience Network SDK 5.1.0 버전을 사용하고 있습니다.
+    compile 'com.facebook.android:audience-network-sdk:5.1.0'
 }
 ```
 
@@ -94,6 +88,13 @@ NativeAdFactory.setViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ViewBinder.B
                 .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
                 .callToActionId(R.id.callToActionId)
                 .addExtra("ad_choices_container", R.id.ad_choices_container)
+                .build());
+NativeAdFactory.setAdxViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ADXViewBinder.Builder(R.layout.layout_media_native_ad)
+                .mediaViewContainerId(R.id.mediaContainerId)
+                .adIconViewContainerId(R.id.adIconContainerId)
+                .titleId(R.id.titleId)
+                .adChoiceContainerId(R.id.adChoicesContainerId)
+                .callToActionId(R.id.callToActionId)
                 .build());
 
 ADXGDPR.initWithShowAdxConsent(this, DefineAdUnitId.BANNER_AD_UNIT_ID, true, new ADXGDPR.ADXConsentListener() {
