@@ -31,6 +31,9 @@ Native Ad의 경우, 광고에 사용 될 layout을 직접 구성하시고 다�
 
 Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, Sponsored(AD) Tag, Privacy Icon 이 있습니다. 이 요소들은 반드시 포함하여 구성하여 주시고, 광고 컨텐츠를 덮는 레이어가 없어야 합니다. 또한 텍스트 변경, 이미지 변경, 터치시 액션 변경 등 광고 컨텐츠에 관련된 부분을 가공하거나 변경하지 않도록 주의 부탁드립니다.
 
+아래 샘플 소스의 layout_media_native_ad.xml, layout_native_ad.xml을 참조하실 수 있습니다.
+https://github.com/adxcorp/ADXLibrary_Sample_Android
+
 ## 2) 하나의 View로 사용하실 경우
 ### MainActivity
 ```Java
@@ -50,6 +53,14 @@ Native 광고의 필수 구성 요소로는 Icon Image, Title Text, CTA Button, 
                   .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
                   .addExtra("ad_choices_container", R.id.ad_choices_container)
                   .build());
+          NativeAdFactory.setAdxViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ADXViewBinder.Builder(R.layout.layout_media_native_ad)
+                .mediaViewContainerId(R.id.mediaContainerId)
+                .adIconViewContainerId(R.id.adIconContainerId)
+                .titleId(R.id.titleId)
+                .adChoiceContainerId(R.id.adChoicesContainerId)
+                .callToActionId(R.id.callToActionId)
+                .build());
+
           NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
 }
 ```
@@ -113,6 +124,13 @@ private NativeAdFactory.NativeAdListener mListener = new NativeAdFactory.NativeA
                   .privacyInformationIconImageId(R.id.privacyInformationIconImageId)
                   .addExtra("ad_choices_container", R.id.ad_choices_container)
                   .build());
+          NativeAdFactory.setAdxViewBinder(DefineAdUnitId.NATIVE_AD_UNIT_ID, new ADXViewBinder.Builder(R.layout.layout_media_native_ad)
+                .mediaViewContainerId(R.id.mediaContainerId)
+                .adIconViewContainerId(R.id.adIconContainerId)
+                .titleId(R.id.titleId)
+                .adChoiceContainerId(R.id.adChoicesContainerId)
+                .callToActionId(R.id.callToActionId)
+                .build());
           NativeAdFactory.preloadAd(DefineAdUnitId.NATIVE_AD_UNIT_ID);
 }
 ```
