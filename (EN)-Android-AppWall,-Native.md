@@ -31,6 +31,9 @@ For Native Ad, build your own layout and implement it to your needs.
 
 Native Ad requires you to provide Icon Image, Title Text, CTA Button, Sponsored(AD) Tag, and Privacy Icon. Also, there must be no layout that covers over ad content area.   Finally, you are not allowed to change any text, image or touch actions related to the ad content.
 
+You also can refer to below project for implementing native ad layout. (layout_media_native_ad.xml, layout_native_ad.xml)
+https://github.com/adxcorp/ADXLibrary_Sample_Android
+
 ## 2) Using a single view
 ### MainActivity
 ```Java
