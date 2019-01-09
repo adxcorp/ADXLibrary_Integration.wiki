@@ -1,5 +1,12 @@
 # Android ADXLibrary
 
+* version 1.13.2 (Released 2019/01/09)
+
+      - update Facebook Audience Network SDK
+      - update Google Mobile Ads SDK
+      - update MoPub SDK
+      - update MobPower SDK
+
 * version 1.12.14 (Released 2018/12/08)
 
       - remove Batmobi SDK
