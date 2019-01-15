@@ -10,11 +10,6 @@
 
 ## 1. build.gradle 추가
 ```Java
-android {
-    defaultConfig {
-        manifestPlaceholders = [app_license: "Key발급필요,연락요망"]
-    }
-}
 repositories {
     // ... other project repositories
     jcenter()
