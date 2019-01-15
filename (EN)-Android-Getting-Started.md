@@ -11,11 +11,6 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 ## 1. Build with Gradle
 ```build.gradle```
 ```Java
-android {
-    defaultConfig {
-        manifestPlaceholders = [app_license: "Contact us to receive your key"]
-    }
-}
 repositories {
     // ... other project repositories
     jcenter()
