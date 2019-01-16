@@ -14,7 +14,6 @@
 
 - 리워드 비디오 only : https://drive.google.com/file/d/1_Sgk5DtdgNSWECsKBPDdF63LDN_-XRMg/view?usp=sharing
 
-
 ## Upgrade guide from 1.0.x to 1.1.x
 앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
 OnADXConsentCompleted가 호출된 다음 광고 관련 코드를 호출해주시면 됩니다.
@@ -93,9 +92,12 @@ AdRequest request = new AdRequest.Builder()
 
 
 # Integration
+### 1) Install git-lfs
+    1) git-lfs install
+    brew install git-lfs
 
-### 1) AndroidManifestTemplate.xml 수정
-- PlugIns/Android/ADXLibraryConfig/AndroidManifestTemplate.xml의 app_license value에 제공받은 app license를 입력해주시고, ${applicationId}을 현재 사용하는 패키지명으로 수정합니다.
+    2) please put this command
+    sudo git lfs install --system
 
 ### 2) Initialize ADXLibrary and GDPR
 
