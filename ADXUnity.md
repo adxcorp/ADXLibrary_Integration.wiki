@@ -108,7 +108,7 @@ AdRequest request = new AdRequest.Builder()
 // debugState 0 : DEFAULT
 // debugState 1 : DEBUG (InEEA)
 ADXGDPRManager.InitializeWithShowADXConsent ("YOUR AD UNIT ID", debugState);
-DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 ##### 2) 직접 동의 여부를 설정하시는 경우
 ```C#
@@ -117,7 +117,7 @@ DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 // consentState 2 : 사용자가 개인정보 활용 및 수집을 거부한 상태
 // consentState 3 : 사용자가 개인정보 활용 및 수집을 동의한 상태
 ADXGDPRManager.InitializeWithSetConsentState ("YOUR AD UNIT ID", consentState);
-DXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
+ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 - 동의 여부를 확인/변경 하시는 경우 아래 함수를 사용하여 주시기 바랍니다.
 ```C#
