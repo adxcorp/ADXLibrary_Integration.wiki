@@ -19,12 +19,12 @@
 OnADXConsentCompleted가 호출된 다음 광고 관련 코드를 호출해주시면 됩니다.
 ##### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
 ```C#
-ADXGDPRManager.InitializeWithShowADXConsent (bannerAdUnitID, debugState);
+ADXGDPRManager.InitializeWithShowADXConsent ("MOPUB AD UNIT ID or EMPTY STRING", debugState);
 ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 ##### 2) 직접 동의 여부를 설정하시는 경우
 ```C#
-ADXGDPRManager.InitializeWithSetConsentState ("YOUR AD UNIT ID", consentState);
+ADXGDPRManager.InitializeWithSetConsentState ("MOPUB AD UNIT ID or EMPTY STRING", consentState);
 ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 
@@ -109,7 +109,7 @@ AdRequest request = new AdRequest.Builder()
 ```C#
 // debugState 0 : DEFAULT
 // debugState 1 : DEBUG (InEEA)
-ADXGDPRManager.InitializeWithShowADXConsent ("YOUR AD UNIT ID", debugState);
+ADXGDPRManager.InitializeWithShowADXConsent ("MOPUB AD UNIT ID or EMPTY STRING", debugState);
 ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 ##### 2) 직접 동의 여부를 설정하시는 경우
@@ -118,7 +118,7 @@ ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 // consentState 1 : 동의여부가 필요없는 지역
 // consentState 2 : 사용자가 개인정보 활용 및 수집을 거부한 상태
 // consentState 3 : 사용자가 개인정보 활용 및 수집을 동의한 상태
-ADXGDPRManager.InitializeWithSetConsentState ("YOUR AD UNIT ID", consentState);
+ADXGDPRManager.InitializeWithSetConsentState ("MOPUB AD UNIT ID or EMPTY STRING", consentState);
 ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
 ```
 - 동의 여부를 확인/변경 하시는 경우 아래 함수를 사용하여 주시기 바랍니다.
