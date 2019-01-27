@@ -1,18 +1,13 @@
 # Getting started with the ADXLibrary
-
-이전 버전의 가이드가 필요하신 경우 아래 링크에서 확인해주시기 바랍니다.
-
-> [이전 버전 가이드로 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/ADXUnity/315fc67c975006ea23e7b3577ce93e0d9d1de7c7)
-
 ## Latest ADXLibrary
 
-    Version : 1.2.2
+    Version : 1.2.3
 
-    Release Date : 2019/01/18
+    Release Date : 2019/01/27
 
-- 전체 : https://drive.google.com/open?id=1fraO1o979K8UHzlK32sBrwfjPGdJHU6q
+- 전체 : https://drive.google.com/open?id=1Z4dG5pQFBBtpf3_x2gXaEW7FIzqlfGwc
 
-- 리워드 비디오 only : https://drive.google.com/open?id=1ns9sS55Lr7xisgKp5ZVcaDq-jxi34vPM
+- 리워드 비디오 only : https://drive.google.com/open?id=1H8wVHJuy7NHDqJxEGgSoJQqkYROse1my
 
 ## Upgrade guide from 1.0.x to 1.1.x
 앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
