@@ -1,29 +1,3 @@
-
-# AppWall Integration
-
-AppWall 용으로 발급드린 App ID와 Unit ID를 사용하여 아래와 같이 구현해주시면 됩니다.
-
-```Java
-import com.mopub.nativeads.AppWallFactory;
-
-public class AppWallActivity extends AppCompatActivity {
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_app_wall);
-        ButterKnife.bind(this);
-
-        AppWallFactory.init(this, APP_ID, UNIT_ID);
-        AppWallFactory.preloadAppWall();
-    }
-
-
-    @OnClick(R.id.btn_app_wall)
-    public void onAppWall() {
-        AppWallFactory.showAppWall(this);
-    }
-```
-
 # Native Ad Integration 
 Native Ad의 경우, 광고에 사용 될 layout을 직접 구성하시고 다음 코드와 같이 사용 방식에 따라 구분하여 구현해주시면 됩니다.
 
@@ -159,3 +133,29 @@ protected void onDestroy() {
     mRecyclerAdapter.destroy();
 }
 ```
+
+# Close Ad Integration
+
+Close Ad 용으로 발급드린 Unit ID를 사용하여 아래와 같이 구현해주시면 됩니다.
+
+```Java
+import com.adxcorp.nativead.CloseAdFactory;
+
+public class AppWallActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_app_wall);
+        ButterKnife.bind(this);
+
+
+        CloseAdFactory.init(this, UNIT_ID, "Exit Message");
+        CloseAdFactory.preloadAd();
+    }
+
+    @Override
+    public void onBackPressed() {
+        CloseAdFactory.showCloseAd(this);
+    }
+```
+
