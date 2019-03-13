@@ -5,7 +5,7 @@
 
 #### - Interstitial ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Interstitial)|[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Interstitial))
 
-#### - AppWall, Native ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-AppWall,-Native)|[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-AppWall,-Native))
+#### - Native, CloseAd ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Native,-Close-Ad)|[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Native,-CloseAd))
 
 #### - Rewarded Video ([한글](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Android-Rewarded-Video)|[English](https://github.com/adxcorp/ADXLibrary_Integration/wiki/(EN)-Android-Rewarded-Video))
 
