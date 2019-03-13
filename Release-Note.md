@@ -129,6 +129,14 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.5.11 (Released 2019/03/13)
+
+      - update Mobvista SDK
+      - add Vungle SDK
+      - add MobFox SDK
+      - remove BatMobi SDK
+      - remove YeahMobi SDK
+      - remove AppWall support
 
 * version 1.5.7 (Released 2019/01/08)
 
