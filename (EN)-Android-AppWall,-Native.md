@@ -1,29 +1,3 @@
-
-# AppWall Integration
-
-Use App ID and Unit ID that were issued for AppWall as follows:
-
-```Java
-import com.mopub.nativeads.AppWallFactory;
-
-public class AppWallActivity extends AppCompatActivity {
-    @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_app_wall);
-        ButterKnife.bind(this);
-
-        AppWallFactory.init(this, APP_ID, UNIT_ID);
-        AppWallFactory.preloadAppWall();
-    }
-
-
-    @OnClick(R.id.btn_app_wall)
-    public void onAppWall() {
-        AppWallFactory.showAppWall(this);
-    }
-```
-
 # Native Ad Integration 
 For Native Ad, build your own layout and implement it to your needs.
 
@@ -157,4 +131,28 @@ protected void onDestroy() {
     super.onDestroy();
     mRecyclerAdapter.destroy();
 }
+```
+
+# Close Ad Integration
+Please implement close ad via close ad's unit id
+
+```Java
+import com.adxcorp.nativead.CloseAdFactory;
+
+public class AppWallActivity extends AppCompatActivity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_app_wall);
+        ButterKnife.bind(this);
+
+
+        CloseAdFactory.init(this, UNIT_ID, "Exit Message");
+        CloseAdFactory.preloadAd();
+    }
+
+    @Override
+    public void onBackPressed() {
+        CloseAdFactory.showCloseAd(this);
+    }
 ```
