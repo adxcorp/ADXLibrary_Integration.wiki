@@ -153,6 +153,25 @@ public class AppWallActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        CloseAdFactory.showCloseAd(this);
+        CloseAdFactory.showCloseAd(this, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Log.d("chiung.choi", "onClick positive button");
+
+                finish();
+            }
+        }, new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialogInterface, int i) {
+                Log.d("chiung.choi", "onCancel");
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        CloseAdFactory.destroy();
+
+        super.onDestroy();
     }
 ```
