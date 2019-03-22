@@ -129,6 +129,12 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.5.13 (Released 2019/03/22)
+
+      - add Five SDK
+      - update ZPlayAds SDK
+      - update FacebookAudienceNetwork SDK
+
 * version 1.5.11 (Released 2019/03/13)
 
       - update Mobvista SDK
