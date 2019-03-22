@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.5.11
+    Version : 1.5.13
 
-    Release Date : 2019/03/13
+    Release Date : 2019/03/22
 
 ## 1) Using Cocoapods
 
@@ -15,7 +15,7 @@
       source 'https://please:contact@github.com/adxcorp/AdxLibrary_iOS_Release.git'
       source 'https://github.com/CocoaPods/Specs.git'      
 
-      pod 'ADXLibrary', '1.5.11'
+      pod 'ADXLibrary', '1.5.13'
 
 ###  Install git-lfs
     1) git-lfs install
