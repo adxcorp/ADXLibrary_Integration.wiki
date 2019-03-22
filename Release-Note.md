@@ -133,7 +133,7 @@
 
       - add Five SDK
       - update ZPlayAds SDK
-      - update FacebookAudienceNetwork SDK
+      - update Facebook Audience Network SDK
 
 * version 1.5.11 (Released 2019/03/13)
 
