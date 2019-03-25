@@ -353,3 +353,34 @@ public static event Action<string> OnRewardedVideoClosedEvent;
 public static event Action<string> OnRewardedVideoLeavingApplicationEvent;
 ```
 
+# Close Ad
+```C#
+public void onADXConsentCompleted(string s) {
+    Debug.Log("onADXConsentCompleted ::: ");
+
+    ADXCloseAdManager.InitializeCloseAdFactory (<YOUR_ANDROID_CLOSEAD_UNIT_KEY>, "");
+    ADXCloseAdManager.PreloadCloseAd ();
+
+    ADXCloseAd.OnADXCloseAdOk += onADXCloseAdOk;
+    ADXCloseAd.OnADXCloseAdCancel += onADXCloseAdCancel;
+}
+
+void Update () {
+    if(Application.platform == RuntimePlatform.Android) {
+	if(Input.GetKey(KeyCode.Escape)) {
+	    ADXCloseAdManager.ShowCloseAd ();
+	}
+    }
+}
+
+public void onADXCloseAdOk() {
+    Debug.Log("onADXCloseAdOk ::: ");
+    // turn off game
+}
+
+public void onADXCloseAdCancel() {
+    Debug.Log("onADXCloseAdCancel ::: ");
+    // do nothing
+}
+
+```
