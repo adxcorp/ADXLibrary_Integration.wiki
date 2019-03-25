@@ -358,7 +358,8 @@ public static event Action<string> OnRewardedVideoLeavingApplicationEvent;
 public void onADXConsentCompleted(string s) {
     Debug.Log("onADXConsentCompleted ::: ");
 
-    ADXCloseAdManager.InitializeCloseAdFactory (<YOUR_ANDROID_CLOSEAD_UNIT_KEY>, "");
+    // Exit Message가 없을 경우 기본 메시지가 출력됩니다.
+    ADXCloseAdManager.InitializeCloseAdFactory ("<YOUR_ANDROID_CLOSEAD_UNIT_KEY>", "<YOUR_EXIT_MESSAGE>");
     ADXCloseAdManager.PreloadCloseAd ();
 
     ADXCloseAd.OnADXCloseAdOk += onADXCloseAdOk;
