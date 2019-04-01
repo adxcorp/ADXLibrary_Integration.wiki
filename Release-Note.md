@@ -129,6 +129,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.5.14 (Released 2019/04/01)
+
+      - remove CoreLocation reference
+
 * version 1.5.13 (Released 2019/03/22)
 
       - add Five SDK
