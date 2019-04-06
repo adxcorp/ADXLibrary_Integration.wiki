@@ -1,5 +1,11 @@
 # Android ADXLibrary
 
+* version 1.14.3 (Released 2019/04/06)
+
+      - remove AdPie SDK
+      - remove ZPlayAds SDK
+      - fix CloseAdFactory for handling when the device can't load native ad
+
 * version 1.13.2 (Released 2019/01/09)
 
       - update Facebook Audience Network SDK
