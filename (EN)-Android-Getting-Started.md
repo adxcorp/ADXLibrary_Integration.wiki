@@ -4,9 +4,9 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 
 ## 0. Latest ADXLibrary
 
-    Version : 1.14.2
+    Version : 1.14.4
 
-    Release Date : 2019/03/20
+    Release Date : 2019/04/06
 
 ## 1. Build with Gradle
 ```build.gradle```
