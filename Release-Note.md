@@ -1,6 +1,6 @@
 # Android ADXLibrary
 
-* version 1.14.3 (Released 2019/04/06)
+* version 1.14.4 (Released 2019/04/06)
 
       - remove AdPie SDK
       - remove ZPlayAds SDK
