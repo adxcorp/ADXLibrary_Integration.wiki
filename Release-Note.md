@@ -1,6 +1,6 @@
 # Android ADXLibrary
 
-* version 1.14.4 (Released 2019/04/06)
+* version 1.14.7 (Released 2019/04/24)
 
       - remove MobPower SDK
       - change FAN registerView logic for handle privacy icon
