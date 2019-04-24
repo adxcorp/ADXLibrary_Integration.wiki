@@ -2,6 +2,11 @@
 
 * version 1.14.4 (Released 2019/04/06)
 
+      - remove MobPower SDK
+      - change FAN registerView logic for handle privacy icon
+
+* version 1.14.4 (Released 2019/04/06)
+
       - remove AdPie SDK
       - remove ZPlayAds SDK
       - fix CloseAdFactory for handling when the device can't load native ad
