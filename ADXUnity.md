@@ -1,15 +1,15 @@
 # Getting started with the ADXLibrary
 ## Latest ADXLibrary
 
-    Version : 1.4.1
+    Version : 1.4.4
 
-    Release Date : 2019/03/26
+    Release Date : 2019/04/24
 
 - 전체
-https://drive.google.com/open?id=1XlMaPcZDE5M7ZNT0EUYPibGHvl4nH21x
+https://drive.google.com/open?id=1IvGCEZkiUNaOBTiAyaP4cQyXj5q1NJg5
 
 - 리워드 비디오 전용
-https://drive.google.com/open?id=1pp0umgVQ50zf3JxLockujTbWGxff0xwA
+https://drive.google.com/open?id=18lp_1WnUa8lhnhCTTqwzDRB5UzSwM25z
 
 
 ## Upgrade guide from 1.0.x to 1.1.x
