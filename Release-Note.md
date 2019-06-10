@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.14.10 (Released 2019/06/10)
+
+      - enhancement for avoid exception from Chrome bug (https://github.com/mopub/mopub-android-sdk/issues/312)
+
 * version 1.14.7 (Released 2019/04/24)
 
       - remove MobPower SDK
