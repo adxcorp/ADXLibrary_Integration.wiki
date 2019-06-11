@@ -15,15 +15,12 @@
       source 'https://please:contact@github.com/adxcorp/AdxLibrary_iOS_Release.git'
       source 'https://github.com/CocoaPods/Specs.git'      
 
-      pod 'ADXLibrary', '1.5.13'
+      # 배너, 네이티브, 전면
+      pod 'ADXLibrary', '1.5.16'
 
-###  Install git-lfs
-    1) git-lfs install
-    brew install git-lfs
-
-    2) please put this command
-    sudo git lfs install --system
-
+      # 리워드 비디오 사용 시 추가
+      pod 'ADXLibrary-Vungle', '1.5.16'
+      pod 'ADXLibrary-UnityAds', '1.5.16'
 
 ## 2) Project Setting
 
