@@ -15,7 +15,12 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
       source 'https://please:contact@github.com/adxcorp/AdxLibrary_iOS_Release.git'
       source 'https://github.com/CocoaPods/Specs.git'      
 
-      pod 'ADXLibrary', '1.5.11'
+      # Banner, Native, Interstitial
+      pod 'ADXLibrary', '1.5.16'
+
+      # if you want to use Rewarded Video, please add these lines.
+      pod 'ADXLibrary-Vungle', '1.5.16'
+      pod 'ADXLibrary-UnityAds', '1.5.16'
 
 ###  Install git-lfs
     1) git-lfs install
