@@ -4,9 +4,9 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.5.13
+    Version : 1.5.16
 
-    Release Date : 2019/03/22
+    Release Date : 2019/06/11
 
 ## 1) Using Cocoapods
 
