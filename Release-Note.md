@@ -144,6 +144,15 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.5.16 (Released 2019/06/11)
+
+      - change dependency from file to reference
+      - split project for RV or Standard format
+      - remove ZPlayAds SDK
+      - remove FiveAd SDK
+      - remove AdPie SDK
+      - remove MobFox SDK
+
 * version 1.5.14 (Released 2019/04/01)
 
       - remove CoreLocation reference
