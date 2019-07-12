@@ -1,5 +1,13 @@
 # Android ADXLibrary
 
+* version 1.14.13 (Released 2019/07/12)
+
+      - update FAN SDK 5.4.1
+      - add AdPie SDK 1.6.3
+      - remove FIVE SDK
+      - update Play Service Ads version for using AdMob BETA API
+      - add logic for multiple instance support at Rewarded Video
+
 * version 1.14.10 (Released 2019/06/10)
 
       - enhancement for avoid exception from Chrome bug (https://github.com/mopub/mopub-android-sdk/issues/312)
