@@ -41,7 +41,7 @@ dependencies {
     compile 'com.facebook.android:audience-network-sdk:5.4.1'
 
     // Rewarded Video 모듈의 경우 Google Play Service Ads 17.2.0 버전을 사용합니다.
-    //compile 'com.google.android.gms:play-services-ads:15.0.1'
+    //compile 'com.google.android.gms:play-services-ads:17.2.0'
 }
 ```
 
