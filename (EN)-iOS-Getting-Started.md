@@ -39,6 +39,9 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
                 <true/>
         </dict>
 
+        <key>GADApplicationIdentifier</key>
+        <string>YOUR APP ID</string>
+
 ### Build Settings
         Enable Bitcode = NO
 
