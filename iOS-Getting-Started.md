@@ -31,6 +31,9 @@
                 <true/>
         </dict>
 
+        <key>GADApplicationIdentifier</key>
+        <string>YOUR APP ID</string>
+
 ### Build Settings
         Enable Bitcode = NO
 
