@@ -152,6 +152,11 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.5.17 (Released 2019/07/16)
+
+      - add AdPie SDK
+      - update GoogleMobileAds SDK
+
 * version 1.5.16 (Released 2019/06/11)
 
       - change dependency from file to reference
