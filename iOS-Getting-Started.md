@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.5.17
+    Version : 1.5.19
 
-    Release Date : 2019/07/16
+    Release Date : 2019/08/13
 
 ## 1) Using Cocoapods
 
@@ -16,11 +16,12 @@
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # 배너, 네이티브, 전면
-      pod 'ADXLibrary', '1.5.17'
+      pod 'ADXLibrary', '1.5.19'
 
       # 리워드 비디오 사용 시 추가
-      pod 'ADXLibrary-Vungle', '1.5.17'
-      pod 'ADXLibrary-UnityAds', '1.5.17'
+      pod 'ADXLibrary-Vungle', '1.5.19'
+      pod 'ADXLibrary-UnityAds', '1.5.19'
+      pod 'ADXLibrary-AdColony', '1.5.19'
 
 ## 2) Project Setting
 
