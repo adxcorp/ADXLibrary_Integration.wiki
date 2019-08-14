@@ -1,5 +1,11 @@
 # Android ADXLibrary
 
+* version 1.14.16 (Released 2019/08/06)
+
+      - update AdPie SDK 1.6.6
+      - add AdColony SDK 3.3.11
+      - update UnityAds SDK 3.2.0
+
 * version 1.14.13 (Released 2019/07/12)
 
       - update FAN SDK 5.4.1
