@@ -160,7 +160,7 @@
 # iOS ADXLibrary
 * version 1.5.20 (Released 2019/09/03)
 
-      - support Facebook Native
+      - support Facebook Native Banner
 
 * version 1.5.19 (Released 2019/08/13)
 
