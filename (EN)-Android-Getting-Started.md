@@ -4,9 +4,9 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 
 ## 0. Latest ADXLibrary
 
-    Version : 1.14.13
+    Version : 1.14.19
 
-    Release Date : 2019/07/12
+    Release Date : 2019/09/19
 
 ## 1. Build with Gradle
 ```build.gradle```
@@ -21,20 +21,20 @@ repositories {
 // ...
 dependencies {
     // the entire library (Please notify us at god@adxcorp.kr before using this option)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.14.13'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.14.19'
 
     // when using only native ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.13'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.19'
 
     // when using only interstitial/banner ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.13'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.19'
 
     // when using only rewarded video ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.14.13'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.14.19'
 
     // for example, include the following dependencies if you are using interstitial/banner/native ads 
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.13'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.13'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.19'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.19'
 
     // ADXLibrary currently uses Google Play Service Ads v15.0.1
     compile 'com.google.android.gms:play-services-ads:15.0.1'
