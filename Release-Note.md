@@ -1,5 +1,10 @@
 # Android ADXLibrary
 
+* version 1.14.19 (Released 2019/09/19)
+
+      - add AdFit SDK 3.0.11
+      - update UnityAds mediation adapter
+
 * version 1.14.16 (Released 2019/08/06)
 
       - update AdPie SDK 1.6.6
