@@ -2,7 +2,7 @@
 
 * version 1.14.21 (Released 2019/09/20)
 
-      - remove BroadcastReceiver for fix bug
+      - remove BroadcastReceiver declaration
 
 * version 1.14.19 (Released 2019/09/19)
 
