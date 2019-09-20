@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.14.21 (Released 2019/09/20)
+
+      - remove BroadcastReceiver for fix bug
+
 * version 1.14.19 (Released 2019/09/19)
 
       - add AdFit SDK 3.0.11
