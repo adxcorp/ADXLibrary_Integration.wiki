@@ -4,9 +4,9 @@
 
 ## 0. Latest ADXLibrary
 
-    Version : 1.14.21
+    Version : 1.15.1
 
-    Release Date : 2019/09/20
+    Release Date : 2019/10/17
 
 ## 1. build.gradle 추가
 ```Java
@@ -20,25 +20,25 @@ repositories {
 // ...
 dependencies {
     // 라이브러리 전체를 포함할 경우(추가 시 god@adxcorp.kr로 노티 필요)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.15.1'
 
     // 네이티브만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.15.1'
 
     // 전면/배너만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.15.1'
 
     // 리워드 비디오만 포함할 경우
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.15.1'
 
     // 예를 들어 전면/배너/네이티브를 포함할 경우 아래와 같이 추가하시면 됩니다.
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.21'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.15.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.15.1'
 
     // Google Play Service Ads 15.0.1 버전을 사용합니다.
     compile 'com.google.android.gms:play-services-ads:15.0.1'
-    // Facebook Audience Network SDK 5.4.1 버전을 사용하고 있습니다.
-    compile 'com.facebook.android:audience-network-sdk:5.4.1'
+    // Facebook Audience Network SDK 5.5.0 버전을 사용하고 있습니다.
+    compile 'com.facebook.android:audience-network-sdk:5.5.0'
 
     // Rewarded Video 모듈의 경우 Google Play Service Ads 17.2.0 버전을 사용합니다.
     //compile 'com.google.android.gms:play-services-ads:17.2.0'
