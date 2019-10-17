@@ -21,25 +21,25 @@ repositories {
 // ...
 dependencies {
     // the entire library (Please notify us at god@adxcorp.kr before using this option)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.15.1'
 
     // when using only native ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.15.1'
 
     // when using only interstitial/banner ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.15.1'
 
     // when using only rewarded video ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.15.1'
 
     // for example, include the following dependencies if you are using interstitial/banner/native ads 
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.14.21'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.14.21'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.15.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.15.1'
 
     // ADXLibrary currently uses Google Play Service Ads v15.0.1
     compile 'com.google.android.gms:play-services-ads:15.0.1'
-    // ADXLibrary currently uses Facebook Audience Network SDK v5.4.1
-    compile 'com.facebook.android:audience-network-sdk:5.4.1'
+    // ADXLibrary currently uses Facebook Audience Network SDK v5.5.0
+    compile 'com.facebook.android:audience-network-sdk:5.5.0'
 
     // ADXLibrary's Rewarded Video module currently uses Google Play Service Ads v17.2.0
     //compile 'com.google.android.gms:play-services-ads:17.2.0'
