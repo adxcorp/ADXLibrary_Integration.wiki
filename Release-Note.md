@@ -1,5 +1,13 @@
 # Android ADXLibrary
 
+* version 1.15.1 (Released 2019/10/17)
+
+      - update MoPub SDK 5.8.0
+      - update FAN SDK 5.5.0
+      - add usersCleartextTraffic setting value
+      - update Vungle SDK 6.4.11
+      - update UnityAds SDK 3.3.0
+
 * version 1.14.21 (Released 2019/09/20)
 
       - remove BroadcastReceiver declaration
@@ -167,6 +175,20 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.1 (Released 2019/10/17)
+
+      - support iOS13
+      - update MoPub SDK 5.9.0
+      - update AdMob SDK 7.50.0
+      - update IronSource SDK 6.8.7.0
+      - update Vungle SDK 6.4.5
+      - update AdColony SDK 4.1.1
+      - update UnityAds SDK 3.3.0
+      - update AdFit SDK 3.0.8
+      - update AdPie SDK 1.2.5
+      - update FAN SDK 5.5.1
+
+
 * version 1.5.20 (Released 2019/09/03)
 
       - support Facebook Native Banner
