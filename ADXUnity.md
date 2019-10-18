@@ -3,7 +3,7 @@
 
     Version : 1.6.0
 
-    Release Date : 2019/10/11
+    Release Date : 2019/10/18
 
 전체
 - https://drive.google.com/open?id=1zOFBq7urri7zzeB0HOKqAwUawrWqV9AB
