@@ -1,15 +1,15 @@
 # Getting started with the ADXLibrary
 ## Latest ADXLibrary
 
-    Version : 1.6.0
+    Version : 1.6.1
 
-    Release Date : 2019/10/18
+    Release Date : 2019/10/22
 
 전체
-- https://drive.google.com/open?id=1zOFBq7urri7zzeB0HOKqAwUawrWqV9AB
+- https://drive.google.com/open?id=11AZweL_YoiB0zBo4OY1sNx1R-Es1xgbc
 
 리워드 비디오 전용
-- https://drive.google.com/open?id=1hqC-sKf5QBzGV_AhD-ETM2E7jL1_I5Nk
+- https://drive.google.com/open?id=1ebhuhTgKI7GonE2rp_figm939fprOtkF
 
 ## Upgrade guide from 1.0.x to 1.1.x
 앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
