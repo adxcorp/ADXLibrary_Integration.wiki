@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.15.3 (Released 2019/10/22)
+
+      - fix a bug that UnityAds can't load the first request normally
+
 * version 1.15.1 (Released 2019/10/17)
 
       - update MoPub SDK 5.8.0
