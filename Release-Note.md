@@ -1,5 +1,9 @@
 # Android ADXLibrary
 
+* version 1.15.5 (Released 2019/11/07)
+
+      - remove immersive mode from MoPub interstitial
+
 * version 1.15.3 (Released 2019/10/22)
 
       - fix a bug that UnityAds can't load the first request normally
