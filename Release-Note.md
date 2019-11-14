@@ -184,6 +184,7 @@
 
 # iOS ADXLibrary
 * version 1.6.2 (Released 2019/11/14)
+
       - update AdMob Mediation Adapter for new Rewarded Video API
 
 * version 1.6.1 (Released 2019/10/17)
