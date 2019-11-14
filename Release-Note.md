@@ -1,6 +1,6 @@
 # Android ADXLibrary
 
-* version 1.15.6 (Released 2019/11/14)
+* version 1.15.7 (Released 2019/11/14)
 
       - add function for handling FAN clickable area
       - update AdPie SDK 1.7.3
