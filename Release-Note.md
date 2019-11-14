@@ -1,5 +1,10 @@
 # Android ADXLibrary
 
+* version 1.15.6 (Released 2019/11/14)
+
+      - add function for handling FAN clickable area
+      - update AdPie SDK 1.7.3
+
 * version 1.15.5 (Released 2019/11/07)
 
       - remove immersive mode from MoPub interstitial
