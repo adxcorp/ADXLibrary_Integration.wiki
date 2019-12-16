@@ -354,36 +354,3 @@ public static event Action<string> OnRewardedVideoClosedEvent;
 // iOS only. Fired when a rewarded video event causes another application to open
 public static event Action<string> OnRewardedVideoLeavingApplicationEvent;
 ```
-
-# Close Ad
-```C#
-public void onADXConsentCompleted(string s) {
-    Debug.Log("onADXConsentCompleted ::: ");
-
-    // Exit Message가 없을 경우 기본 메시지가 출력됩니다.
-    ADXCloseAdManager.InitializeCloseAdFactory ("<YOUR_ANDROID_CLOSEAD_UNIT_KEY>", "<YOUR_EXIT_MESSAGE>");
-    ADXCloseAdManager.PreloadCloseAd ();
-
-    ADXCloseAd.OnADXCloseAdOk += onADXCloseAdOk;
-    ADXCloseAd.OnADXCloseAdCancel += onADXCloseAdCancel;
-}
-
-void Update () {
-    if(Application.platform == RuntimePlatform.Android) {
-	if(Input.GetKey(KeyCode.Escape)) {
-	    ADXCloseAdManager.ShowCloseAd ();
-	}
-    }
-}
-
-public void onADXCloseAdOk() {
-    Debug.Log("onADXCloseAdOk ::: ");
-    // turn off game
-}
-
-public void onADXCloseAdCancel() {
-    Debug.Log("onADXCloseAdCancel ::: ");
-    // do nothing
-}
-
-```
