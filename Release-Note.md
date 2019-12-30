@@ -1,5 +1,11 @@
 # Android ADXLibrary
 
+* version 1.15.12 (Released 2019/12/30)
+
+      - remove Mintegral SDK from Rewarded Video package
+      - update FAN SDK 5.6.0
+      - support AdMob Rewarded Video new API
+
 * version 1.15.7 (Released 2019/11/14)
 
       - add function for handling FAN clickable area
