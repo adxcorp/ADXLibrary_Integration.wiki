@@ -194,6 +194,15 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.4 (Released 2020/01/02)
+
+      - update Unity Adapter for UnityAds 3.3
+
+* version 1.6.3 (Released 2019/12/27)
+
+      - use single AdChoice in Facebook Native Adapter
+      - change Facebook framework from dependency to vendored framework
+
 * version 1.6.2 (Released 2019/11/14)
 
       - update AdMob Mediation Adapter for new Rewarded Video API
