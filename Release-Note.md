@@ -194,6 +194,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.5 (Released 2020/01/03)
+
+      - update AdMob SDK 7.51.0
+
 * version 1.6.4 (Released 2020/01/02)
 
       - update Unity Adapter for UnityAds 3.3
