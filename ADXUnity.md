@@ -176,7 +176,7 @@ MobileAds.Initialize(appId);
 ```
 # Banner
 ```C#
-MoPub.CreateBanner ("<BANNER_ADUNIT_ID>", MoPub.AdPosition.BottomCenter);  
+MoPub.RequestBanner ("<BANNER_ADUNIT_ID>", MoPub.AdPosition.BottomCenter, MoPub.MaxAdSize.ScreenWidthHeight50); 
 ```
 
 # Interstitial
@@ -192,10 +192,6 @@ MoPub.ShowInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");
 # Rewarded Video
 #### 1) 리워드 비디오 초기화
 ```C#
-this.rewardBasedVideo = RewardBasedVideoAd.Instance;
-```
-#### 2) 리워드 비디오 로딩
-```C#
 #if UNITY_ANDROID
 string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
 #elif UNITY_IPHONE
@@ -204,23 +200,39 @@ string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
 string adUnitId = "unexpected_platform";
 #endif
 
+rewardedAd = new RewardedAd(adUnitId);
+
+rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
+rewardedAd.OnAdFailedToLoad += HandleRewardedAdFailedToLoad;
+rewardedAd.OnAdOpening += HandleRewardedAdOpening;
+rewardedAd.OnAdFailedToShow += HandleRewardedAdFailedToShow;
+rewardedAd.OnUserEarnedReward += HandleUserEarnedReward;
+rewardedAd.OnAdClosed += HandleRewardedAdClosed;
+
+```
+#### 2) 리워드 비디오 로딩
+```C#
+
 if (ADXGDPRManager.GetConsentState () == 2) {
      // Create an empty ad request.
      AdRequest request = new AdRequest.Builder ()
                                       .AddExtra ("npa", "1")
                                       .Build ();
-     rewardedVideo.LoadAd (request, adUnitId);
+     rewardedAd.LoadAd(request);
 } else {
      // Create an empty ad request.
      AdRequest request = new AdRequest.Builder ()
                                       .Build ();
-     rewardedVideo.LoadAd (request, adUnitId);
+     rewardedAd.LoadAd(request);
 }
 
 ```
 #### 3) 리워드 비디오 재생
 ```C#
-rewardBasedVideo.Show();
+if (rewardedAd.IsLoaded()) {
+     rewardedAd.Show();
+}
+
 ```
 
 # CallBack
@@ -263,29 +275,23 @@ public static event Action<string> OnInterstitialClickedEvent;
 ```
 #### - Rewarded Video
 ```C#
-// Ad event fired when the reward based video ad has been received.
+// Ad event fired when the reward video ad has been received.
 event EventHandler<EventArgs> OnAdLoaded;
 
-// Ad event fired when the reward based video ad has failed to load.
+// Ad event fired when the reward video ad has failed to load.
 event EventHandler<AdFailedToLoadEventArgs> OnAdFailedToLoad;
 
-// Ad event fired when the reward based video ad is opened.
+// Ad event fired when the reward video ad is opened.
 event EventHandler<EventArgs> OnAdOpening;
 
-// Ad event fired when the reward based video ad has started playing.
-event EventHandler<EventArgs> OnAdStarted;
+// Ad event fired when the reward video ad has failed to show.
+event EventHandler<AdFailedToLoadEventArgs> OnAdFailedToShow;
 
-// Ad event fired when the reward based video ad has rewarded the user.
-event EventHandler<Reward> OnAdRewarded;
+// Ad event fired when the reward video ad has rewarded the user.
+event EventHandler<Reward> OnUserEarnedReward;
 
-// Ad event fired when the reward based video ad is closed.
+// Ad event fired when the reward video ad is closed.
 event EventHandler<EventArgs> OnAdClosed;
-
-// Ad event fired when the reward based video ad is leaving the application.
-event EventHandler<EventArgs> OnAdLeavingApplication;
-
-// Ad event fired when the reward based video ad completes playing.
-event EventHandler<EventArgs> OnAdCompleted;
 ```
 
 > #### 상세 가이드
