@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.15 (Released 2020/02/14)
+
+      - update Unity Ads SDK 3.4.2
+      - support Unity Ads Interstitial
 
 * version 1.15.12 (Released 2019/12/30)
 
@@ -194,6 +198,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.6 (Released 2020/02/06)
+
+      - fix error when attempting to configure Facebook Adapter
+
 * version 1.6.5 (Released 2020/01/03)
 
       - update AdMob SDK 7.51.0
