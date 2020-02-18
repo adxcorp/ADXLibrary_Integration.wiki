@@ -8,7 +8,7 @@
 전체
 - https://drive.google.com/open?id=1MwcQenfKQL0pCvIvXqseLhGTIh46aRmz
 
-유니티 전용
+리워드 비디오 전용
 - https://drive.google.com/open?id=1LpTW_YKeLVhnVePY4Xs-YNgdpIWYmLLk
 
 ## Upgrade guide from 1.0.x to 1.1.x
