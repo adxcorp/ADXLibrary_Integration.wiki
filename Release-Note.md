@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.16 (Released 2020/02/25)
+
+      - update FAN SDK 5.7.1
+
 * version 1.15.15 (Released 2020/02/14)
 
       - update Unity Ads SDK 3.4.2
