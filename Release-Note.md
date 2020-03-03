@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.17 (Released 2020/03/03)
+
+      - downgrade FAN SDK 5.6.1
+
 * version 1.15.16 (Released 2020/02/25)
 
       - update FAN SDK 5.7.1
