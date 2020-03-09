@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.18 (Released 2020/03/09)
+
+      - update Vungle SDK 6.5.2
+
 * version 1.15.17 (Released 2020/03/03)
 
       - downgrade FAN SDK 5.6.1
@@ -206,6 +210,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.7 (Released 2020/03/09)
+
+      - update Vungle SDK 6.5.2
+
 * version 1.6.6 (Released 2020/02/06)
 
       - fix error when attempting to configure Facebook Adapter
