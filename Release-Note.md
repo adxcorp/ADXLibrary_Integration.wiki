@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.20 (Released 2020/04/01)
+
+      - update FAN SDK 5.8.0
+
 * version 1.15.18 (Released 2020/03/09)
 
       - update Vungle SDK 6.5.2
