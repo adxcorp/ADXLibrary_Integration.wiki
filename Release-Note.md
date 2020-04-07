@@ -214,6 +214,12 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.9 (Released 2020/04/07)
+
+      - update AdMob SDK 7.57.0
+      - update AdColony SDK 4.1.4
+      - update AdFit SDK 3.0.10
+
 * version 1.6.8 (Released 2020/04/01)
 
       - update FAN SDK 5.8.0
