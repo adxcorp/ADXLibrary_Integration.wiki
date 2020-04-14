@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.6.9
+    Version : 1.6.10
 
-    Release Date : 2020/04/07
+    Release Date : 2020/04/14
 
 ## 1) Using Cocoapods
 
