@@ -214,6 +214,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.6.10 (Released 2020/04/14)
+
+      - update Vungle SDK 6.5.3
+
 * version 1.6.9 (Released 2020/04/07)
 
       - update AdMob SDK 7.57.0
