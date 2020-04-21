@@ -11,20 +11,6 @@
 리워드 비디오 전용
 - https://drive.google.com/open?id=1sn3GN0juooNfqFWYIFTmNkSM8Yvz9Xvf
 
-## Upgrade guide from 1.0.x to 1.1.x
-앱 실행 직후 1회 호출되도록, 광고 관련 코드 호출 전에 아래와 같이 코드를 추가해주시면 됩니다.
-OnADXConsentCompleted가 호출된 다음 광고 관련 코드를 호출해주시면 됩니다.
-##### 1) 사용자의 위치 및 동의 여부를 확인하여 동의 UI 노출이 필요한 경우
-```C#
-ADXGDPRManager.InitializeWithShowADXConsent ("MOPUB AD UNIT ID or EMPTY STRING", debugState);
-ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
-```
-##### 2) 직접 동의 여부를 설정하시는 경우
-```C#
-ADXGDPRManager.InitializeWithSetConsentState ("MOPUB AD UNIT ID or EMPTY STRING", consentState);
-ADXGDPR.OnADXConsentCompleted += onADXConsentCompleted;
-```
-
 ## Notice
 - 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
 - 모든 Function은 Android UI Thread에서 호출되어야 합니다.
