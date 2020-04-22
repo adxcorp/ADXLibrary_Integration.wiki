@@ -1,4 +1,12 @@
 # Android ADXLibrary
+* version 1.15.22 (Released 2020/04/22)
+
+      - update Vungle SDK 6.5.3
+
+* version 1.15.21 (Released 2020/04/01)
+
+      - update Mintegral SDK 10.2.41
+
 * version 1.15.20 (Released 2020/04/01)
 
       - update FAN SDK 5.8.0
