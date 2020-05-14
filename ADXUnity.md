@@ -9,7 +9,7 @@
 - https://drive.google.com/open?id=1-59IMgFM0lw3MYORHyiWD_VJXaH0O9SX
 
 리워드 비디오 전용
-- https://drive.google.com/open?id=1m_xK_wVwUF-r5csCe38oZnjFz1cLktgs
+- https://drive.google.com/open?id=1Tl4tzoPS4dw31wVpT1NyVZQF03Lj1uRG
 
 ## Notice
 - 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
