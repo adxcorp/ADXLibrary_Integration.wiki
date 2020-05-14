@@ -222,6 +222,11 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.7.0 (Released 2020/05/14)
+
+      - remove usage of UIWebView
+      - remove AdFit SDK
+
 * version 1.6.10 (Released 2020/04/14)
 
       - update Vungle SDK 6.5.3
