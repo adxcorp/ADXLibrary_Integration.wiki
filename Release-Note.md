@@ -226,6 +226,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.7.1 (Released 2020/05/18)
+
+      - update FAN SDK 5.9.0
+
 * version 1.7.0 (Released 2020/05/14)
 
       - remove usage of UIWebView
