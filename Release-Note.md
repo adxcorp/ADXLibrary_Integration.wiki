@@ -226,6 +226,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.7.2 (Released 2020/05/21)
+
+      - change FAN SDK from vendored framework to dependency
+
 * version 1.7.1 (Released 2020/05/18)
 
       - update FAN SDK 5.9.0
