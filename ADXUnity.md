@@ -285,7 +285,7 @@ event EventHandler<EventArgs> OnAdClosed;
 >
 > Interstitial : https://developers.mopub.com/publishers/unity/interstitial
 >
-> Rewarded Video : https://developers.google.com/admob/unity/rewarded-video
+> Rewarded Video : https://developers.google.com/admob/unity/rewarded-ads
 
 
 # MoPub Rewarded Video
