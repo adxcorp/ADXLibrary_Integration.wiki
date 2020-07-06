@@ -1,4 +1,10 @@
 # Android ADXLibrary
+* version 1.15.24 (Released 2020/07/06)
+
+      - update AdColony SDK 4.1.4
+      - update Mintegral SDK 14.2.31
+      - update AdPie SDK 1.8.0
+
 * version 1.15.23 (Released 2020/05/15)
 
       - update FAN SDK 5.9.0
