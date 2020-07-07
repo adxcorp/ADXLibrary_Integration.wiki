@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.25 (Released 2020/07/07)
+
+      - update Cauly SDK 3.5.06
+
 * version 1.15.24 (Released 2020/07/06)
 
       - update AdColony SDK 4.1.4
