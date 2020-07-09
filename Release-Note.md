@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.26 (Released 2020/07/09)
+
+      - update Mintegral SDK 14.2.41
+
 * version 1.15.25 (Released 2020/07/07)
 
       - update Cauly SDK 3.5.06
