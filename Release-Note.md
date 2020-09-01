@@ -1,4 +1,8 @@
 # Android ADXLibrary
+* version 1.15.27 (Released 2020/09/01)
+
+      - remove Mintegral SDK
+
 * version 1.15.26 (Released 2020/07/09)
 
       - update Mintegral SDK 14.2.41
