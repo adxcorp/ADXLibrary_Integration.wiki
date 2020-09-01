@@ -1,15 +1,15 @@
 # Getting started with the ADXLibrary
 ## Latest ADXLibrary
 
-    Version : 1.8.4
+    Version : 1.8.5
 
-    Release Date : 2020/07/09
+    Release Date : 2020/09/01
 
 전체
-- https://drive.google.com/file/d/1ll3Y-Pt6klEbfsUgRrAgl6X6FckmcTJK/view?usp=sharing
+- https://drive.google.com/file/d/1VbLZfFEfdiPuGAZ3pG8aGn4cgsT8798G/view?usp=sharing
 
 리워드 비디오 전용
-- https://drive.google.com/file/d/1wbF2wc-NKKGWpeeKgzs3AC8RcfQWM1jC/view?usp=sharing
+- https://drive.google.com/file/d/1HgSTnlX9LuVMYxyb4pG9QRexFPHOjJuD/view?usp=sharing
 
 ## Notice
 - 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
