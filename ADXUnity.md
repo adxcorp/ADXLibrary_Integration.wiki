@@ -179,6 +179,20 @@ MoPub.ShowInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");
 #### 1) 리워드 비디오 초기화
 ```C#
 #if UNITY_ANDROID
+string appId = "<YOUR_ANDROID_APP_ID>";
+#elif UNITY_IPHONE
+string appId = "<YOUR_IOS_APP_ID>";
+#else
+string appId = "unexpected_platform";
+#endif
+
+public void onADXConsentCompleted(string s) {
+    MobileAds.Initialize(appId);
+}
+```
+#### 2) 리워드 비디오 로딩
+```C#
+#if UNITY_ANDROID
 string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
 #elif UNITY_IPHONE
 string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
@@ -186,37 +200,37 @@ string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
 string adUnitId = "unexpected_platform";
 #endif
 
-rewardedAd = new RewardedAd(adUnitId);
+public void LoadAdMobRV() {
+    rewardedAd = new RewardedAd(adUnitId);
 
-rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
-rewardedAd.OnAdFailedToLoad += HandleRewardedAdFailedToLoad;
-rewardedAd.OnAdOpening += HandleRewardedAdOpening;
-rewardedAd.OnAdFailedToShow += HandleRewardedAdFailedToShow;
-rewardedAd.OnUserEarnedReward += HandleUserEarnedReward;
-rewardedAd.OnAdClosed += HandleRewardedAdClosed;
+    rewardedAd.OnAdLoaded += HandleRewardedAdLoaded;
+    rewardedAd.OnAdFailedToLoad += HandleRewardedAdFailedToLoad;
+    rewardedAd.OnAdOpening += HandleRewardedAdOpening;
+    rewardedAd.OnAdFailedToShow += HandleRewardedAdFailedToShow;
+    rewardedAd.OnUserEarnedReward += HandleUserEarnedReward;
+    rewardedAd.OnAdClosed += HandleRewardedAdClosed;
 
-```
-#### 2) 리워드 비디오 로딩
-```C#
-
-if (ADXGDPRManager.GetConsentState () == 2) {
-     // Create an empty ad request.
-     AdRequest request = new AdRequest.Builder ()
-                                      .AddExtra ("npa", "1")
-                                      .Build ();
-     rewardedAd.LoadAd(request);
-} else {
-     // Create an empty ad request.
-     AdRequest request = new AdRequest.Builder ()
-                                      .Build ();
-     rewardedAd.LoadAd(request);
+    if (ADXGDPRManager.GetConsentState() == 2) {
+         // Create an empty ad request.
+         AdRequest request = new AdRequest.Builder()
+                                 .AddExtra("npa", "1")
+                                 .Build();
+         rewardedAd.LoadAd(request);
+    } else {
+         // Create an empty ad request.
+         AdRequest request = new AdRequest.Builder()
+                                 .Build();
+         rewardedAd.LoadAd(request);
+    }
 }
 
 ```
 #### 3) 리워드 비디오 재생
 ```C#
-if (rewardedAd.IsLoaded()) {
-     rewardedAd.Show();
+public showRV() {
+    if (rewardedAd.IsLoaded()) {
+         rewardedAd.Show();
+    }
 }
 
 ```
