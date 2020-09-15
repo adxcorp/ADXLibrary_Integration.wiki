@@ -1,15 +1,4 @@
 # Android ADXLibrary
-* version 1.16.0 (Released 2020/09/15)
-
-      - update AdColony SDK 4.2.0
-      - update AdMob SDK 19.3.0
-      - update AdPie SDK 1.8.1
-      - update FAN SDK 5.11.0
-      - update ironSource SDK 6.18.0
-      - update MoPub SDK 5.13.1
-      - update UnityAds SDK 3.4.8
-      - update Vungle SDK 6.7.1
-
 * version 1.15.27 (Released 2020/09/01)
 
       - remove Mintegral SDK
