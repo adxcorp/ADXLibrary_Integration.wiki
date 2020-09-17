@@ -12,7 +12,7 @@
 
 ### Podfile
 #### - ADXLibrary
-      source 'https://please:contact@github.com/adxcorp/AdxLibrary_iOS_Release.git'
+      source 'https://github.com/adxcorp/AdxLibrary_iOS_Release.git'
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # 배너, 네이티브, 전면
