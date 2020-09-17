@@ -6,7 +6,7 @@
 
     Version : 1.8.0
 
-    Release Date : 2020/07/17
+    Release Date : 2020/09/17
 
 ## 1) Using Cocoapods
 
