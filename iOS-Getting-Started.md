@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.7.3
+    Version : 1.8.0
 
-    Release Date : 2020/07/09
+    Release Date : 2020/07/17
 
 ## 1) Using Cocoapods
 
@@ -16,13 +16,13 @@
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # 배너, 네이티브, 전면
-      pod 'ADXLibrary', '1.7.3'
-      pod 'ADXLibrary-FBAudienceNetwork', '1.7.3'
+      pod 'ADXLibrary', '1.8.0'
+      pod 'ADXLibrary-FBAudienceNetwork', '1.8.0'
 
       # 리워드 비디오 사용 시 추가
-      pod 'ADXLibrary-Vungle', '1.7.3'
-      pod 'ADXLibrary-UnityAds', '1.7.3'
-      pod 'ADXLibrary-AdColony', '1.7.3'
+      pod 'ADXLibrary-Vungle', '1.8.0'
+      pod 'ADXLibrary-UnityAds', '1.8.0'
+      pod 'ADXLibrary-AdColony', '1.8.0'
 
 ## 2) Project Setting
 
@@ -66,6 +66,15 @@ MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate met
 AdMob Rewarded Video를 이용하실 경우 개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.
 
 AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
+
+## 6) 디버깅 로그 활성화
+미디에이션이 정상 동작 확인을 위해 Initialize 하기 전에 아래와 같이 추가해야 합니다.
+```Objective-C
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    [ADXGDPR.sharedInstance setLogEnable:YES];
+    return YES;
+}
+```
 
 #### - iOS
      <Google> To get test ads on this device, call:
