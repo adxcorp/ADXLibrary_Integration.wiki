@@ -1,5 +1,6 @@
 # Android ADXLibrary
 * version 1.16.0 (Released 2020/09/17)
+
       - update AdColony SDK 4.2.0
       - update AdMob SDK 19.3.0
       - update AdPie SDK 1.8.1
