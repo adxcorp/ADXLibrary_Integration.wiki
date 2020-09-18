@@ -255,6 +255,17 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.8.0 (Released 2020/09/18)
+
+      - update AdColony SDK 4.3.1
+      - update AdMob SDK 7.64.0
+      - update AdPie SDK 1.2.7
+      - update FAN SDK 5.10.1
+      - update ironSource SDK 7.0.1.0
+      - update MoPub SDK 5.13.1
+      - update UnityAds SDK 3.4.8
+      - update Vungle SDK 6.7.1
+
 * version 1.7.3 (Released 2020/07/09)
 
       - add ADXLibrary-FBAudienceNetwork podspec to support vendored framework
