@@ -1,3 +1,5 @@
+iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 합니다.
+
 ## Info.plist
     <key>SKAdNetworkItems</key>
     <array>
