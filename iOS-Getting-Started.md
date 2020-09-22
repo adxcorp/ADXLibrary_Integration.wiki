@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.8.0
+    Version : 1.8.1
 
-    Release Date : 2020/09/18
+    Release Date : 2020/09/22
 
 ## 1) Using Cocoapods
 
@@ -16,13 +16,13 @@
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # 배너, 네이티브, 전면
-      pod 'ADXLibrary', '1.8.0'
-      pod 'ADXLibrary-FBAudienceNetwork', '1.8.0'
+      pod 'ADXLibrary', '1.8.1'
+      pod 'ADXLibrary-FBAudienceNetwork', '1.8.1'
 
       # 리워드 비디오 사용 시 추가
-      pod 'ADXLibrary-Vungle', '1.8.0'
-      pod 'ADXLibrary-UnityAds', '1.8.0'
-      pod 'ADXLibrary-AdColony', '1.8.0'
+      pod 'ADXLibrary-Vungle', '1.8.1'
+      pod 'ADXLibrary-UnityAds', '1.8.1'
+      pod 'ADXLibrary-AdColony', '1.8.1'
 
 ## 2) Project Setting
 
@@ -95,15 +95,6 @@ AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태
 ```Objective-C
 GADRequest *request = [GADRequest request];
 request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
-```
-
-## 7) 디버깅 로그 활성화
-미디에이션이 정상 동작 확인을 위해 Initialize 하기 전에 아래와 같이 추가해야 합니다.
-```Objective-C
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [ADXGDPR.sharedInstance setLogEnable:YES];
-    return YES;
-}
 ```
 
 # GDPR Guide
