@@ -38,6 +38,11 @@ dependencies {
     // Google Play Service Ads 19.3.0 버전을 사용합니다.
     implementation 'com.google.android.gms:play-services-ads:19.3.0'
 }
+
+compileOptions {
+       sourceCompatibility 1.8
+       targetCompatibility 1.8
+}
 ```
 
 ## 2. Initialize
