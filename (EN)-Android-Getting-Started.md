@@ -39,6 +39,13 @@ dependencies {
     // ADXLibrary currently uses Google Play Service Ads v19.3.0
     //compile 'com.google.android.gms:play-services-ads:19.3.0'
 }
+
+android {
+    compileOptions {
+       sourceCompatibility 1.8
+       targetCompatibility 1.8
+    }
+}
 ```
 
 ## 2. Initialization
