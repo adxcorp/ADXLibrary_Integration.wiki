@@ -39,9 +39,11 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:19.3.0'
 }
 
-compileOptions {
+android {
+    compileOptions {
        sourceCompatibility 1.8
        targetCompatibility 1.8
+    }
 }
 ```
 
