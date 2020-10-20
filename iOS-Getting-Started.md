@@ -49,9 +49,9 @@
 | AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
 | Facebook | - |   |
 | ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
-| MoPub | - |   |
+| MoPub | 1.8.2 |   |
 | UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
-| Vungle | - |   |
+| Vungle | 1.8.2 | GTA9LK7P23.skadnetwork  |
 
 SKAdNetwork ID 는 위의 정보 외에도 네트워크에 따라 추가 연동된 네트워크에 따라 더 많은 정보들이 존재합니다.
 
