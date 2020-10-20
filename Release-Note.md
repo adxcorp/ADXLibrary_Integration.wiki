@@ -1,4 +1,14 @@
 # Android ADXLibrary
+* version 1.16.1 (Released 2020/10/20)
+
+      - update AdColony SDK 4.2.4
+      - update AdFit SDK 3.5.2
+      - update Cauly SDK 3.5.11
+      - update FAN SDK 6.1.0
+      - update ironSource SDK 7.0.3
+      - update MoPub SDK 5.14.0
+      - update Vungle SDK 6.8.0
+
 * version 1.16.0 (Released 2020/09/17)
 
       - update AdColony SDK 4.2.0
@@ -255,6 +265,15 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.8.2 (Released 2020/10/20)
+
+      - update AdColony SDK 4.4.0
+      - update AdPie SDK 1.2.8
+      - update FAN SDK 6.0.0
+      - update ironSource SDK 7.0.2.0
+      - update MoPub SDK 5.14.1
+      - update Vungle SDK 6.8.0
+
 * version 1.8.1 (Released 2020/09/22)
 
       - fix framework module error in Swift
