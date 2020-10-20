@@ -47,7 +47,7 @@
 | :------------- | :-------------: | :------------- |
 | AdColony   | 1.8.0 |  4PFYVQ9L8R.skadnetwork  |
 | AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
-| Facebook | - |   |
+| Facebook | 1.8.2 |   |
 | ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
 | MoPub | 1.8.2 |   |
 | UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
