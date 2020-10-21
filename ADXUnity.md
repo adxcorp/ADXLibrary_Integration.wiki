@@ -44,6 +44,27 @@ AdRequest request = new AdRequest.Builder()
 dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 ```
 - **(주의) MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate method 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.**
+
+## iOS 14 대응
+1.8.0 이상 SDK의 연동이 필요합니다.
+
+아래는 iOS 14를 대응한 SDK 버전과 광고 네트워크에서 지원되는 SKAdNetwork ID 정보입니다.
+| AdNetwork  | Supported AD(X) SDK | SKAdNetwork ID |
+| :------------- | :-------------: | :------------- |
+| AdColony   | 1.8.0 |  4PFYVQ9L8R.skadnetwork  |
+| AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
+| Facebook | 1.8.2 |   |
+| ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
+| MoPub | 1.8.2 |   |
+| UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
+| Vungle | 1.8.2 | GTA9LK7P23.skadnetwork  |
+
+SKAdNetwork ID 는 위의 정보 외에도 네트워크에 따라 추가 연동된 네트워크에 따라 더 많은 정보들이 존재합니다.
+
+광고 네트워크에 지원되는 목록을 
+[SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List) 에서 확인하여 
+Info.plist 에 넣어줘야 합니다.
+
 ## (주의) Add Test Device
  **개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
 
