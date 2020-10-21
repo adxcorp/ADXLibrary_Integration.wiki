@@ -12,7 +12,16 @@
 - https://drive.google.com/file/d/18cYR4Rn9Npc0bHK6G1zONdAi5EFdTu4u/view?usp=sharing
 
 ## Notice
-- 혹시 GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
+- GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
+- 1.9.0 이후 버전 연동 시, build.gradle에 compileOption이 추가되어야 합니다.
+```
+android {
+    compileOptions {
+       sourceCompatibility 1.8
+       targetCompatibility 1.8
+    }
+}
+```
 - 모든 Function은 Android UI Thread에서 호출되어야 합니다.
 - Android UI Thread에서 Function을 호출하는 방법은 아래와 같습니다.
 ```C#
