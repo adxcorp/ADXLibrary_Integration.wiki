@@ -46,7 +46,7 @@ dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 - **(주의) MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate method 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.**
 
 ## iOS 14 대응
-1.8.0 이상 SDK의 연동이 필요합니다.
+1.9.0 이상 SDK의 연동이 필요합니다.
 
 아래는 iOS 14를 대응한 SDK 버전과 광고 네트워크에서 지원되는 SKAdNetwork ID 정보입니다.
 | AdNetwork  | Supported AD(X) SDK | SKAdNetwork ID |
