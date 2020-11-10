@@ -53,7 +53,7 @@ dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 | :------------- | :-------------: | :------------- |
 | AdColony   | 1.8.0 |  4PFYVQ9L8R.skadnetwork  |
 | AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
-| Facebook | 1.8.2 |   |
+| Facebook | 1.8.2 | v9wttpbfk9.skadnetwork, n38lu8286q.skadnetwork  |
 | ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
 | MoPub | 1.8.2 |   |
 | UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
