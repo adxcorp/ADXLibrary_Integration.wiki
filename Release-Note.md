@@ -265,7 +265,14 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
-* version 1.8.2 (Released 2020/10/20)
+* version 1.8.3 (Released 2020/11/10)
+
+      - update AdColony SDK 4.4.1
+      - update AdMob SDK 7.66.0
+      - update FAN SDK 6.2.0
+      - update Vungle SDK 6.8.1
+
+*  version 1.8.2 (Released 2020/10/20)
 
       - update AdColony SDK 4.4.0
       - update AdPie SDK 1.2.8
