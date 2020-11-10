@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.8.2
+    Version : 1.8.3
 
-    Release Date : 2020/10/20
+    Release Date : 2020/11/10
 
 ## 1) Using Cocoapods
 
@@ -16,13 +16,13 @@
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # 배너, 네이티브, 전면
-      pod 'ADXLibrary', '1.8.2'
-      pod 'ADXLibrary-FBAudienceNetwork', '1.8.2'
+      pod 'ADXLibrary', '1.8.3'
+      pod 'ADXLibrary-FBAudienceNetwork', '1.8.3'
 
       # 리워드 비디오 사용 시 추가
-      pod 'ADXLibrary-Vungle', '1.8.2'
-      pod 'ADXLibrary-UnityAds', '1.8.2'
-      pod 'ADXLibrary-AdColony', '1.8.2'
+      pod 'ADXLibrary-Vungle', '1.8.3'
+      pod 'ADXLibrary-UnityAds', '1.8.3'
+      pod 'ADXLibrary-AdColony', '1.8.3'
 
 ## 2) Project Setting
 
@@ -47,7 +47,7 @@
 | :------------- | :-------------: | :------------- |
 | AdColony   | 1.8.0 |  4PFYVQ9L8R.skadnetwork  |
 | AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
-| Facebook | 1.8.2 |   |
+| Facebook | 1.8.2 | v9wttpbfk9.skadnetwork, n38lu8286q.skadnetwork  |
 | ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
 | MoPub | 1.8.2 |   |
 | UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
