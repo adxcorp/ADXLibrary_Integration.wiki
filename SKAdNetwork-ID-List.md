@@ -112,6 +112,15 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         <key>SKAdNetworkIdentifier</key>
         <string>cstr6suwn9.skadnetwork</string>
       </dict>
+      <!--  #################### Facebook ####################  -->
+      <dict>
+        <key>SKAdNetworkIdentifier</key>
+        <string>v9wttpbfk9.skadnetwork</string>
+      </dict>
+      <dict>
+        <key>SKAdNetworkIdentifier</key>
+        <string>n38lu8286q.skadnetwork</string>
+      </dict>
       <!--  #################### MoPub ####################  -->
       <dict>
         <key>SKAdNetworkIdentifier</key>
