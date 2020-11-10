@@ -51,13 +51,13 @@ dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 아래는 iOS 14를 대응한 SDK 버전과 광고 네트워크에서 지원되는 SKAdNetwork ID 정보입니다.
 | AdNetwork  | Supported AD(X) SDK | SKAdNetwork ID |
 | :------------- | :-------------: | :------------- |
-| AdColony   | 1.8.0 |  4PFYVQ9L8R.skadnetwork  |
-| AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
-| Facebook | 1.8.2 | v9wttpbfk9.skadnetwork, n38lu8286q.skadnetwork  |
-| ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
-| MoPub | 1.8.2 |   |
-| UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
-| Vungle | 1.8.2 | GTA9LK7P23.skadnetwork  |
+| AdColony   | 1.9.0 |  4PFYVQ9L8R.skadnetwork  |
+| AdMob | 1.9.0 | cstr6suwn9.skadnetwork  |
+| Facebook | 1.9.2 | v9wttpbfk9.skadnetwork, n38lu8286q.skadnetwork  |
+| ironSource | 1.9.0 | SU67R6K2V3.skadnetwork  |
+| MoPub | 1.9.1 |   |
+| UnityAds | 1.9.0 | 4DZT52R2T5.skadnetwork  |
+| Vungle | 1.9.1 | GTA9LK7P23.skadnetwork  |
 
 SKAdNetwork ID 는 위의 정보 외에도 네트워크에 따라 추가 연동된 네트워크에 따라 더 많은 정보들이 존재합니다.
 
