@@ -160,5 +160,4 @@ ADXConsentStateConfirm
         extras.additionalParameters = @{@"npa": @"1"};
         [request registerAdNetworkExtras:extras];
     }
-    request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
 ```
