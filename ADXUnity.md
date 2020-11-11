@@ -31,7 +31,6 @@ activity.Call ("runOnUiThread", new AndroidJavaRunnable(() => {
     // Do Something
 }));  
 ```
-- Android Project로 export시에 Manifest merge fail이 발생하신다면, app_license meta-data를 ADXLibraryConfig 모듈의 AndroidManifest.xml에서 Application의 AndroidManifest.xml로 이동시켜 주시기 바랍니다.
 -  Children's Online Privacy Protection Act (COPPA) 설정이 필요할 경우 아래와 같이 광고 로드시에 TagForChildDirectedTreatment를 추가해주시기 바랍니다. 
 ```C#
 AdRequest request = new AdRequest.Builder()
