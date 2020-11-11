@@ -88,13 +88,12 @@ AdMob Rewarded Video를 이용하실 경우 개발중 반드시 아래 내용을
 AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
 #### - iOS
-     <Google> To get test ads on this device, call:
-     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
+     <Google> To get test ads on this device, set: 
+     GADMobileAds.sharedInstance.requestConfiguration.testDeviceIdentifiers = @[ @"aa20271272d6558e1bff61b329dd436c" ];
 
 이 device ID를 복사하여 테스트 디바이스로 등록해주시면 됩니다. 
 ```Objective-C
-GADRequest *request = [GADRequest request];
-request.testDevices = @[ @"e527e0336ebd9354411d932aa50910ca" ];
+GADMobileAds.sharedInstance.requestConfiguration.testDeviceIdentifiers = @[ @"aa20271272d6558e1bff61b329dd436c" ];
 ```
 
 # GDPR Guide
