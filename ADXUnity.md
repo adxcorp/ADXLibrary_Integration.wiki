@@ -70,12 +70,12 @@ Info.plist 에 넣어줘야 합니다.
 ADXLibrary를 적용하여 광고를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
 #### - Android
-     <Google> To get test ads on this device, call:
-     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
-
-#### - iOS
      I/Ads: Use AdRequest.Builder.addTestDevice("33BE2250B43518CCDA7DE426D04EE232")
      to get test ads on this device.
+
+#### - iOS
+     <Google> To get test ads on this device, set: 
+     GADMobileAds.sharedInstance.requestConfiguration.testDeviceIdentifiers = @[ @"aa20271272d6558e1bff61b329dd436c" ];
 
 출력 된 Device ID를 복사하여 아래와 같이 AdRequest에서 AddTestDevice를 call 하도록 수정해주세요.
 
