@@ -22,15 +22,7 @@ android {
     }
 }
 ```
-- 모든 Function은 Android UI Thread에서 호출되어야 합니다.
-- Android UI Thread에서 Function을 호출하는 방법은 아래와 같습니다.
-```C#
-AndroidJavaClass unityPlayer = new AndroidJavaClass ("com.unity3d.player.UnityPlayer");
-AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject> ("currentActivity");
-activity.Call ("runOnUiThread", new AndroidJavaRunnable(() => {
-    // Do Something
-}));  
-```
+
 -  Children's Online Privacy Protection Act (COPPA) 설정이 필요할 경우 아래와 같이 광고 로드시에 TagForChildDirectedTreatment를 추가해주시기 바랍니다. 
 ```C#
 AdRequest request = new AdRequest.Builder()
