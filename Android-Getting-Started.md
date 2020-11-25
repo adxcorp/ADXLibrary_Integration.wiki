@@ -111,16 +111,15 @@ AdMob Rewarded Video를 이용하실 경우 개발중 반드시 아래 내용을
 
 AdMob을 이용하여 Rewarded Video를 로드하는 코드가 삽입 된 상태로 run 해주시면 아래와 같은 로그를 확인하실 수 있습니다.
 
-     <Google> To get test ads on this device, call:
-     request.testDevices = @[ "2077ef9a63d2b398840261c8221a0c9b" ];
+     Ads: Use RequestConfiguration.Builder().setTestDeviceIds(Arrays.asList("9E928D273E90AF6642DB99539DB71311") to get test ads on this device.
 
 
 출력 된 Device ID를 복사하여 아래와 같이 AdRequest에서 AddTestDevice를 call 하도록 수정해주세요.
 
 ```JAVA
-AdRequest request = new AdRequest.Builder()
-    .addTestDevice("2077ef9a63d2b398840261c8221a0c9b")
-    .build();
+RequestConfiguration configuration = new RequestConfiguration.Builder()
+                        .setTestDeviceIds(Arrays.asList("9E928D273E90AF6642DB99539DB71311")).build();
+MobileAds.setRequestConfiguration(configuration);
 ```
 
 ## 5. 디버깅 로그 활성화
