@@ -265,6 +265,13 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.8.4 (Released 2020/12/10)
+
+      - update AdMob SDK 7.68.0
+      - update ironSource SDK 7.0.4.0
+      - update MoPub SDK 5.15.0
+      - update UnitAds SDK 3.5.1
+
 * version 1.8.3 (Released 2020/11/10)
 
       - update AdColony SDK 4.4.1
