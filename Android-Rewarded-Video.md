@@ -2,13 +2,12 @@
 
 **Rewarded Video load에 시간이 걸릴 수 있으니, 미리 load 해두신 다음 사용하시는 것을 권장드립니다.**
 
-1. App ID를 이용하여 MobileAds.initialize()로 초기화
-2. RewardedVideoAdListener 추가 
-3. AdRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가 (ADXConsentStateDenied 상태일 때만 npa 를 '1' 로 추가해주시면 됩니다.)
-4. AD Unit ID와 함께 loadAd()로 광고 로드
-5. 광고 로드가 완료되면 onRewardedVideoAdLoaded callback 호출
+1. App ID를 이용하여 MobileAds.initialize()로 메인 액티비티에서 초기화
+2. AdRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가 (ADXConsentStateDenied 상태일 때만 npa 를 '1' 로 추가해주시면 됩니다.)
+3. AD Unit ID와 함께 loadAd()로 광고 로드
+5. 광고 로드가 완료되면 onRewardedAdLoaded callback 호출
 6. isLoaded()로 표시 할 광고가 있는지 확인 후, show()로 리워드 비디오 노출
-7. 광고 시청을 모두 완료하면 onRewarded callback을 받게 되므로, onRewarded callback을 받은 경우 리워드 지급 처리
+7. 광고 시청을 모두 완료하면 onUserEarnedReward callback을 받게 되므로, onUserEarnedReward callback을 받은 경우 리워드 지급 처리
 
 
 ```JAVA
@@ -23,77 +22,94 @@ public class RewardedVideoActivity extends AppCompatActivity implements Rewarded
 
         MobileAds.initialize(this, "<YOUR APP ID HERE>");
 
-        mRewardedVideoAd = MobileAds.getRewardedVideoAdInstance(this);
-        mRewardedVideoAd.setRewardedVideoAdListener(this);
-        loadRewardedVideoDataAdMob();
-
-        mButton = (Button)findViewById(R.id.button);
+        mButton = (Button) findViewById(R.id.buttonAdMob);
         mButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                 if (mRewardedVideoAd.isLoaded()) {
-                     Log.d("eleanor", "isLoaded");
-                     mRewardedVideoAd.show();
-                 } else {
-                     Log.d("eleanor", "isNOTLoaded");
-                     loadRewardedVideoDataAdMob();
-                 }
+                showAd();
             }
         });
+
+        loadAd();
+    }
+    
+    public void loadAd() {
+        rewardedAd = createAndLoadRewardedAd();
     }
 
+    public RewardedAd createAndLoadRewardedAd() {
 
-    private void loadRewardedVideoDataAdMob() {
+        RewardedAd rewardedAd = new RewardedAd(this, "<YOUT AD UNIT ID HERE>");
+
+        RewardedAdLoadCallback adLoadCallback = new RewardedAdLoadCallback() {
+            @Override
+            public void onRewardedAdLoaded() {
+                // Ad successfully loaded.
+                Log.d(TAG, "onRewardedAdLoaded");
+                Toast.makeText(RewardedVideoAdMobActivity.this, "onRewardedVideoAdLoaded", Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onRewardedAdFailedToLoad(int errorCode) {
+                // Ad failed to load.
+                Log.d(TAG, "onRewardedAdFailedToLoad : " + errorCode);
+                Toast.makeText(RewardedVideoAdMobActivity.this, "onRewardedAdFailedToLoad : " + errorCode, Toast.LENGTH_LONG).show();
+
+            }
+        };
+
         Bundle extras = new Bundle();
 
         if (ADXGDPR.ADXConsentState.values()[ADXGDPR.getResultGDPR(this)] == ADXGDPR.ADXConsentState.ADXConsentStateDenied) {
             extras.putString("npa", "1");
         }
 
-        AdRequest request =  new AdRequest.Builder()
-                .addTestDevice("97E619D7296064A9130A9014FC1734D5")
+        AdRequest request = new AdRequest.Builder()
                 .addNetworkExtrasBundle(AdMobAdapter.class, extras)
                 .build();
+        request.isTestDevice(this);
 
-        mRewardedVideoAd.loadAd("<YOUT AD UNIT ID HERE>", request);
+        rewardedAd.loadAd(request, adLoadCallback);
+        return rewardedAd;
     }
 
-    @Override
-    public void onRewardedVideoAdLoaded() {
-        Log.d("eleanor", "onRewardedVideoAdLoaded");
+    public void showAd() {
+        if (rewardedAd != null && rewardedAd.isLoaded()) {
+            RewardedAdCallback adCallback = new RewardedAdCallback() {
+                @Override
+                public void onRewardedAdOpened() {
+                    // Ad opened.
+                    Log.d(TAG, "onRewardedAdOpened");
+                }
+
+                @Override
+                public void onRewardedAdClosed() {
+                    // Ad closed.
+                    Log.d(TAG, "onRewardedAdClosed");
+
+                    loadAd();
+                }
+
+                @Override
+                public void onUserEarnedReward(@NonNull RewardItem reward) {
+                    // User earned reward.
+                    Log.d(TAG, "onUserEarnedReward");
+                }
+
+                @Override
+                public void onRewardedAdFailedToShow(int errorCode) {
+                    // Ad failed to display.
+                    Log.d(TAG, "onRewardedAdFailedToShow : " + errorCode);
+                }
+            };
+
+            rewardedAd.show(this, adCallback);
+        } else {
+            Log.d(TAG, "The rewarded ad wasn't loaded yet.");
+
+            loadAd();
+        }
     }
-
-    @Override
-    public void onRewardedVideoAdOpened() {
-        Log.d("eleanor", "onRewardedVideoAdOpened");
-    }
-
-    @Override
-    public void onRewardedVideoStarted() {
-        Log.d("eleanor", "onRewardedVideoStarted");
-    }
-
-    @Override
-    public void onRewardedVideoAdClosed() {
-        Log.d("eleanor", "onRewardedVideoAdClosed");
-    }
-
-    @Override
-    public void onRewarded(RewardItem var1) {
-        Log.d("eleanor", "onRewarded");
-    }
-
-    @Override
-    public void onRewardedVideoAdLeftApplication() {
-        Log.d("eleanor", "onRewardedVideoAdLeftApplication");
-    }
-
-    @Override
-    public void onRewardedVideoAdFailedToLoad(int var1) {
-        Log.d("eleanor", "onRewardedVideoAdFailedToLoad");
-    }
-
-
 ```
 
 # MoPub Rewarded Video Ad Integration
