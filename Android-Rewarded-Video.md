@@ -11,8 +11,8 @@
 
 
 ```JAVA
-public class RewardedVideoActivity extends AppCompatActivity implements RewardedVideoAdListener {
-    private RewardedVideoAd mRewardedVideoAd;
+public class RewardedVideoActivity extends AppCompatActivity {
+    private RewardedAd rewardedAd;
     private Button mButton;
 
     @Override
