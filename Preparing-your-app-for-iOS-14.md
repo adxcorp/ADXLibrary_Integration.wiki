@@ -23,6 +23,9 @@
       # 리워드 비디오 사용 시 추가
       pod 'ADXLibrary-UnityAds', '1.8.5'
 
+#### - ADXLibrary (Unity)
+    Version : 1.9.4
+
 ### Step 2:Info.plist 파일 적용 (SKAdNetwork 구성)
 * 광고 네트워크에 지원되는 목록을 
 [SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List) 에서 확인하여 
