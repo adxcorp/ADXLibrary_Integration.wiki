@@ -9,8 +9,8 @@
 * 자세한 내용은 아래의 단계에 따라 진행해야 합니다.
 
 ### Step 1:SDK 준비
-* 신규 및 업데이트 앱의 경우 **1.8.5** 이상을 준비합니다.
-#### - ADXLibrary
+* 신규 및 업데이트 앱의 경우 iOS SDK 버전 **1.8.5** 이상을 준비하시고, 유니티의 경우 Unity Package **1.9.4** 이상을 준비합니다.
+#### - ADXLibrary (iOS)
       source 'https://github.com/adxcorp/AdxLibrary_iOS_Release.git'
       source 'https://github.com/CocoaPods/Specs.git'      
 
@@ -28,7 +28,7 @@
 [SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List) 에서 확인하여 
 Info.plist 에 넣어줘야 합니다.
 
-(Example)
+### (Example)
 ```xml
 <array>
     <dict>
