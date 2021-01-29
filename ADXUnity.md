@@ -1,15 +1,15 @@
 # Getting started with the ADXLibrary
 ## Latest ADXLibrary
 
-    Version : 1.9.3
+    Version : 1.9.4
 
-    Release Date : 2020/12/10
+    Release Date : 2021/01/29
 
 전체
-- https://drive.google.com/file/d/10UFBDCt4ULpUIFc6to5ofB7WC8lwgIxr/view?usp=sharing
+- https://drive.google.com/file/d/121-NBlv0_eB7C9UcrLWI9zJeEw31-LL3/view?usp=sharing
 
 리워드 비디오 전용
-- https://drive.google.com/file/d/1JUiYIjhZqtx2QSC6bB2iyKDEftXduvrb/view?usp=sharing
+- https://drive.google.com/file/d/1dgDsyxBawoZEm-n8co2VYNQKl8i6ypho/view?usp=sharing
 
 ## Notice
 - GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
@@ -37,24 +37,10 @@ dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 - **(주의) MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate method 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.**
 
 ## iOS 14 대응
-1.9.0 이상 SDK의 연동이 필요합니다.
-
-아래는 iOS 14를 대응한 SDK 버전과 광고 네트워크에서 지원되는 SKAdNetwork ID 정보입니다.
-| AdNetwork  | Supported AD(X) SDK | SKAdNetwork ID |
-| :------------- | :-------------: | :------------- |
-| AdColony   | 1.9.0 |  4PFYVQ9L8R.skadnetwork  |
-| AdMob | 1.9.0 | cstr6suwn9.skadnetwork  |
-| Facebook | 1.9.2 | v9wttpbfk9.skadnetwork, n38lu8286q.skadnetwork  |
-| ironSource | 1.9.0 | SU67R6K2V3.skadnetwork  |
-| MoPub | 1.9.1 |   |
-| UnityAds | 1.9.0 | 4DZT52R2T5.skadnetwork  |
-| Vungle | 1.9.1 | GTA9LK7P23.skadnetwork  |
-
-SKAdNetwork ID 는 위의 정보 외에도 네트워크에 따라 추가 연동된 네트워크에 따라 더 많은 정보들이 존재합니다.
-
-광고 네트워크에 지원되는 목록을 
-[SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List) 에서 확인하여 
-Info.plist 에 넣어줘야 합니다.
+```diff
+- 애플에서 2021년 초에 도입을 연기되어 아직 강제화하지는 않았습니다. 애플 일정에 따라 제재될 수 있으니 아래의 링크 통해 미리 구현해두시는 것을 권장드립니다.
+```
+### [iOS14 이상 대응을 위한 페이지 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Preparing-your-app-for-iOS-14)
 
 ## (주의) Add Test Device
  **개발중 반드시 아래 내용을 참고하여 테스트 디바이스를 등록 후 사용해주시기 바랍니다. 테스트 디바이스 미등록 상태로 테스트할 경우 계정이 정지될 수 있습니다.**
