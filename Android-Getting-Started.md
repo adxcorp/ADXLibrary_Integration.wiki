@@ -6,7 +6,7 @@
 
     Version : 1.16.2
 
-    Release Date : 2020/10/20
+    Release Date : 2021/01/29
 
 ## 1. build.gradle 추가
 ```Java
