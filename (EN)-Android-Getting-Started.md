@@ -4,9 +4,9 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 
 ## 0. Latest ADXLibrary
 
-    Version : 1.16.1
+    Version : 1.16.2
 
-    Release Date : 2020/10/20
+    Release Date : 2021/01/29
 
 ## 1. Build with Gradle
 ```build.gradle```
@@ -21,23 +21,23 @@ repositories {
 // ...
 dependencies {
     // the entire library (Please notify us at god@adxcorp.kr before using this option)
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.16.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library:1.16.2'
 
     // when using only native ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.16.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.16.2'
 
     // when using only interstitial/banner ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.16.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.16.2'
 
     // when using only rewarded video ads
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.16.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-rewarded-video:1.16.2'
 
     // for example, include the following dependencies if you are using interstitial/banner/native ads 
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.16.1'
-    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.16.1'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-standard:1.16.2'
+    compile 'com.github.adxcorp.ADXLibrary_Android:adx-library-native:1.16.2'
 
-    // ADXLibrary currently uses Google Play Service Ads v19.3.0
-    //compile 'com.google.android.gms:play-services-ads:19.3.0'
+    // ADXLibrary currently uses Google Play Service Ads v19.6.0
+    //compile 'com.google.android.gms:play-services-ads:19.6.0'
 }
 
 android {
