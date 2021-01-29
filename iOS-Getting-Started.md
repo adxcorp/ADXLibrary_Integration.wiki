@@ -4,9 +4,9 @@
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.8.4
+    Version : 1.8.5
 
-    Release Date : 2020/12/10
+    Release Date : 2021/01/29
 
 ## 1) Using Cocoapods
 
@@ -16,13 +16,14 @@
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # 배너, 네이티브, 전면
-      pod 'ADXLibrary', '1.8.4'
-      pod 'ADXLibrary-FBAudienceNetwork', '1.8.4'
+      pod 'ADXLibrary', '1.8.5'
+      pod 'ADXLibrary-FBAudienceNetwork', '1.8.5'
+      pod 'ADXLibrary-Cauly', '1.8.5'
+      pod 'ADXLibrary-Pangle', '1.8.5'
+      pod 'ADXLibrary-Vungle', '1.8.5'
 
       # 리워드 비디오 사용 시 추가
-      pod 'ADXLibrary-Vungle', '1.8.4'
-      pod 'ADXLibrary-UnityAds', '1.8.4'
-      pod 'ADXLibrary-AdColony', '1.8.4'
+      pod 'ADXLibrary-UnityAds', '1.8.5'
 
 ## 2) Project Setting
 
@@ -40,24 +41,11 @@
         Enable Bitcode = NO
 
 ## 3) iOS 14 대응
-1.8.0 이상 SDK의 연동이 필요합니다.
+```diff
+- 애플에서 2021년 초에 도입을 연기되어 아직 강제화하지는 않았습니다. 애플 일정에 따라 제재될 수 있으니 아래의 링크 통해 미리 구현해두시는 것을 권장드립니다.
+```
+### [iOS14 이상 대응을 위한 페이지 이동](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Preparing-your-app-for-iOS-14)
 
-아래는 iOS 14를 대응한 SDK 버전과 광고 네트워크에서 지원되는 SKAdNetwork ID 정보입니다.
-| AdNetwork  | Supported AD(X) SDK | SKAdNetwork ID |
-| :------------- | :-------------: | :------------- |
-| AdColony   | 1.8.0 |  4PFYVQ9L8R.skadnetwork  |
-| AdMob | 1.8.0 | cstr6suwn9.skadnetwork  |
-| Facebook | 1.8.2 | v9wttpbfk9.skadnetwork, n38lu8286q.skadnetwork  |
-| ironSource | 1.8.0 | SU67R6K2V3.skadnetwork  |
-| MoPub | 1.8.2 |   |
-| UnityAds | 1.8.0 | 4DZT52R2T5.skadnetwork  |
-| Vungle | 1.8.2 | GTA9LK7P23.skadnetwork  |
-
-SKAdNetwork ID 는 위의 정보 외에도 네트워크에 따라 추가 연동된 네트워크에 따라 더 많은 정보들이 존재합니다.
-
-광고 네트워크에 지원되는 목록을 
-[SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List) 에서 확인하여 
-Info.plist 에 넣어줘야 합니다.
 
 ## 4) Initialize
 
