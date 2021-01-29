@@ -66,7 +66,7 @@ Info.plist 에 넣어줘야 합니다.
 * 권한 요청 관련 메소드로 [requestTrackingAuthorizationWithCompletionHandler:](https://developer.apple.com/documentation/apptrackingtransparency/attrackingmanager/3547037-requesttrackingauthorization) 호출을 사용합니다.
 * 앞서 설명한 Info.plist 파일에 설명 문구를 추가하지 않으면 Crash가 발생하니 유의해야 합니다.
 
-**AppDelegate.m**
+### AppDelegate.m (iOS)
 ```objective-c
 #import "AppDelegate.h"
 #import <ADXLibrary/ADXLibrary.h>
@@ -101,6 +101,40 @@ Info.plist 에 넣어줘야 합니다.
 
             }];
         }];
+    }];
+    
+    return YES;
+}
+
+...
+
+@end
+```
+
+### UnityAppController.mm (Unity)
+```objective-c
+#import "UnityAppController.h"
+
+#import <FBAudienceNetwork/FBAudienceNetwork.h>
+#import <AppTrackingTransparency/AppTrackingTransparency.h>
+
+@implementation UnityAppController
+
+- (BOOL)application:(UIApplication*)application didFinishLaunchingWithOptions:
+(NSDictionary*)launchOptions {
+
+    ...
+
+    // ATT 알림을 통한 권한 요청
+    [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
+
+        // 광고추적제한 설정 (페이스북 광고)
+        if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized || 
+           (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
+            [FBAdSettings setAdvertiserTrackingEnabled:YES];
+        } else {
+            [FBAdSettings setAdvertiserTrackingEnabled:NO];
+        }
     }];
     
     return YES;
