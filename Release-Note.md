@@ -298,7 +298,7 @@
       - update FAN SDK 6.2.0
       - update Vungle SDK 6.8.1
 
-*  version 1.8.2 (Released 2020/10/20)
+* version 1.8.2 (Released 2020/10/20)
 
       - update AdColony SDK 4.4.0
       - update AdPie SDK 1.2.8
