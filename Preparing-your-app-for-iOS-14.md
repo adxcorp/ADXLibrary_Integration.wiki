@@ -79,20 +79,32 @@ Info.plist 에 넣어줘야 합니다.
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:
 (NSDictionary *)launchOptions {
 
-    // ATT 알림을 통한 권한 요청
-    [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
+    if (@available(iOS 14, *)) {
+        // ATT 알림을 통한 권한 요청
+        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
 
-        // 광고추적제한 설정 (페이스북 광고)
-        if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized || 
-           (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
-            [FBAdSettings setAdvertiserTrackingEnabled:YES];
-        } else {
-            [FBAdSettings setAdvertiserTrackingEnabled:NO];
-        }
-
+            // 광고추적제한 설정 (페이스북 광고)
+            if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized ||
+               (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
+                [FBAdSettings setAdvertiserTrackingEnabled:YES];
+            } else {
+                [FBAdSettings setAdvertiserTrackingEnabled:NO];
+            }
+            
+            // 광고 SDK 초기화
+            [self initializeAdSdk];
+        }];
+    } else {
         // 광고 SDK 초기화
-        MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
-        [[MoPub sharedInstance] initializeSdkWithConfiguration:sdkConfig
+        [self initializeAdSdk];
+    }
+    
+    return YES;
+}
+
+- (void) initializeAdSdk {
+    MPMoPubConfiguration *sdkConfig = [[MPMoPubConfiguration alloc] initWithAdUnitIdForAppInitialization:<YOUR AD UNIT ID>];
+    [[MoPub sharedInstance] initializeSdkWithConfiguration:sdkConfig
                                                 completion:^{
             [ADXGDPR.sharedInstance showADXConsent:^(ADXConsentState consentState, BOOL success) {
                  //*** success가 호출 된 후 광고 관련 코드를 사용해주시기 바랍니다.
@@ -100,10 +112,9 @@ Info.plist 에 넣어줘야 합니다.
                  
 
             }];
-        }];
     }];
     
-    return YES;
+    [[GADMobileAds sharedInstance] startWithCompletionHandler:nil];
 }
 
 ...
@@ -125,17 +136,19 @@ Info.plist 에 넣어줘야 합니다.
 
     ...
 
-    // ATT 알림을 통한 권한 요청
-    [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
+    if (@available(iOS 14, *)) {
+        // ATT 알림을 통한 권한 요청
+        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
 
-        // 광고추적제한 설정 (페이스북 광고)
-        if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized || 
-           (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
-            [FBAdSettings setAdvertiserTrackingEnabled:YES];
-        } else {
-            [FBAdSettings setAdvertiserTrackingEnabled:NO];
-        }
-    }];
+            // 광고추적제한 설정 (페이스북 광고)
+            if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized || 
+               (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
+                [FBAdSettings setAdvertiserTrackingEnabled:YES];
+            } else {
+                [FBAdSettings setAdvertiserTrackingEnabled:NO];
+            }
+        }];
+    }
     
     return YES;
 }
