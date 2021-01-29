@@ -4,108 +4,6 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
 ```xml
     <key>SKAdNetworkItems</key>
     <array>
-      <!--  #################### AdColony ####################  -->
-      <dict>
-        <!--  AdColony  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>4PFYVQ9L8R.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>YCLNXRL5PM.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>V72QYCH5UU.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>TL55SBB4FM.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>T38B2KH725.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>PRCB7NJMU6.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>PPXM28T8AP.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>MLMMFZH3R3.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>KLF5C3L5U5.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>HS6BDUKANM.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>C6K4G5QG8M.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>9T245VHMPL.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>9RD848Q2BZ.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>8S468MFL3Y.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>7UG5ZH24HU.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>4FZDC2EVR5.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>4468KM3ULZ.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>3RD42EKR43.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>2U9PT9HC89.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>M8DBW4SV7C.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>7RZ58N8NTL.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>EJVT5QM6AK.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>5LM9LJ6JB7.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>44JX6755AQ.skadnetwork</string>
-      </dict>
-      <dict>
-        <key>SKAdNetworkIdentifier</key>
-        <string>MTKV5XTK9E.skadnetwork</string>
-      </dict>
       <!--  #################### AdMob ####################  -->
       <dict>
         <!--  AdMob  -->
@@ -120,6 +18,62 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
       <dict>
         <key>SKAdNetworkIdentifier</key>
         <string>n38lu8286q.skadnetwork</string>
+      </dict>
+      <!--  #################### ironSource ####################  -->
+      <dict>
+        <!--  ironSource  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>SU67R6K2V3.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Bytedance and Toutio (CN)  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>238da6jt44.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Bytedance and Toutio (Other than CN)  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>22mmun2rn5.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Criteo  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>hs6bdukanm.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Jampp  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>YCLNXRL5PM.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Kayzen  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>4468km3ulz.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Liftoff Mobile  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>7UG5ZH24HU.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Loopme  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>5lm9lj6jb7.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Remerge  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>2U9PT9HC89.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Revx  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>ppxm28t8ap.skadnetwork</string>
+      </dict>
+      <dict>
+        <!--  Smadex  -->
+        <key>SKAdNetworkIdentifier</key>
+        <string>5a6flpkh64.skadnetwork</string>
       </dict>
       <!--  #################### MoPub ####################  -->
       <dict>
@@ -334,61 +288,14 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         <key>SKAdNetworkIdentifier</key>
         <string>z4gj7hsk7h.skadnetwork</string>
       </dict>
-      <!--  #################### ironSource ####################  -->
+      <!--  #################### Pangle ####################  -->
       <dict>
-        <!--  ironSource  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>SU67R6K2V3.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Bytedance and Toutio (CN)  -->
         <key>SKAdNetworkIdentifier</key>
         <string>238da6jt44.skadnetwork</string>
       </dict>
       <dict>
-        <!--  Bytedance and Toutio (Other than CN)  -->
         <key>SKAdNetworkIdentifier</key>
         <string>22mmun2rn5.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Criteo  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>hs6bdukanm.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Jampp  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>YCLNXRL5PM.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Kayzen  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>4468km3ulz.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Liftoff Mobile  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>7UG5ZH24HU.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Loopme  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>5lm9lj6jb7.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Remerge  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>2U9PT9HC89.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Revx  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>ppxm28t8ap.skadnetwork</string>
-      </dict>
-      <dict>
-        <!--  Smadex  -->
-        <key>SKAdNetworkIdentifier</key>
-        <string>5a6flpkh64.skadnetwork</string>
       </dict>
       <!--  #################### UntiyAds ####################  -->
       <dict>
