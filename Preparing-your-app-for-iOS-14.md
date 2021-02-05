@@ -66,7 +66,7 @@ Info.plist 에 넣어줘야 합니다.
 * 권한 요청 관련 메소드로 [requestTrackingAuthorizationWithCompletionHandler:](https://developer.apple.com/documentation/apptrackingtransparency/attrackingmanager/3547037-requesttrackingauthorization) 호출을 사용합니다.
 * 앞서 설명한 Info.plist 파일에 설명 문구를 추가하지 않으면 Crash가 발생하니 유의해야 합니다.
 
-### AppDelegate.m (iOS)
+### AppDelegate.m (iOS - Objective C)
 ```objective-c
 #import "AppDelegate.h"
 #import <ADXLibrary/ADXLibrary.h>
@@ -120,6 +120,56 @@ Info.plist 에 넣어줘야 합니다.
 ...
 
 @end
+```
+
+### AppDelegate.swift (iOS - Swift)
+```swift
+import UIKit
+import GoogleMobileAds
+import MoPub
+import ADXLibrary
+import AppTrackingTransparency
+import FBAudienceNetwork
+
+@UIApplicationMain
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions
+ launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+
+        if #available(iOS 14, *) {
+            // ATT 알림을 통한 권한 요청
+            ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
+                // 광고추적제한 설정 (페이스북 광고)
+                if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManager.AuthorizationStatus.authorized ||
+                        ATTrackingManager.trackingAuthorizationStatus == ATTrackingManager.AuthorizationStatus.notDetermined) {
+                    FBAdSettings.setAdvertiserTrackingEnabled(true)
+                } else {
+                    FBAdSettings.setAdvertiserTrackingEnabled(false)
+                }
+                
+                // 광고 SDK 초기화
+                self.initializeAdSdk()
+              })
+        } else {
+            // 광고 SDK 초기화
+            initializeAdSdk()
+        }
+        
+        return true
+    }
+    
+    func initializeAdSdk() {
+        MoPub.sharedInstance().initializeSdk(with: MPMoPubConfiguration(adUnitIdForAppInitialization: BANNER_AD_UNIT_ID), completion:{
+            ADXGDPR.sharedInstance()?.showADXConsent({ (ADXConsentState, Bool) in
+                //*** success가 호출 된 후 광고 관련 코드를 사용해주시기 바랍니다.
+            })
+        })
+        
+        GADMobileAds.sharedInstance().start(completionHandler:nil)
+    }
+
+}
 ```
 
 ### UnityAppController.mm (Unity)
