@@ -275,6 +275,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.8.6 (Released 2021/02/05)
+
+      - fix framework module error in Swift
+
 * version 1.8.5 (Released 2021/01/29)
 
       - remove AdColony SDK
