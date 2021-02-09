@@ -275,6 +275,10 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.8.7 (Released 2021/02/09)
+
+      - update AdPie SDK 1.2.10
+
 * version 1.8.6 (Released 2021/02/05)
 
       - fix framework module error in Swift
