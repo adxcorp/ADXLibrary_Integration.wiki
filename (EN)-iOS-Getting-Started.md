@@ -4,9 +4,9 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
 
 ## 0) Latest ADXLibrary
 
-    Version : 1.8.5
+    Version : 1.8.7
 
-    Release Date : 2021/01/29
+    Release Date : 2021/02/09
 
 ## 1) Using Cocoapods
 
@@ -16,14 +16,14 @@ In order to get started, please send a registration request to <join@adxcorp.kr>
       source 'https://github.com/CocoaPods/Specs.git'      
 
       # Banner, Native, Interstitial
-      pod 'ADXLibrary', '1.8.5'
-      pod 'ADXLibrary-FBAudienceNetwork', '1.8.5'
-      pod 'ADXLibrary-Cauly', '1.8.5'
-      pod 'ADXLibrary-Pangle', '1.8.5'
-      pod 'ADXLibrary-Vungle', '1.8.5'
+      pod 'ADXLibrary', '1.8.7'
+      pod 'ADXLibrary-FBAudienceNetwork', '1.8.7'
+      pod 'ADXLibrary-Cauly', '1.8.7'
+      pod 'ADXLibrary-Pangle', '1.8.7'
+      pod 'ADXLibrary-Vungle', '1.8.7'
 
       # if you want to use Rewarded Video, please add these lines.
-      pod 'ADXLibrary-UnityAds', '1.8.5'
+      pod 'ADXLibrary-UnityAds', '1.8.7'
 
 ###  Install git-lfs
     1) git-lfs install
