@@ -84,8 +84,7 @@ Info.plist 에 넣어줘야 합니다.
         [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
 
             // 광고추적제한 설정 (페이스북 광고)
-            if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized ||
-               (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
+            if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized) {
                 [FBAdSettings setAdvertiserTrackingEnabled:YES];
             } else {
                 [FBAdSettings setAdvertiserTrackingEnabled:NO];
@@ -141,8 +140,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             // ATT 알림을 통한 권한 요청
             ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
                 // 광고추적제한 설정 (페이스북 광고)
-                if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManager.AuthorizationStatus.authorized ||
-                        ATTrackingManager.trackingAuthorizationStatus == ATTrackingManager.AuthorizationStatus.notDetermined) {
+                if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManager.AuthorizationStatus.authorized) {
                     FBAdSettings.setAdvertiserTrackingEnabled(true)
                 } else {
                     FBAdSettings.setAdvertiserTrackingEnabled(false)
@@ -191,8 +189,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
 
             // 광고추적제한 설정 (페이스북 광고)
-            if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized || 
-               (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusNotDetermined)) {
+            if (ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusAuthorized) {
                 [FBAdSettings setAdvertiserTrackingEnabled:YES];
             } else {
                 [FBAdSettings setAdvertiserTrackingEnabled:NO];
