@@ -12,9 +12,13 @@
 
 ### [Sample Project](https://github.com/adxcorp/ADXLibrary_Sample_iOS_ObjC)
 
+### [Preparing your app for iOS 14](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Preparing-your-app-for-iOS-14)
+
 
 # Unity
 
 ### [Start Guide](https://github.com/adxcorp/ADXLibrary_Integration/wiki/ADXUnity)
 
 ### [Sample Project](https://github.com/adxcorp/ADXLibrary_Sample_Unity)
+
+### [Preparing your app for iOS 14](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Preparing-your-app-for-iOS-14)
