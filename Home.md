@@ -14,6 +14,7 @@
 
 ### [Preparing your app for iOS 14](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Preparing-your-app-for-iOS-14)
 
+### [SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List)
 
 # Unity
 
@@ -22,3 +23,5 @@
 ### [Sample Project](https://github.com/adxcorp/ADXLibrary_Sample_Unity)
 
 ### [Preparing your app for iOS 14](https://github.com/adxcorp/ADXLibrary_Integration/wiki/Preparing-your-app-for-iOS-14)
+
+### [SKAdNetwork ID List](https://github.com/adxcorp/ADXLibrary_Integration/wiki/SKAdNetwork-ID-List)
