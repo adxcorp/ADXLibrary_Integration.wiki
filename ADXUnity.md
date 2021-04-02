@@ -130,7 +130,7 @@ if (ADXGDPRManager.GetConsentState () == 2) {
      AdRequest request = new AdRequest.Builder ()
                                       .AddExtra ("npa", "1")
                                       .Build ();
-     ewardedVideo.LoadAd (request, admobRvAdUnitID);
+     rewardedVideo.LoadAd (request, admobRvAdUnitID);
 }
 ```
 ### 3) Initialize AD
