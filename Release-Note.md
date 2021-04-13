@@ -275,6 +275,15 @@
 * Version 1.10.4 (Released 2018/02/06)
 
 # iOS ADXLibrary
+* version 1.9.0 (Released 2021/04/13)
+
+      - update MoPub SDK 5.16.2
+      - update AdMob SDK 8.3.0
+      - update IronSource SDK 7.1.4
+      - update FAN SDK 6.3.1
+      - update UnityAds SDK 3.6.2
+      - update Vungle SDK 6.9.1
+
 * version 1.8.7 (Released 2021/02/09)
 
       - update AdPie SDK 1.2.10
