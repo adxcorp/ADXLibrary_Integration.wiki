@@ -31,9 +31,7 @@
 }
 
 - (void)showAd {
-    if (self.interstitial.ready) {
-        [self.interstitial showFromViewController:self];
-    }
+    [self.interstitial showFromViewController:self];
 }
 ```
 ## 2) Receiving optional delegate callbacks
