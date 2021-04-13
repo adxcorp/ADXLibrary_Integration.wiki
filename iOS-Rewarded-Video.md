@@ -5,9 +5,9 @@
 1. 광고를 로드하기 전에 앱에서 GADMobileAds.sharedInstance의 ```startWithCompletionHandler:``` 메소드를 호출하여 AdMob 광고 SDK를 초기화
 2. GADRewardedAdDelegate delegate 추가 
 3. GADRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가 (ADXConsentStateDenied 상태일 때만 npa 를 '1' 로 추가해주시면 됩니다.)
-4. GADRewardedAd 의 ```loadRequest: completionHandler:```로 광고 로드
-5. GADRewardedAd 의 ```isReady```로 표시 할 광고가 있는지 확인 후, ```presentFromRootViewController: delegate:```로 리워드 비디오 노출
-6. 광고 시청을 모두 완료하면 ```rewardedAd: userDidEarnReward:```가 호출 되므로, ```rewardedAd: userDidEarnReward:```가 호출 된 경우에 리워드 지급 처리
+4. GADRewardedAd 의 ```loadWithAdUnitID: request: completionHandler:```로 광고 로드
+5. GADRewardedAd 의 ```presentFromRootViewController: userDidEarnRewardHandler:```로 리워드 비디오 노출
+6. 광고 시청을 모두 완료하면 ```presentFromRootViewController: userDidEarnRewardHandler:``` 리워드 지급 처리
 
 ### AppDelegate
 
@@ -23,9 +23,8 @@
 
 ```Objective-C
 @import GoogleMobileAds;
-@import VungleAdapter;
 
-@interface ADXAdMobRewardViewController () <GADRewardedAdDelegate>
+@interface ADXAdMobRewardViewController () <GADFullScreenContentDelegate>
 
 @end
 
@@ -35,13 +34,10 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     
-    self.rewardedAd = [self createAndLoadRewardedAd];
+    [self createAndLoadRewardedAd];
 }
 
-- (GADRewardedAd *)createAndLoadRewardedAd {
-  GADRewardedAd *rewardedAd = [[GADRewardedAd alloc]
-      initWithAdUnitID:@"<YOUR AD UNIT ID HERE>"];
-                               
+- (GADRewardedAd *)createAndLoadRewardedAd {                   
   GADRequest *request = [GADRequest request];
   //*** GDPR
   if ([ADXGDPR.sharedInstance getConsentState] == ADXConsentStateDenied) {
@@ -49,67 +45,69 @@
         extras.additionalParameters = @{@"npa": @"1"};
         [request registerAdNetworkExtras:extras];
   }
-    
-  [rewardedAd loadRequest:request completionHandler:^(GADRequestError * _Nullable error) {
-    if (error) {
-      // Handle ad failed to load case.
-    } else {
-      // Ad successfully loaded.
-    }
-  }];
-  return rewardedAd;
+  [GADRewardedAd loadWithAdUnitID:@"<YOUR AD UNIT ID HERE>" request:request completionHandler:^(GADRewardedAd *rewardedAd, NSError *error) {
+        if (error) {
+            // Handle ad failed to load case.
+        } else {
+            // Ad successfully loaded.
+            self.rewardedAd = rewardedAd;
+            self.rewardedAd.fullScreenContentDelegate = self;
+        }
+    }]; 
 }
 
 - (IBAction)selectShowAd:(id)sender {
-    if (self.rewardedAd.isReady) {
-      [self.rewardedAd presentFromRootViewController:self delegate:self];
+    if (self.rewardedAd) {
+        [self.rewardedAd presentFromRootViewController:self userDidEarnRewardHandler:^{
+            GADAdReward *reward = self.rewardedAd.adReward;
+            // TODO: Reward the uesr!
+        }];
     } else {
-      NSLog(@"Ad wasn't ready");
-      self.rewardedAd = [self createAndLoadRewardedAd];
+        NSLog(@"Ad wasn't ready");
+        [self createAndLoadRewardedAd];
     }
 }
 
-#pragma mark - GADRewardedAdDelegate
+#pragma mark - GADFullScreenContentDelegate
 
-/// Tells the delegate that the user earned a reward.
-- (void)rewardedAd:(GADRewardedAd *)rewardedAd userDidEarnReward:(GADAdReward *)reward {
-  // TODO: Reward the user.
-  NSLog(@"rewardedAd:userDidEarnReward:");
+/// Tells the delegate that an impression has been recorded for the ad.
+- (void)adDidRecordImpression:(id<GADFullScreenPresentingAd>)ad {
+    NSLog(@"adDidRecordImpression");
 }
 
-/// Tells the delegate that the rewarded ad was presented.
-- (void)rewardedAdDidPresent:(GADRewardedAd *)rewardedAd {
-  NSLog(@"rewardedAdDidPresent:");
+/// Tells the delegate that the ad failed to present full screen content.
+- (void)ad:(id<GADFullScreenPresentingAd>)ad didFailToPresentFullScreenContentWithError:(NSError *)error {
+    NSLog(@"Rewarded ad failed to present.");
 }
 
-/// Tells the delegate that the rewarded ad failed to present.
-- (void)rewardedAd:(GADRewardedAd *)rewardedAd didFailToPresentWithError:(NSError *)error {
-  NSLog(@"rewardedAd:didFailToPresentWithError");
+/// Tells the delegate that the ad presented full screen content.
+- (void)adDidPresentFullScreenContent:(id<GADFullScreenPresentingAd>)ad {
+    NSLog(@"Rewarded ad presented");
 }
 
-/// Tells the delegate that the rewarded ad was dismissed.
-- (void)rewardedAdDidDismiss:(GADRewardedAd *)rewardedAd {
-  NSLog(@"rewardedAdDidDismiss:");
-    
-  self.rewardedAd = [self createAndLoadRewardedAd];
+/// Tells the delegate that the ad dismissed full screen content.
+- (void)adDidDismissFullScreenContent:(id<GADFullScreenPresentingAd>)ad {
+    NSLog(@"adDidDismissFullScreenContent");
+    [self createAndLoadRewardedAd];
 }
+
 ```
 
 # MoPub Rewarded Video Ad Integration
 
 **Rewarded Video load에 시간이 걸릴 수 있으니, 미리 load 해두신 다음 사용하시는 것을 권장드립니다.**
 
-1. MPRewardedVideo에 App ID와 delegate 추가
-2. MPRewardedVideo 의 ```loadRewardedVideoAdWithAdUnitID:```로 광고 로드
-5. 광고 로드가 완료되면 ```rewardedVideoAdDidLoadForAdUnitID:``` 호출
-6. MPRewardedVideo 의 ```hasAdAvailableForAdUnitID:```로 표시 할 광고가 있는지 확인 후, ```presentRewardedVideoAdForAdUnitID:```로 리워드 비디오 노출
-7. 광고 시청을 모두 완료하면 ```rewardedVideoAdShouldRewardForAdUnitID:reward:```가 호출 되므로, ```rewardedVideoAdShouldRewardForAdUnitID:reward:```가 호출 된 경우에 리워드 지급 처리
+1. MPRewardedAds에 App ID와 delegate 추가
+2. MPRewardedAds 의 ```loadRewardedAdWithAdUnitID:```로 광고 로드
+5. 광고 로드가 완료되면 ```rewardedAdDidLoadForAdUnitID:``` 호출
+6. MPRewardedVideo 의 ```hasAdAvailableForAdUnitID:```로 표시 할 광고가 있는지 확인 후, ```presentRewardedAdForAdUnitID:```로 리워드 비디오 노출
+7. 광고 시청을 모두 완료하면 ```rewardedAdShouldRewardForAdUnitID:reward:```가 호출 되므로, ```rewardedAdShouldRewardForAdUnitID:reward:```가 호출 된 경우에 리워드 지급 처리
 
 ### MyViewController.m
 ```Objective-C
 #import <MoPub.h>
 
-@interface ADXRewardViewController () <MPRewardedVideoDelegate>
+@interface ADXRewardViewController () <MPRewardedAdsDelegate>
 
 @end
 
@@ -119,62 +117,62 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
     
-    [MPRewardedVideo setDelegate:self forAdUnitId:<YOUR AD UNIT ID HERE>];
-    [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
+    [MPRewardedAds setDelegate:self forAdUnitId:<YOUR AD UNIT ID HERE>];
+    [MPRewardedAds loadRewardedAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
 }
 
 - (IBAction)selectShowAd:(id)sender {
     
-    if ([MPRewardedVideo hasAdAvailableForAdUnitID:<YOUR AD UNIT ID HERE>]) {
-        [MPRewardedVideo presentRewardedVideoAdForAdUnitID:<YOUR AD UNIT ID HERE> fromViewController:self withReward:nil customData:nil];
+    if ([MPRewardedAds hasAdAvailableForAdUnitID:<YOUR AD UNIT ID HERE>]) {
+        [MPRewardedAds presentRewardedAdForAdUnitID:<YOUR AD UNIT ID HERE> fromViewController:self withReward:nil customData:nil];
     } else {
-        [MPRewardedVideo loadRewardedVideoAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
+        [MPRewardedAds loadRewardedAdWithAdUnitID:<YOUR AD UNIT ID HERE> withMediationSettings:nil];
     }
 }
 
-#pragma mark - MPRewardedVideoDelegate
+#pragma mark - MPRewardedAdsDelegate
 
-- (void)rewardedVideoAdDidLoadForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdDidLoadForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdDidLoadForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdDidFailToLoadForAdUnitID:(NSString *)adUnitID error:(NSError *)error {
-    NSLog(@"adUnitID : %@\nerror : %@", adUnitID, error.localizedDescription);
+- (void)rewardedAdDidFailToLoadForAdUnitID:(NSString *)adUnitID error:(NSError *)error {
+    NSLog(@"rewardedAdDidFailToLoadForAdUnitID : %@\nerror : %@", adUnitID, error.localizedDescription);
 }
 
-- (void)rewardedVideoAdDidExpireForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdDidExpireForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdDidExpireForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdDidFailToPlayForAdUnitID:(NSString *)adUnitID error:(NSError *)error {
-    NSLog(@"adUnitID : %@\n error : %@", adUnitID, error.localizedDescription);
+- (void)rewardedAdDidFailToShowForAdUnitID:(NSString *)adUnitID error:(NSError *)error {
+    NSLog(@"rewardedAdDidFailToShowForAdUnitID : %@\n error : %@", adUnitID, error.localizedDescription);
 }
 
-- (void)rewardedVideoAdWillAppearForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdWillPresentForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdWillPresentForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdDidAppearForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdDidPresentForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdDidPresentForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdWillDisappearForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdWillDismissForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdWillDismissForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdDidDisappearForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdDidDismissForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdDidDismissForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdDidReceiveTapEventForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdDidReceiveTapEventForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdDidReceiveTapEventForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdWillLeaveApplicationForAdUnitID:(NSString *)adUnitID {
-    NSLog(@"adUnitID : %@", adUnitID);
+- (void)rewardedAdWillLeaveApplicationForAdUnitID:(NSString *)adUnitID {
+    NSLog(@"rewardedAdWillLeaveApplicationForAdUnitID : %@", adUnitID);
 }
 
-- (void)rewardedVideoAdShouldRewardForAdUnitID:(NSString *)adUnitID reward:(MPRewardedVideoReward *)reward {
-    NSLog(@"adUnitID : %@\n reward : %@", adUnitID, reward.currencyType);
+- (void)rewardedAdShouldRewardForAdUnitID:(NSString *)adUnitID reward:(MPReward *)reward {
+    NSLog(@"rewardedAdShouldRewardForAdUnitID : %@\n reward : %@", adUnitID, reward.currencyType);
 }
 ```
