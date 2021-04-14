@@ -100,7 +100,7 @@
 1. MPRewardedAds에 App ID와 delegate 추가
 2. MPRewardedAds 의 ```loadRewardedAdWithAdUnitID:```로 광고 로드
 5. 광고 로드가 완료되면 ```rewardedAdDidLoadForAdUnitID:``` 호출
-6. MPRewardedVideo 의 ```hasAdAvailableForAdUnitID:```로 표시 할 광고가 있는지 확인 후, ```presentRewardedAdForAdUnitID:```로 리워드 비디오 노출
+6. MPRewardedAds 의 ```hasAdAvailableForAdUnitID:```로 표시 할 광고가 있는지 확인 후, ```presentRewardedAdForAdUnitID:```로 리워드 비디오 노출
 7. 광고 시청을 모두 완료하면 ```rewardedAdShouldRewardForAdUnitID:reward:```가 호출 되므로, ```rewardedAdShouldRewardForAdUnitID:reward:```가 호출 된 경우에 리워드 지급 처리
 
 ### MyViewController.m
