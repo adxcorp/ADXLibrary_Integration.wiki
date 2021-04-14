@@ -1,3 +1,5 @@
+## Info.plist
+```xml
 <key>SKAdNetworkItems</key>
     <array>
         <dict>
@@ -389,3 +391,4 @@
             <string>zq492l623r.skadnetwork</string>
         </dict>
     </array>
+```
