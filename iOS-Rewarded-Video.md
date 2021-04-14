@@ -3,7 +3,7 @@
 **Rewarded Video load에 시간이 걸릴 수 있으니, 미리 load 해두신 다음 사용하시는 것을 권장드립니다.**
 
 1. 광고를 로드하기 전에 앱에서 GADMobileAds.sharedInstance의 ```startWithCompletionHandler:``` 메소드를 호출하여 AdMob 광고 SDK를 초기화
-2. GADRewardedAdDelegate delegate 추가 
+2. ```GADFullScreenContentDelegate``` delegate 추가 
 3. GADRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가 (ADXConsentStateDenied 상태일 때만 npa 를 '1' 로 추가해주시면 됩니다.)
 4. GADRewardedAd 의 ```loadWithAdUnitID: request: completionHandler:```로 광고 로드
 5. GADRewardedAd 의 ```presentFromRootViewController: userDidEarnRewardHandler:```로 리워드 비디오 노출
