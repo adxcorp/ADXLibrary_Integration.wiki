@@ -7,7 +7,7 @@
 3. GADRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가 (ADXConsentStateDenied 상태일 때만 npa 를 '1' 로 추가해주시면 됩니다.)
 4. GADRewardedAd 의 ```loadWithAdUnitID: request: completionHandler:```로 광고 로드
 5. GADRewardedAd 의 ```presentFromRootViewController: userDidEarnRewardHandler:```로 리워드 비디오 노출
-6. 광고 시청을 모두 완료하면 ```presentFromRootViewController: userDidEarnRewardHandler:``` 리워드 지급 처리
+6. 광고 시청을 모두 완료하면 ```GADUserDidEarnRewardHandler``` 객체에서 리워드 지급 처리
 
 ### AppDelegate
 
