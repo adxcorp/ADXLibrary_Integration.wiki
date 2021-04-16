@@ -279,7 +279,7 @@
 
       - update MoPub SDK 5.16.2
       - update AdMob SDK 8.3.0
-      - update IronSource SDK 7.1.4
+      - update IronSource SDK 7.1.4.0
       - update FAN SDK 6.3.1
       - update UnityAds SDK 3.6.2
       - update Vungle SDK 6.9.1
