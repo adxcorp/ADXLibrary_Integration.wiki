@@ -18,6 +18,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
+            <string>24t9a8vw3c.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
             <string>2fnua5tdw4.skadnetwork</string>
         </dict>
         <dict>
@@ -114,6 +118,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
+            <string>6xzpu9s2p8.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
             <string>737z793b9f.skadnetwork</string>
         </dict>
         <dict>
@@ -194,6 +202,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
+            <string>ejvt5qm6ak.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
             <string>f38h382jlk.skadnetwork</string>
         </dict>
         <dict>
@@ -203,6 +215,14 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         <dict>
             <key>SKAdNetworkIdentifier</key>
             <string>f7s53z58qe.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
+            <string>feyaarzu9v.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
+            <string>g28c52eehv.skadnetwork</string>
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
@@ -266,6 +286,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
+            <string>mp6xlyr22a.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
             <string>mtkv5xtk9e.skadnetwork</string>
         </dict>
         <dict>
@@ -303,6 +327,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         <dict>
             <key>SKAdNetworkIdentifier</key>
             <string>pu4na253f3.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
+            <string>pwa73g5rt2.skadnetwork</string>
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
