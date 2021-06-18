@@ -1,4 +1,16 @@
 # Android ADXLibrary
+* version 1.17.0 (Released 2021/06/18)
+
+      - update AdFit SDK 3.8.5
+      - update AdMob SDK 20.1.0
+      - update AdPie SDK 1.9.1
+      - update Cauly SDK 3.5.18
+      - update FAN SDK 6.5.0
+      - update ironSource SDK 7.1.6
+      - update MoPub SDK 5.17.0
+      - update UnityAds SDK 3.7.2
+      - update Vungle SDK 6.9.1
+
 * version 1.16.2 (Released 2021/01/29)
 
       - remove AdColony SDK
