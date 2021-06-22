@@ -292,7 +292,9 @@
       - update MoPub SDK 5.17.0
       - update AdMob SDK 8.5.0
       - update ironSource SDK 7.1.6.1
+      - update Cauly SDK 3.1.14
       - update FAN SDK 6.5.0
+      - update Pangle SDK 3.1.5.2
       - update UnityAds SDK 3.7.2
       - update Vungle SDK 6.9.2
 
