@@ -142,6 +142,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
+            <string>8c4e2ghe7u.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
             <string>8s468mfl3y.skadnetwork</string>
         </dict>
         <dict>
@@ -363,6 +367,10 @@ iOS 14 이상 대응을 위해 하단의 정보를 Info.plist 에 추가해야 �
         <dict>
             <key>SKAdNetworkIdentifier</key>
             <string>v72qych5uu.skadnetwork</string>
+        </dict>
+        <dict>
+            <key>SKAdNetworkIdentifier</key>
+            <string>v4nxqhlyqp.skadnetwork</string>
         </dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
