@@ -1,18 +1,23 @@
 # Getting started with the ADXLibrary
 ## Latest ADXLibrary
 
-    Version : 1.9.5
+    Version : 1.10.0
 
-    Release Date : 2021/02/10
+    Release Date : 2021/06/25
 
 전체
-- https://drive.google.com/file/d/1bWGk81BKEyLYqxh47gsLe7dRkz7h1HRD/view?usp=sharing
+- https://drive.google.com/file/d/1O7yy-Uonsz6qu-zKkH4DNM8qTmTsFwXF/view?usp=sharing
 
 리워드 비디오 전용
-- https://drive.google.com/file/d/1PnkPG21f4wm4kSgTz1pulboAT2yaEWAw/view?usp=sharing
+- https://drive.google.com/file/d/1r5LwKElWjC7LjxQ0r9OgV6jZXtemIJqS/view?usp=sharing
+
+## 최소 지원 사양
+- Unity 2018.4.31f1 이상
 
 ## Notice
+- 새로운 버전 업데이트 시 ADX 관련 Library를 모두 지우고 새로 import 해주세요.
 - GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
+- GoogleMobileAdsSettings에 입력한 App ID가 삭제되는 경우 Unity > Assets > Google Mobile Ads > Setting에서 Delay app measure를 체크 했다가 해제하여 주시기 바랍니다 
 - 1.9.0 이후 버전 연동 시, build.gradle에 compileOption이 추가되어야 합니다.
 ```
 android {
@@ -34,6 +39,7 @@ AdRequest request = new AdRequest.Builder()
 ```Objective-C
 dyld: Library not loaded: @rpath/MoPubSDKFramework.framework/MoPubSDKFramework
 ```
+
 - **(주의) MoPub/AdMob 연동 코드를 함께 사용하시면 정상적으로 delegate method 호출이 되지 않을 수 있으므로, 반드시 하나의 연동 코드만 사용해주셔야 합니다.**
 
 ## iOS 14 대응
@@ -157,15 +163,9 @@ MoPub.LoadInterstitialPluginsForAdUnits(allInterstitialAdUnits);
 ```
 #### - RewardedVideo
 ```C#
-#if UNITY_ANDROID
-string appId = "<YOUR_ANDROID_APP_ID>";
-#elif UNITY_IPHONE
-string appId = "<YOUR_IOS_APP_ID>";
-#else
-string appId = "unexpected_platform";
-#endif
-
-MobileAds.Initialize(appId);
+MobileAds.Initialize(initStatus => {
+    Debug.Log("MobileAds Initialize Completed");
+});
 ```
 # Banner
 ```C#
@@ -183,21 +183,18 @@ MoPub.ShowInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");
 ```
 
 # Rewarded Video
-#### 1) 리워드 비디오 초기화
-```C#
-#if UNITY_ANDROID
-string appId = "<YOUR_ANDROID_APP_ID>";
-#elif UNITY_IPHONE
-string appId = "<YOUR_IOS_APP_ID>";
-#else
-string appId = "unexpected_platform";
-#endif
+#### 1) App ID 설정
+- Unity > Assets > Google Mobile Ads > Setting 선택하여 각 필드에 Android 및 iOS App ID를 입력합니다.
 
+#### 2) 리워드 비디오 초기화
+```C#
 public void onADXConsentCompleted(string s) {
-    MobileAds.Initialize(appId);
+    MobileAds.Initialize(initStatus => {
+       Debug.Log("MobileAds Initialize Completed");
+    });
 }
 ```
-#### 2) 리워드 비디오 로딩
+#### 3) 리워드 비디오 로딩
 ```C#
 #if UNITY_ANDROID
 string adUnitId = "<REWARDEDVIDEO_ADUNIT_ID>";
@@ -232,7 +229,7 @@ public void LoadAdMobRV() {
 }
 
 ```
-#### 3) 리워드 비디오 재생
+#### 4) 리워드 비디오 재생
 ```C#
 public showRV() {
     if (rewardedAd.IsLoaded()) {
