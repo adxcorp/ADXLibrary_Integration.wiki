@@ -12,7 +12,7 @@
 - https://drive.google.com/file/d/1r5LwKElWjC7LjxQ0r9OgV6jZXtemIJqS/view?usp=sharing
 
 ## 최소 지원 사양
-- Unity 2018.4.31f1 이상
+- Unity 2018.4 이상
 
 ## Notice
 - 새로운 버전 업데이트 시 ADX 관련 Library를 모두 지우고 새로 import 해주세요.
