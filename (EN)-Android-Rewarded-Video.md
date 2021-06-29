@@ -6,7 +6,7 @@
 2. Add ```RewardedAdListener``` 
 3. Create ```AdRequest```. If you require GDPR consent, add ```npa``` data as extra (Set ```npa``` to '1' only when state is ```ADXConsentStateDenied```)
 4. Call ```loadAd``` with AD Unit ID to load ad
-5. ```onRewardedVideoAdLoaded``` callback gets called when ad has been successfully loaded
+5. ```onAdLoaded``` callback gets called when ad has been successfully loaded
 6. Check if ad is available and then call ```show()``` to show rewarded video ad
 7. When rewarded video ad has finished playing, ```onUserEarnedReward``` callback gets called. Once the callback gets called, then you may proceed to reward the user. 
 
