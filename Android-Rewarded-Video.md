@@ -4,7 +4,7 @@
 
 1. App ID를 이용하여 MobileAds.initialize()로 메인 액티비티에서 초기화
 2. AdRequest를 생성하여 GDPR 관련 설정이 필요할 경우 extra로 npa 데이터를 추가 (ADXConsentStateDenied 상태일 때만 npa 를 '1' 로 추가해주시면 됩니다.)
-3. AD Unit ID와 함께 loadAd()로 광고 로드
+3. AD Unit ID와 함께 load()로 광고 로드
 5. 광고 로드가 완료되면 onAdLoaded callback 호출
 6. RewardedAd 객체의 null 체크를 통해 표시할 광고가 있는지 확인 후, show()로 리워드 비디오 노출
 7. 광고 시청을 모두 완료하면 onUserEarnedReward callback을 받게 되므로, onUserEarnedReward callback을 받은 경우 리워드 지급 처리
@@ -95,7 +95,7 @@ public class RewardedVideoAdMobActivity extends AppCompatActivity {
 
 1. MoPubRewardedAdManager를 현재 activity로 초기화
 2. RewardedAdListener 추가
-3. loadRewardedVideo()로 리워드 비디오 로드
+3. loadRewardedAd()로 리워드 비디오 로드
 4. 광고 로드가 완료되면 onRewardedAdLoadSuccess callback 호출 
 5. hasRewardedAd()로 표시 할 광고가 있는지 확인 후, showRewardedAd()로 리워드 비디오 노출
 6. 광고 시청을 모두 완료하면 onRewardedAdCompleted callback을 받게 되므로, onRewardedAdCompleted callback을 받은 경우 리워드 지급 처리
