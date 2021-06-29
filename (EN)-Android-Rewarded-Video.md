@@ -3,7 +3,7 @@
 **Loading Rewarded Video Ads take some time. It is recommended that you pre-load it before using it.**
 
 1. Call ```MobileAds.initialize()``` with App ID to initialize
-2. Add ```RewardedVideoAdListener``` 
+2. Add ```RewardedAdListener``` 
 3. Create ```AdRequest```. If you require GDPR consent, add ```npa``` data as extra (Set ```npa``` to '1' only when state is ```ADXConsentStateDenied```)
 4. Call ```loadAd``` with AD Unit ID to load ad
 5. ```onRewardedVideoAdLoaded``` callback gets called when ad has been successfully loaded
