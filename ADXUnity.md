@@ -14,7 +14,7 @@
 ## Notice
 - 새로운 버전 업데이트 시 ADX 관련 Library를 모두 지우고 새로 import 해주세요.
 - GooglePlayServiceResolver가 이미 포함되어있으시다면 저희 패키지에서 PlayServicesResolver를 제외하신 후 import 해주시면 됩니다.
-- GoogleMobileAdsSettings에 입력한 App ID가 삭제되는 경우 Unity > Assets > Google Mobile Ads > Setting에서 Delay app measure를 체크 했다가 해제하여 주시기 바랍니다 
+- GoogleMobileAdsSettings에 입력한 App ID가 삭제되는 경우 Unity > Assets > Google Mobile Ads > Settings에서 Delay app measure를 체크 했다가 해제하여 주시기 바랍니다 
 - 1.9.0 이후 버전 연동 시, build.gradle에 compileOption이 추가되어야 합니다.
 ```
 android {
@@ -181,7 +181,7 @@ MoPub.ShowInterstitialAd ("<INTERSTITIAL_ADUNIT_ID>");
 
 # Rewarded Video
 #### 1) App ID 설정
-- Unity > Assets > Google Mobile Ads > Setting 선택하여 각 필드에 Android 및 iOS App ID를 입력합니다.
+- Unity > Assets > Google Mobile Ads > Settings를 선택하여 각 필드에 Android 및 iOS App ID를 입력합니다.
 
 #### 2) 리워드 비디오 초기화
 ```C#
