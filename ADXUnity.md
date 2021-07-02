@@ -1,15 +1,15 @@
 # Getting started with the ADXLibrary
 ## Latest ADXLibrary
 
-    Version : 1.10.0
+    Version : 1.10.1
 
-    Release Date : 2021/06/25
+    Release Date : 2021/07/01
 
 전체
-- https://drive.google.com/file/d/1O7yy-Uonsz6qu-zKkH4DNM8qTmTsFwXF/view?usp=sharing
+- https://drive.google.com/file/d/1x8di8Jo1H4-jguj09C2wi5rJQSKNOfO7/view?usp=sharing
 
 리워드 비디오 전용
-- https://drive.google.com/file/d/1r5LwKElWjC7LjxQ0r9OgV6jZXtemIJqS/view?usp=sharing
+- https://drive.google.com/file/d/1YS0Ncinn0cno3TtqsUE7y-fmr8cECcyz/view?usp=sharing
 
 ## Notice
 - 새로운 버전 업데이트 시 ADX 관련 Library를 모두 지우고 새로 import 해주세요.
