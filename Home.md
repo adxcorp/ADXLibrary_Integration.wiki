@@ -1,1 +1,1 @@
-### [New Guide (GitBook)](https://app.gitbook.com/@adxcorp/s/adxlibrary/)
+### [New Guide (GitBook)](https://adxcorp.gitbook.io/adxlibrary/)
